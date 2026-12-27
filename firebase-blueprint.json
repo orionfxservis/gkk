@@ -87,6 +87,43 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["role", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Registered customer or Home Chef account profile synced for admin management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "provider": { "type": "string", "enum": ["google", "facebook", "other"] },
+        "role": { "type": "string", "enum": ["customer", "chef", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "area": { "type": "string", "maxLength": 60 },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "provider", "role", "status", "area", "lastLoginAt", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a Karachi Home Chef dish, moderated by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "chefId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kitchenName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "dishId": { "type": "string", "maxLength": 128 },
+        "dishTitle": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "approved", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "chefId", "kitchenName", "dishId", "dishTitle", "rating", "comment", "status", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -109,6 +146,14 @@
     "/admins/{adminId}": {
       "schema": { "$ref": "#/entities/Admin" },
       "description": "Admin role grant records."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Account profiles strictly accessible to the account owner and admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Moderated customer reviews for Home Chef dishes."
     }
   }
 }

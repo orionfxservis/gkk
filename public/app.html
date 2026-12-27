@@ -154,10 +154,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red-brig
 .list-item + .list-item{margin-top:10px}
 .list-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:rgba(229,9,20,0.14);border:1px solid rgba(229,9,20,0.34);border-radius:16px;padding:12px;text-align:center}
-.stat strong{display:block;font-size:1.35rem;color:#fff;font-family:"Baloo 2",sans-serif;line-height:1.1}
-.stat span{font-size:.78rem;color:var(--muted)}
+.review-stars{color:#f5b942;font-size:.95rem;letter-spacing:1px;line-height:1}
+.star-row{display:flex;gap:6px;margin-top:6px}
+.star-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.06);color:#8d7878;font-size:1.25rem;cursor:pointer;display:grid;place-items:center}
+.star-btn.on{color:#f5b942;border-color:rgba(245,185,66,0.65);background:rgba(245,185,66,0.16)}
 
 /* Bottom Nav */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;padding:6px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(12,2,3,0.86);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid var(--glass-border);display:flex;justify-content:center}
@@ -451,11 +451,6 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
     <div id="chefAuthGate" class="card"></div>
     <div id="chefContent" class="hidden"></div>
   </section>
-
-  <!-- VIEW: ADMIN -->
-  <section id="view-admin" class="view">
-    <div id="adminContent"></div>
-  </section>
 </div>
 
 <!-- BOTTOM NAV -->
@@ -472,10 +467,6 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
     <button type="button" class="tab-btn" data-tab="chef">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
       <span data-t="Chef Hub|شیف ہب">Chef Hub</span>
-    </button>
-    <button type="button" class="tab-btn hidden" id="adminTabBtn" data-tab="admin">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span data-t="Admin|ایڈمن">Admin</span>
     </button>
   </div>
 </nav>
@@ -546,6 +537,34 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
   </div>
 </div>
 
+<!-- REVIEW MODAL -->
+<div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewHeading">
+  <div class="modal">
+    <h2 id="reviewHeading" data-t="Write a Review|ریویو لکھیں">Write a Review</h2>
+    <p class="muted" id="reviewDishSummary"></p>
+    <form id="reviewForm">
+      <div class="field">
+        <label data-t="Rating|ریٹنگ">Rating</label>
+        <div class="star-row" id="reviewStars">
+          <button type="button" class="star-btn on" data-star="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn on" data-star="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn on" data-star="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn on" data-star="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn on" data-star="5" aria-label="5 stars">★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="reviewComment" data-t="Your Review|آپ کی رائے">Your Review</label>
+        <textarea id="reviewComment" rows="3" minlength="2" maxlength="400" required data-p="Share how the food tasted...|کھانے کے ذائقے اور معیار کے بارے میں لکھیں..."></textarea>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button type="submit" class="btn full" id="reviewSubmitBtn" data-t="Submit Review|ریویو جمع کریں">Submit Review</button>
+        <button type="button" class="btn alt full" id="closeReviewBtn" data-t="Cancel|منسوخ">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 <div id="offlineBar" data-t="Offline mode — showing cached view|آف لائن موڈ">Offline mode — showing cached view</div>
 
@@ -578,7 +597,6 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
 // Constants synchronized with firebase-blueprint.json
-const ADMIN_EMAIL = 'orionfxservis@gmail.com';
 const KARACHI_AREAS = [
   'All Karachi',
   'DHA',
@@ -639,7 +657,6 @@ const OperationType = {
 let db, auth, googleProvider, facebookProvider;
 let currentUser = null;
 let authReady = false;
-let isAdminUser = false;
 let selectedArea = localStorage.getItem('gkk_karachi_area') || '';
 let ur = localStorage.getItem('gkk_lang') === 'ur';
 let activeTab = 'menu';
@@ -652,6 +669,9 @@ let myChef = null;
 let myChefPrivate = null;
 let selectedDishImage = DISH_IMAGES[0];
 let toastTimer = null;
+let myOrdersCache = [];
+let reviewTarget = null;
+let reviewRating = 5;
 const OCCASION_ITEMS = [
   ['/images/kheer.jpg', 'Kheer', 'کھیر'],
   ['/images/zarda.jpg', 'Zarda', 'زردہ'],
@@ -726,7 +746,6 @@ function applyLang() {
   if (authReady) {
     if (currentUser && activeTab === 'orders') loadMyOrders();
     if (currentUser && activeTab === 'chef') renderChefView();
-    if (isAdminUser && activeTab === 'admin') loadAdminView();
   }
 }
 
@@ -752,7 +771,6 @@ function switchTab(tab) {
   if (tab === 'menu') loadPublicMenu();
   if (tab === 'orders') { renderOrdersAuth(); if (currentUser) loadMyOrders(); }
   if (tab === 'chef') loadChefView();
-  if (tab === 'admin' && isAdminUser) loadAdminView();
 }
 
 // Location Modal (Karachi Only)
@@ -837,9 +855,6 @@ async function doSignOut() {
     await signOut(auth);
     myChef = null;
     myChefPrivate = null;
-    isAdminUser = false;
-    $('#adminTabBtn').classList.add('hidden');
-    if (activeTab === 'admin') switchTab('menu');
     toast(pick('Signed out.|سائن آؤٹ ہو گئے۔'));
   } catch (err) {
     console.error(err);
@@ -1081,6 +1096,7 @@ async function loadMyOrders() {
     const q = query(collection(db, 'orders'), where('customerId', '==', currentUser.uid), limit(50));
     const snap = await getDocs(q);
     const items = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    myOrdersCache = items;
     if (!items.length) {
       listEl.innerHTML = `<div class="card empty">${pick('No orders yet. Browse the menu to place your first order!|ابھی کوئی آرڈر نہیں ہے۔ مینو سے اپنا پہلا آرڈر دیں۔')}</div>`;
       return;
@@ -1096,9 +1112,10 @@ async function loadMyOrders() {
         </div>
         <div class="muted" style="margin-top:8px">Rs ${esc(o.totalPrice)} • ${esc(o.deliveryAddress)}</div>
         ${o.notes ? `<div class="meta">${esc(o.notes)}</div>` : ''}
-        ${o.status === 'pending' ? `<div class="actions" style="margin-top:10px">
-          <button type="button" class="btn alt sm" data-cancel-order="${esc(o.id)}">${pick('Cancel Order|آرڈر منسوخ کریں')}</button>
-        </div>` : ''}
+        <div class="actions" style="margin-top:10px">
+          ${o.status === 'pending' ? `<button type="button" class="btn alt sm" data-cancel-order="${esc(o.id)}">${pick('Cancel Order|آرڈر منسوخ کریں')}</button>` : ''}
+          ${o.status === 'delivered' ? `<button type="button" class="btn ok sm" data-review-order="${esc(o.id)}">${pick('Write Review|ریویو لکھیں')}</button>` : ''}
+        </div>
       </div>
     `).join('');
   } catch (err) {
@@ -1424,78 +1441,89 @@ async function submitNewDish(e) {
   }
 }
 
-// Admin Panel
-async function loadAdminView() {
-  if (!isAdminUser) return;
-  const container = $('#adminContent');
-  container.innerHTML = `<div class="card empty">${pick('Loading admin panel...|لوڈ ہو رہا ہے...')}</div>`;
-  try {
-    const [cSnap, pSnap, dSnap, oSnap] = await Promise.all([
-      getDocs(query(collection(db, 'chefs'), limit(50))),
-      getDocs(query(collection(db, 'chefPrivate'), limit(50))),
-      getDocs(query(collection(db, 'dishes'), limit(50))),
-      getDocs(query(collection(db, 'orders'), limit(50)))
-    ]);
-    const privMap = new Map(pSnap.docs.map((d) => [d.id, d.data()]));
-    const chefs = cSnap.docs.map((d) => ({ id: d.id, ...d.data(), priv: privMap.get(d.id) })).sort(byCreatedDesc);
-    const pendingCount = chefs.filter((c) => c.status === 'pending').length;
-    const approvedCount = chefs.filter((c) => c.status === 'approved').length;
+// User registry sync (for Admin Manage Users)
+function detectProvider(user) {
+  const ids = (user?.providerData || []).map((p) => p.providerId);
+  if (ids.includes('google.com')) return 'google';
+  if (ids.includes('facebook.com')) return 'facebook';
+  return 'other';
+}
 
-    container.innerHTML = `
-      <div class="card">
-        <h2>${pick('Admin Approval Console|ایڈمن منظوری پینل')}</h2>
-        <p class="muted">${pick('Approve or suspend Karachi Home Chefs and monitor live orders.|کراچی ہوم شیفس کی منظوری دیں اور آرڈرز مانیٹر کریں۔')}</p>
-        <div class="stats" style="margin-top:14px">
-          <div class="stat"><strong>${pendingCount}</strong><span>Pending</span></div>
-          <div class="stat"><strong>${approvedCount}</strong><span>Approved</span></div>
-          <div class="stat"><strong>${dSnap.size}</strong><span>Dishes</span></div>
-          <div class="stat"><strong>${oSnap.size}</strong><span>Orders</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <h2>${pick('Home Chef Applications|ہوم شیف درخواستیں')}</h2>
-        <div style="margin-top:10px">
-          ${chefs.length ? chefs.map((c) => `
-            <div class="list-item">
-              <div class="list-top">
-                <div>
-                  <strong>${esc(c.kitchenName)}</strong>
-                  <div class="meta">${esc(c.area)}, Karachi • ${esc(c.specialties)}</div>
-                  ${c.priv ? `<div class="meta">${esc(c.priv.ownerName)} • ${esc(c.priv.phone)} • ${esc(c.priv.email)}</div>` : ''}
-                  <div class="muted" style="font-size:.8rem;margin-top:3px">${esc(c.bio)}</div>
-                </div>
-                <span class="tag ${esc(c.status)}">${esc(c.status)}</span>
-              </div>
-              <div class="actions">
-                ${c.status !== 'approved' ? `<button type="button" class="btn ok sm" data-admin-chef="${esc(c.id)}" data-status="approved">Approve</button>` : ''}
-                ${c.status === 'pending' ? `<button type="button" class="btn alt sm" data-admin-chef="${esc(c.id)}" data-status="rejected">Reject</button>` : ''}
-                ${c.status === 'approved' ? `<button type="button" class="btn warn sm" data-admin-chef="${esc(c.id)}" data-status="suspended">Suspend</button>` : ''}
-              </div>
-            </div>
-          `).join('') : `<p class="muted">${pick('No Home Chef applications yet.|ابھی کوئی درخواست نہیں آئی۔')}</p>`}
-        </div>
-      </div>
-    `;
+async function syncUserProfile(user) {
+  if (!user || !db) return;
+  const key = 'gkk_user_synced_' + user.uid;
+  if (sessionStorage.getItem(key) === '1') return;
+  try {
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    const displayName = (user.displayName || user.email || 'User').slice(0, 80);
+    const area = (selectedArea || '').slice(0, 60);
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        uid: user.uid,
+        displayName,
+        email: (user.email || '').slice(0, 120),
+        provider: detectProvider(user),
+        role: 'customer',
+        status: 'active',
+        area,
+        lastLoginAt: serverTimestamp(),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    } else {
+      await updateDoc(ref, {
+        displayName,
+        area,
+        lastLoginAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+    sessionStorage.setItem(key, '1');
   } catch (err) {
-    handleFirestoreError(err, OperationType.LIST, 'chefs');
+    console.warn('User profile sync skipped:', err?.code || err?.message || err);
   }
 }
 
-async function adminSetChefStatus(chefId, status) {
+// Review modal helpers
+function openReviewModal(order) {
+  reviewTarget = order;
+  reviewRating = 5;
+  $('#reviewDishSummary').textContent = `${order.dishTitle} — ${order.kitchenName}`;
+  $('#reviewComment').value = '';
+  $$('#reviewStars .star-btn').forEach((b) => b.classList.toggle('on', Number(b.dataset.star) <= reviewRating));
+  $('#reviewModal').classList.add('open');
+}
+
+async function submitReview(e) {
+  e.preventDefault();
+  if (!reviewTarget || !currentUser) return;
+  const comment = $('#reviewComment').value.trim();
+  if (comment.length < 2) {
+    toast(pick('Please enter a short review.|براہ کرم مختصر رائے لکھیں۔'));
+    return;
+  }
+  $('#reviewSubmitBtn').disabled = true;
   try {
-    const batch = writeBatch(db);
-    batch.update(doc(db, 'chefs', chefId), { status, updatedAt: serverTimestamp() });
-    // Sync chefStatus on that chef's existing dishes so menu visibility matches immediately
-    const dishSnap = await getDocs(query(collection(db, 'dishes'), where('chefId', '==', chefId), limit(50)));
-    dishSnap.docs.forEach((d) => {
-      batch.update(d.ref, { chefStatus: status, updatedAt: serverTimestamp() });
+    await addDoc(collection(db, 'reviews'), {
+      userId: currentUser.uid,
+      userName: (currentUser.displayName || currentUser.email || 'Customer').slice(0, 80),
+      chefId: reviewTarget.chefId,
+      kitchenName: String(reviewTarget.kitchenName || 'Kitchen').slice(0, 80),
+      dishId: String(reviewTarget.dishId || '').slice(0, 128),
+      dishTitle: String(reviewTarget.dishTitle || '').slice(0, 80),
+      rating: reviewRating,
+      comment: comment.slice(0, 400),
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
     });
-    await batch.commit();
-    toast(`Chef marked as ${status}.`);
-    await loadAdminView();
-    await loadPublicMenu();
+    $('#reviewModal').classList.remove('open');
+    toast(pick('Thank you! Your review is pending admin approval.|شکریہ! آپ کا ریویو ایڈمن کی منظوری کے لیے بھیج دیا گیا ہے۔'));
   } catch (err) {
-    handleFirestoreError(err, OperationType.UPDATE, 'chefs/' + chefId);
+    handleFirestoreError(err, OperationType.CREATE, 'reviews');
+  } finally {
+    $('#reviewSubmitBtn').disabled = false;
   }
 }
 
@@ -1587,10 +1615,17 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
-  const adminBtn = e.target.closest('[data-admin-chef]');
-  if (adminBtn) {
-    adminBtn.disabled = true;
-    await adminSetChefStatus(adminBtn.dataset.adminChef, adminBtn.dataset.status);
+  const revOrderBtn = e.target.closest('[data-review-order]');
+  if (revOrderBtn) {
+    const order = myOrdersCache.find((o) => o.id === revOrderBtn.dataset.reviewOrder);
+    if (order) openReviewModal(order);
+    return;
+  }
+
+  const starBtn = e.target.closest('#reviewStars .star-btn');
+  if (starBtn) {
+    reviewRating = Number(starBtn.dataset.star) || 5;
+    $$('#reviewStars .star-btn').forEach((b) => b.classList.toggle('on', Number(b.dataset.star) <= reviewRating));
   }
 });
 
@@ -1650,6 +1685,8 @@ $$('.lang-toggle').forEach((b) => {
   };
 });
 $('#closeIosBtn').onclick = () => $('#iosModal').classList.remove('open');
+$('#closeReviewBtn').onclick = () => $('#reviewModal').classList.remove('open');
+$('#reviewForm').onsubmit = submitReview;
 
 // Dissolve background
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -1727,24 +1764,10 @@ async function init() {
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       authReady = true;
-      isAdminUser = false;
-      if (user) {
-        if (user.emailVerified && user.email === ADMIN_EMAIL) {
-          isAdminUser = true;
-        } else {
-          try {
-            const adminDoc = await getDoc(doc(db, 'admins', user.uid));
-            if (adminDoc.exists()) isAdminUser = true;
-          } catch {
-            isAdminUser = false;
-          }
-        }
-      }
-      $('#adminTabBtn').classList.toggle('hidden', !isAdminUser);
+      if (user) syncUserProfile(user);
       renderOrdersAuth();
       if (activeTab === 'orders' && user) loadMyOrders();
       if (activeTab === 'chef') loadChefView();
-      if (activeTab === 'admin' && isAdminUser) loadAdminView();
     });
   } catch (err) {
     console.error('Firebase init failed:', err);

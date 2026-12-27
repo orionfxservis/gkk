@@ -8,7 +8,7 @@
 5. Terminal order states (`"delivered"`, `"cancelled"`) cannot be modified by non-admin users.
 6. All timestamps (`createdAt`, `updatedAt`) MUST equal `request.time`.
 7. Document IDs MUST match `^[a-zA-Z0-9_\-]+$` and be `<= 128` chars.
-8. Admin identity requires either an `/admins/{uid}` doc or `email_verified == true && email == "orionfxservis@gmail.com"`.
+8. Admin identity requires either an `/admins/{uid}` doc or `email_verified == true && email.lower() in ["orionfxservis@gmail.com", "admin@orionfx.net"]`.
 
 ## "Dirty Dozen" Attack Payloads (All Must Return PERMISSION_DENIED)
 1. Chef self-approval on create: `POST /chefs/{uid}` with `status: "approved"`.
@@ -22,4 +22,4 @@
 9. Order hijacking (read): unrelated customer calls `GET /orders/{otherOrderId}`.
 10. Order status jump by customer: customer calls `PATCH /orders/{id}` setting `status: "delivered"`.
 11. Modifying a delivered order: chef calls `PATCH /orders/{id}` on a `status: "delivered"` order.
-12. Unverified admin email spoof: request with `email: "orionfxservis@gmail.com"` and `email_verified: false`.
+12. Unverified admin email spoof: request with `email: "orionfxservis@gmail.com"` or `"admin@orionfx.net"` and `email_verified: false`.

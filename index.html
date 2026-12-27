@@ -100,7 +100,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(12,2,3,0.56);-webkit-bac
 nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--red-bright)}
 .logo-mark{height:46px;width:auto;flex-shrink:0;display:block;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(0,0,0,0.45))}
-#links{display:flex;gap:24px;align-items:center;font-weight:700}
+#links{display:flex;gap:20px;align-items:center;font-weight:700}
+#links a,#links button{white-space:nowrap;flex-shrink:0}
+@media(max-width:1180px){#links{gap:12px;font-size:.94rem}}
 #links a:hover{color:var(--red-bright)}
 button,.btn{font:700 1rem "Nunito Sans",sans-serif;border:1.5px solid rgba(255,95,103,0.65);border-radius:99px;padding:9px 20px;background:rgba(229,9,20,0.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:inline-block;box-shadow:0 6px 18px rgba(229,9,20,0.28),var(--glass-shine);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
 button:hover,.btn:hover{background:var(--red-bright);border-color:#ff7e85;transform:translateY(-2px);box-shadow:0 10px 24px rgba(229,9,20,0.4)}
@@ -242,6 +244,80 @@ footer.site-footer{background:linear-gradient(180deg,rgba(26,4,6,0.78),rgba(12,2
 .gkk-modal-body{color:var(--soft);font-size:.98rem;line-height:1.7;display:grid;gap:10px}
 .support-actions{display:grid;gap:10px;margin-top:6px}
 .support-actions .btn,.support-actions button{width:100%;text-align:center}
+/* Laptop / Desktop Admin Console */
+#adminNavBtn{display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:rgba(245,185,66,0.22);border:1.5px solid rgba(245,185,66,0.78);color:#ffe8ad;font-size:.9rem;font-weight:800;white-space:nowrap;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.28)}
+#adminNavBtn:hover{background:rgba(245,185,66,0.38);border-color:var(--gold);color:#fff}
+#adminNavBtn.visible{display:inline-flex}
+.admin-overlay{position:fixed;inset:0;z-index:35;background:rgba(9,1,2,0.92);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);display:none;overflow:auto;padding:24px}
+.admin-overlay.open{display:block}
+.admin-shell{width:min(1380px,100%);margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}
+.admin-sidebar{position:sticky;top:24px;background:rgba(24,4,6,0.88);border:1px solid var(--glass-border);border-radius:22px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,0.5),var(--glass-shine);display:grid;gap:14px}
+.admin-side-brand{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.admin-side-brand img{height:38px;width:auto}
+.admin-side-brand strong{display:block;color:#fff;font-size:1.05rem;line-height:1.2}
+.admin-side-brand small{display:block;color:var(--gold);font-size:.76rem;font-weight:700}
+.admin-side-nav{display:grid;gap:6px}
+.admin-nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px 13px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid transparent;color:var(--soft);font-size:.94rem;font-weight:700;text-align:start;box-shadow:none}
+.admin-nav-item:hover{background:rgba(229,9,20,0.2);border-color:rgba(229,9,20,0.45);color:#fff;transform:none}
+.admin-nav-item.active{background:rgba(229,9,20,0.88);border-color:#ff7e85;color:#fff;box-shadow:0 6px 18px rgba(229,9,20,0.3)}
+.admin-badge{background:rgba(0,0,0,0.36);color:#ffe8ad;padding:1px 7px;border-radius:99px;font-size:.74rem;font-weight:800}
+.admin-side-user{font-size:.82rem;color:var(--soft);padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.1);word-break:break-all}
+.admin-side-actions{display:grid;gap:8px}
+.admin-side-actions .btn{width:100%;text-align:center;padding:8px 14px;font-size:.9rem}
+.admin-main{display:grid;gap:18px;min-width:0}
+.admin-card{background:rgba(24,4,6,0.86);border:1px solid var(--glass-border);border-radius:22px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,0.45),var(--glass-shine)}
+.admin-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.admin-card-head h2{font-size:1.55rem;margin:0}
+.admin-card-head p{color:var(--soft);font-size:.94rem;margin:2px 0 0}
+.admin-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.admin-kpi{background:rgba(229,9,20,0.14);border:1px solid rgba(229,9,20,0.36);border-radius:16px;padding:14px 12px;text-align:center;color:#fff;cursor:pointer;box-shadow:none;transition:background .18s,border-color .18s,transform .18s}
+.admin-kpi:hover,.admin-kpi.active{background:rgba(229,9,20,0.34);border-color:var(--red-bright);transform:translateY(-2px)}
+.admin-kpi strong{display:block;font-family:"Baloo 2",sans-serif;font-size:1.75rem;line-height:1.05;color:#fff}
+.admin-kpi span{font-size:.82rem;color:var(--soft);font-weight:700}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.admin-toolbar input[type=search]{max-width:320px;padding:9px 14px;font-size:.94rem}
+.admin-chips{display:flex;flex-wrap:wrap;gap:6px}
+.admin-chip{padding:6px 12px;border-radius:99px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--soft);font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:none}
+.admin-chip:hover{background:rgba(229,9,20,0.22);color:#fff;transform:none}
+.admin-chip.active{background:var(--red);border-color:#ff7e85;color:#fff}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.admin-table th{text-align:start;color:var(--gold);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:1px solid rgba(245,185,66,0.28);white-space:nowrap}
+.admin-table td{padding:12px;border-bottom:1px solid rgba(255,255,255,0.08);vertical-align:top;color:#fff}
+.admin-table tr:last-child td{border-bottom:0}
+.admin-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,0.16)}
+.admin-cell-sub{font-size:.82rem;color:var(--soft);margin-top:2px}
+.admin-row-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.admin-mini-btn{padding:5px 11px;border-radius:99px;font-size:.78rem;font-weight:700;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#fff;box-shadow:none;white-space:nowrap}
+.admin-mini-btn:hover{transform:none;filter:brightness(1.12)}
+.admin-mini-btn.ok{background:rgba(46,204,113,0.2);border-color:rgba(46,204,113,0.65);color:#b7ffcf}
+.admin-mini-btn.warn{background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.65);color:#ffe4a6}
+.admin-mini-btn.danger{background:rgba(229,9,20,0.3);border-color:rgba(255,95,103,0.7);color:#ffd0d3}
+.admin-inline-select{width:auto;min-width:112px;padding:5px 9px;font-size:.8rem;border-radius:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.24);color:#fff}
+.admin-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border:1px solid transparent;white-space:nowrap}
+.admin-pill.pending{background:rgba(245,158,11,0.22);color:#ffd580;border-color:rgba(245,158,11,0.5)}
+.admin-pill.approved,.admin-pill.accepted,.admin-pill.delivered,.admin-pill.active{background:rgba(46,204,113,0.2);color:#9fffc2;border-color:rgba(46,204,113,0.5)}
+.admin-pill.preparing,.admin-pill.ready,.admin-pill.customer{background:rgba(59,130,246,0.22);color:#bfdbfe;border-color:rgba(59,130,246,0.5)}
+.admin-pill.rejected,.admin-pill.suspended,.admin-pill.cancelled,.admin-pill.admin{background:rgba(229,9,20,0.24);color:#ffb0b5;border-color:rgba(229,9,20,0.55)}
+.admin-pill.chef{background:rgba(245,158,11,0.22);color:#fde68a;border-color:rgba(245,158,11,0.5)}
+.admin-pill.hidden-pill{background:rgba(148,163,184,0.2);color:#e2e8f0;border-color:rgba(148,163,184,0.45)}
+.admin-pill.provider{background:rgba(255,255,255,0.08);color:#eadad2;border-color:rgba(255,255,255,0.2)}
+.admin-stars{color:var(--gold);letter-spacing:1px;font-size:.98rem}
+.admin-empty{text-align:center;padding:28px 16px;color:var(--soft);font-size:.95rem}
+.admin-desktop-only-msg{display:none;max-width:460px;margin:12vh auto;background:rgba(24,4,6,0.92);border:1px solid var(--gold);border-radius:20px;padding:24px;text-align:center;color:#fff}
+.admin-desktop-only-msg h3{color:var(--gold);margin-bottom:8px}
+.admin-desktop-only-msg p{color:var(--soft);margin-bottom:14px}
+.admin-only-desktop{display:inline-flex}
+@media(max-width:960px){
+  .admin-shell{grid-template-columns:1fr}
+  .admin-sidebar{position:static}
+  .admin-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #adminNavBtn,.admin-only-desktop{display:none!important}
+  .admin-shell{display:none}
+  .admin-desktop-only-msg{display:block}
+}
 #toast{position:fixed;bottom:78px;inset-inline:16px;margin:auto;max-width:420px;background:rgba(22,4,6,0.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border:1px solid rgba(229,9,20,0.75);padding:12px 18px;border-radius:14px;display:none;z-index:50;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.5),var(--glass-shine)}
 #toast a{color:#ff7b82;text-decoration:underline;font-weight:700;margin-inline-start:6px}
 @media(max-width:960px){
@@ -284,6 +360,7 @@ footer.site-footer{padding-bottom:84px}
 <a href="#about" data-t="About|ہمارے بارے میں"></a>
 <a href="#contact" data-t="Contact|رابطہ"></a>
 <a class="btn" style="padding:7px 16px" href="/app" data-t="Open App|ایپ کھولیں"></a>
+<button type="button" id="adminNavBtn" data-open-admin data-t="Admin Console|ایڈمن پینل"></button>
 <button id="lang" class="alt"></button>
 </div>
 </nav></header>
@@ -435,6 +512,7 @@ footer.site-footer{padding-bottom:84px}
           <li><button type="button" class="link-btn" data-policy="refund" data-t="Refund & Cancellation|رقم واپسی اور منسوخی"></button></li>
           <li><button type="button" class="link-btn" data-policy="hygiene" data-t="Food Safety & Hygiene|خوراک اور صفائی کی پالیسی"></button></li>
           <li><button type="button" class="link-btn" data-policy="chef" data-t="Home Chef Guidelines|ہوم شیف رہنما اصول"></button></li>
+          <li class="admin-only-desktop" style="display:list-item"><button type="button" class="link-btn" data-open-admin style="color:var(--gold);font-weight:700" data-t="Admin Console|ایڈمن پینل"></button></li>
         </ul>
       </div>
     </div>
@@ -478,6 +556,65 @@ footer.site-footer{padding-bottom:84px}
         <button type="button" class="btn" id="supportWhatsappBtn" data-t="Chat on WhatsApp|واٹس ایپ پر رابطہ کریں"></button>
         <a class="btn alt" href="#contact" data-close-modal="supportModal" data-t="Go to Contact Form|رابطہ فارم پر جائیں"></a>
         <a class="btn alt" href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gkk-modal-backdrop" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <div class="gkk-modal" style="max-width:460px">
+    <div class="gkk-modal-head">
+      <h3 id="adminAuthTitle" style="color:var(--gold)" data-t="Admin Console Sign In|ایڈمن پینل لاگ ان"></h3>
+      <button type="button" class="gkk-modal-close" data-close-modal="adminAuthModal" aria-label="Close">✕</button>
+    </div>
+    <div class="gkk-modal-body" id="adminAuthBody"></div>
+  </div>
+</div>
+
+<div class="admin-overlay" id="adminConsole" role="dialog" aria-modal="true" aria-label="Admin Console">
+  <div class="admin-desktop-only-msg">
+    <h3 data-t="Desktop / Laptop Only|صرف لیپ ٹاپ / ڈیسک ٹاپ کے لیے"></h3>
+    <p data-t="The Admin Console is designed for laptop and desktop screens. The mobile app is strictly for Home Chefs and customers.|ایڈمن پینل صرف لیپ ٹاپ اور ڈیسک ٹاپ اسکرینز کے لیے ہے۔ موبائل ایپ صرف ہوم شیفس اور صارفین کے لیے ہے۔"></p>
+    <button type="button" class="btn" id="closeAdminMobileBtn" data-t="Back to Website|ویب سائٹ پر واپس جائیں"></button>
+  </div>
+  <div class="admin-shell" id="adminShell"></div>
+</div>
+
+<div class="gkk-modal-backdrop" id="adminEditDishModal" role="dialog" aria-modal="true" aria-labelledby="adminEditDishTitle">
+  <div class="gkk-modal">
+    <div class="gkk-modal-head">
+      <h3 id="adminEditDishTitle" data-t="Edit Dish|ڈش میں ترمیم کریں"></h3>
+      <button type="button" class="gkk-modal-close" data-close-modal="adminEditDishModal" aria-label="Close">✕</button>
+    </div>
+    <form class="chef-inline-form" id="adminEditDishForm">
+      <label style="color:var(--soft);font-size:.86rem" data-t="Dish Title|ڈش کا نام"></label>
+      <input id="admEditTitle" name="title" minlength="2" maxlength="80" required>
+      <label style="color:var(--soft);font-size:.86rem" data-t="Price (PKR)|قیمت (روپے)"></label>
+      <input id="admEditPrice" name="price" type="number" min="50" max="50000" required>
+      <label style="color:var(--soft);font-size:.86rem" data-t="Category|قسم"></label>
+      <select id="admEditCat" name="category">
+        <option value="daily">Daily Menu</option>
+        <option value="frozen">Frozen</option>
+        <option value="special">Special Occasion</option>
+      </select>
+      <label style="color:var(--soft);font-size:.86rem" data-t="Description|تفصیل"></label>
+      <textarea id="admEditDesc" name="description" rows="3" maxlength="300"></textarea>
+      <button type="submit" class="btn" id="admEditSaveBtn" data-t="Save Changes|تبدیلیاں محفوظ کریں"></button>
+    </form>
+  </div>
+</div>
+
+<div class="gkk-modal-backdrop" id="adminConfirmModal" role="dialog" aria-modal="true" aria-labelledby="adminConfirmTitle">
+  <div class="gkk-modal" style="max-width:430px">
+    <div class="gkk-modal-head">
+      <h3 id="adminConfirmTitle" data-t="Confirm Delete|حذف کی تصدیق"></h3>
+      <button type="button" class="gkk-modal-close" data-close-modal="adminConfirmModal" aria-label="Close">✕</button>
+    </div>
+    <div class="gkk-modal-body">
+      <p id="adminConfirmMsg"></p>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <button type="button" class="btn" style="flex:1" id="adminConfirmYesBtn" data-t="Delete|حذف کریں"></button>
+        <button type="button" class="btn alt" style="flex:1" id="adminConfirmNoBtn" data-t="Cancel|منسوخ"></button>
       </div>
     </div>
   </div>
@@ -726,12 +863,24 @@ import {
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
 import {
   getFirestore,
+  collection,
   doc,
   getDoc,
   getDocFromServer,
+  getDocs,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  limit,
   writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+const ADMIN_EMAILS = ['orionfxservis@gmail.com', 'admin@orionfx.net'];
+const isAdminEmail = (email) => ADMIN_EMAILS.includes(String(email || '').trim().toLowerCase());
+const isDesktopView = () => window.innerWidth > 760;
 
 const KARACHI_AREAS = [
   'DHA','Clifton','Gulshan-e-Iqbal','Gulistan-e-Johar','PECHS','Bahadurabad',
@@ -750,6 +899,19 @@ let currentUser = null;
 let myChef = null;
 let loadingChef = false;
 let portalMsg = null; // { type: 'err' | 'ok' | 'info', text: string }
+let isAdminUser = false;
+let adminOpen = false;
+let adminLoaded = false;
+let adminSection = 'chefs';
+let adminData = { chefs: [], users: [], dishes: [], reviews: [], orders: [] };
+let adminUserSearch = '';
+let adminUserFilter = 'all';
+let adminDishSearch = '';
+let adminDishFilter = 'all';
+let adminReviewFilter = 'all';
+let adminOrderFilter = 'all';
+let editingDishId = null;
+let pendingConfirmFn = null;
 
 const isUr = () => document.documentElement.lang === 'ur';
 const t = (s) => s.split('|')[+isUr()];
@@ -855,6 +1017,7 @@ function renderPortal() {
         <div class="chef-sync-meta">${statusMap[st] || statusMap.pending}</div>
       </div>
       <a class="btn" href="/app">${t('Open Chef Hub in Mobile App|موبائل ایپ میں شیف ہب کھولیں')}</a>
+      ${isAdminUser ? `<button type="button" class="btn alt admin-only-desktop" data-open-admin>${t('Open Admin Console (Laptop)|ایڈمن پینل کھولیں (لیپ ٹاپ)')}</button>` : (isAdminEmail(currentUser.email) && !currentUser.emailVerified ? `<div class="chef-portal-msg err">${t('To open the Admin Console, please sign in with Google so your admin email is verified.|ایڈمن پینل کھولنے کے لیے براہ کرم گوگل اکاؤنٹ سے لاگ ان کریں تاکہ ای میل تصدیق شدہ ہو۔')}</div>` : '')}
       <p class="sync-pill-note">${t('Log in on mobile with this same Google or Facebook account.|موبائل ایپ میں اسی گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔')}</p>`;
     document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
     return;
@@ -876,6 +1039,7 @@ function renderPortal() {
       <button type="submit" class="btn" id="landingChefSubmitBtn">${t('Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں')}</button>
     </form>
     <a class="btn alt" href="/app">${t('Already Registered? Open Mobile App|پہلے سے رجسٹرڈ ہیں؟ ایپ کھولیں')}</a>
+    ${isAdminUser ? `<button type="button" class="btn alt admin-only-desktop" data-open-admin>${t('Open Admin Console (Laptop)|ایڈمن پینل کھولیں (لیپ ٹاپ)')}</button>` : (isAdminEmail(currentUser.email) && !currentUser.emailVerified ? `<div class="chef-portal-msg err">${t('To open the Admin Console, please sign in with Google so your admin email is verified.|ایڈمن پینل کھولنے کے لیے براہ کرم گوگل اکاؤنٹ سے لاگ ان کریں تاکہ ای میل تصدیق شدہ ہو۔')}</div>` : '')}
     <p class="form-note">${t('Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔')}</p>`;
   document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
   document.getElementById('landingChefForm')?.addEventListener('submit', submitChefProfile);
@@ -987,7 +1151,701 @@ async function submitChefProfile(e) {
   }
 }
 
-document.addEventListener('gkk-lang-change', renderPortal);
+document.addEventListener('gkk-lang-change', () => {
+  renderPortal();
+  if (adminOpen && isAdminUser) renderAdminConsole();
+});
+
+// ================= LAPTOP / DESKTOP ADMIN CONSOLE =================
+const adminOverlay = document.getElementById('adminConsole');
+const adminShell = document.getElementById('adminShell');
+const adminNavBtn = document.getElementById('adminNavBtn');
+
+function byCreatedDesc(a, b) {
+  return (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0);
+}
+
+function adminNotify(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.__admToastTimer);
+  window.__admToastTimer = setTimeout(() => { el.style.display = 'none'; }, 3600);
+}
+
+function openAdminConfirm(msg, onConfirm) {
+  document.getElementById('adminConfirmMsg').textContent = msg;
+  pendingConfirmFn = onConfirm;
+  document.getElementById('adminConfirmModal').classList.add('open');
+}
+
+function openAdminAuthModal() {
+  const modal = document.getElementById('adminAuthModal');
+  const body = document.getElementById('adminAuthBody');
+  if (!modal || !body) return;
+  if (!currentUser) {
+    body.innerHTML = `
+      <p>${t('Sign in with an authorized Admin Google account on a laptop or desktop to manage Home Chefs, Users, Dishes, Reviews, and Orders.|ہوم شیفس، صارفین، ڈشز، ریویوز اور آرڈرز منیج کرنے کے لیے مجاز ایڈمن گوگل اکاؤنٹ سے لاگ ان کریں۔')}</p>
+      <div class="auth-btn-stack" style="margin-top:6px">
+        <button type="button" class="btn-google" id="adminModalGoogleBtn"${fbReady ? '' : ' disabled'}>${GOOGLE_ICON}<span>${t('Login with Google Account|گوگل اکاؤنٹ سے لاگ ان کریں')}</span></button>
+      </div>`;
+    document.getElementById('adminModalGoogleBtn')?.addEventListener('click', async () => {
+      await handleSignIn(googleProvider);
+      if (isAdminUser) {
+        modal.classList.remove('open');
+        openAdminConsole();
+      }
+    });
+  } else if (isAdminEmail(currentUser.email) && !currentUser.emailVerified) {
+    body.innerHTML = `
+      <div class="chef-portal-msg err">${t('Your email is recognized as Admin, but this login method did not verify it. Please sign out and sign in with Google.|آپ کی ای میل ایڈمن کے طور پر درج ہے لیکن اس لاگ ان طریقے نے ای میل کی تصدیق نہیں کی۔ براہ کرم سائن آؤٹ کر کے گوگل سے لاگ ان کریں۔')}</div>
+      <div class="support-actions">
+        <button type="button" class="btn" id="adminModalSwitchBtn">${t('Sign Out & Sign In with Google|سائن آؤٹ کریں اور گوگل سے لاگ ان کریں')}</button>
+      </div>`;
+    document.getElementById('adminModalSwitchBtn')?.addEventListener('click', async () => {
+      await handleSignOut();
+      openAdminAuthModal();
+    });
+  } else {
+    body.innerHTML = `
+      <div class="chef-portal-msg err">${t('The signed-in account does not have Admin access.|موجودہ اکاؤنٹ کے پاس ایڈمن رسائی نہیں ہے۔')}</div>
+      <p style="font-size:.9rem;word-break:break-all">${esc(currentUser.email || currentUser.displayName || '')}</p>
+      <div class="support-actions">
+        <button type="button" class="btn" id="adminModalSwitchBtn">${t('Sign Out & Switch Account|سائن آؤٹ کر کے دوسرا اکاؤنٹ لگائیں')}</button>
+      </div>`;
+    document.getElementById('adminModalSwitchBtn')?.addEventListener('click', async () => {
+      await handleSignOut();
+      openAdminAuthModal();
+    });
+  }
+  modal.classList.add('open');
+}
+
+function openAdminConsole() {
+  if (!isAdminUser) {
+    openAdminAuthModal();
+    return;
+  }
+  document.getElementById('adminAuthModal')?.classList.remove('open');
+  adminOpen = true;
+  adminOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (isDesktopView()) {
+    loadAdminConsole();
+  }
+}
+
+function closeAdminConsole() {
+  adminOpen = false;
+  adminOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+  if (window.location.hash === '#admin') {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
+
+async function loadAdminConsole() {
+  if (!isAdminUser || !db) return;
+  adminLoaded = true;
+  adminShell.innerHTML = `<div class="admin-card" style="grid-column:1/-1"><div class="admin-empty">${t('Loading Admin Console data...|ایڈمن پینل لوڈ ہو رہا ہے...')}</div></div>`;
+  try {
+    const [cSnap, pSnap, uSnap, dSnap, rSnap, oSnap] = await Promise.all([
+      getDocs(query(collection(db, 'chefs'), limit(100))),
+      getDocs(query(collection(db, 'chefPrivate'), limit(100))),
+      getDocs(query(collection(db, 'users'), limit(100))),
+      getDocs(query(collection(db, 'dishes'), limit(100))),
+      getDocs(query(collection(db, 'reviews'), limit(100))),
+      getDocs(query(collection(db, 'orders'), limit(100)))
+    ]);
+    const privMap = new Map(pSnap.docs.map((d) => [d.id, d.data()]));
+    adminData = {
+      chefs: cSnap.docs.map((d) => ({ id: d.id, ...d.data(), priv: privMap.get(d.id) })).sort(byCreatedDesc),
+      users: uSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc),
+      dishes: dSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc),
+      reviews: rSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc),
+      orders: oSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc)
+    };
+    renderAdminConsole();
+  } catch (err) {
+    console.error('Admin load error:', JSON.stringify({
+      error: err instanceof Error ? err.message : String(err),
+      userId: auth?.currentUser?.uid,
+      operationType: 'list',
+      path: 'admin'
+    }));
+    adminShell.innerHTML = `<div class="admin-card" style="grid-column:1/-1"><div class="admin-empty">${t('Could not load admin data. Confirm you are signed in as the verified Admin.|ایڈمن ڈیٹا لوڈ نہیں ہو سکا۔ تصدیق کریں کہ آپ ایڈمن اکاؤنٹ سے لاگ ان ہیں۔')}</div><div style="text-align:center"><button type="button" class="btn alt" id="admCloseErrBtn">${t('Back to Website|ویب سائٹ پر واپس جائیں')}</button></div></div>`;
+    document.getElementById('admCloseErrBtn')?.addEventListener('click', closeAdminConsole);
+  }
+}
+
+function renderAdminConsole() {
+  if (!isAdminUser || !adminShell) return;
+  const { chefs, users, dishes, reviews, orders } = adminData;
+  const pendingChefs = chefs.filter((c) => c.status === 'pending').length;
+  const pendingReviews = reviews.filter((r) => r.status === 'pending').length;
+  const pendingOrders = orders.filter((o) => o.status === 'pending').length;
+
+  let panelHtml = '';
+  if (adminSection === 'chefs') {
+    panelHtml = `
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2>${t('Manage Home Chefs|ہوم شیفس کا انتظام')}</h2>
+            <p>${t('Approve new Karachi kitchens, reject incomplete requests, or suspend accounts.|نئے کراچی ہوم کچن منظور، مسترد یا معطل کریں۔')}</p>
+          </div>
+        </div>
+        ${chefs.length ? `<div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>${t('Kitchen|کچن')}</th>
+            <th>${t('Owner & Contact|مالک اور رابطہ')}</th>
+            <th>${t('Specialties & Bio|تخصص اور تعارف')}</th>
+            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Actions|عمل')}</th>
+          </tr></thead>
+          <tbody>
+            ${chefs.map((c) => `<tr>
+              <td><strong>${esc(c.kitchenName)}</strong><div class="admin-cell-sub">${esc(c.area)}, Karachi</div></td>
+              <td>${c.priv ? `<strong>${esc(c.priv.ownerName)}</strong><div class="admin-cell-sub">${esc(c.priv.phone)}</div><div class="admin-cell-sub">${esc(c.priv.email)}</div>` : '<span class="admin-cell-sub">—</span>'}</td>
+              <td><div>${esc(c.specialties)}</div><div class="admin-cell-sub">${esc(c.bio)}</div></td>
+              <td><span class="admin-pill ${esc(c.status)}">${esc(c.status)}</span></td>
+              <td><div class="admin-row-actions">
+                ${c.status !== 'approved' ? `<button type="button" class="admin-mini-btn ok" data-adm-chef="${esc(c.id)}" data-status="approved">${t('Approve|منظور')}</button>` : ''}
+                ${c.status === 'pending' ? `<button type="button" class="admin-mini-btn" data-adm-chef="${esc(c.id)}" data-status="rejected">${t('Reject|مسترد')}</button>` : ''}
+                ${c.status === 'approved' ? `<button type="button" class="admin-mini-btn warn" data-adm-chef="${esc(c.id)}" data-status="suspended">${t('Suspend|معطل')}</button>` : ''}
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>` : `<div class="admin-empty">${t('No Home Chef applications yet.|ابھی کوئی درخواست نہیں آئی۔')}</div>`}
+      </div>`;
+  } else if (adminSection === 'users') {
+    const q = adminUserSearch.trim().toLowerCase();
+    const filteredUsers = users.filter((u) => {
+      if (adminUserFilter === 'active' || adminUserFilter === 'suspended') {
+        if (u.status !== adminUserFilter) return false;
+      } else if (adminUserFilter !== 'all' && u.role !== adminUserFilter) {
+        return false;
+      }
+      if (q && !(`${u.displayName} ${u.email} ${u.area} ${u.provider}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    panelHtml = `
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2>${t('Manage Users|صارفین کا انتظام')}</h2>
+            <p>${t('Registered Google & Facebook accounts across the website and mobile app.|ویب سائٹ اور موبائل ایپ کے گوگل اور فیس بک صارفین۔')}</p>
+          </div>
+        </div>
+        <div class="admin-toolbar">
+          <input id="admUserSearch" type="search" value="${esc(adminUserSearch)}" placeholder="${esc(t('Search name, email, area...|نام، ای میل، علاقہ تلاش کریں...'))}">
+          <div class="admin-chips">
+            ${[['all', 'All|تمام'], ['active', 'Active|فعال'], ['suspended', 'Suspended|معطل'], ['customer', 'Customers|گاہک'], ['chef', 'Chefs|شیفس'], ['admin', 'Admins|ایڈمن']].map(([k, lbl]) =>
+              `<button type="button" class="admin-chip${adminUserFilter === k ? ' active' : ''}" data-adm-user-filter="${k}">${t(lbl)}</button>`
+            ).join('')}
+          </div>
+        </div>
+        ${filteredUsers.length ? `<div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>${t('User|صارف')}</th>
+            <th>${t('Provider|لاگ ان')}</th>
+            <th>${t('Area|علاقہ')}</th>
+            <th>${t('Role|کردار')}</th>
+            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Actions|عمل')}</th>
+          </tr></thead>
+          <tbody>
+            ${filteredUsers.map((u) => {
+              const isSelf = currentUser && u.id === currentUser.uid;
+              const roleVal = u.role || 'customer';
+              return `<tr>
+                <td><strong>${esc(u.displayName || 'User')}</strong>${isSelf ? ` <span class="admin-cell-sub">(${t('You|آپ')})</span>` : ''}<div class="admin-cell-sub">${esc(u.email || t('No email provided|ای میل نہیں'))}</div></td>
+                <td><span class="admin-pill provider">${esc(u.provider || 'other')}</span></td>
+                <td>${esc(u.area || 'Karachi')}</td>
+                <td><select class="admin-inline-select" data-adm-user-role="${esc(u.id)}"${isSelf ? ' disabled' : ''}>
+                  <option value="customer"${roleVal === 'customer' ? ' selected' : ''}>Customer</option>
+                  <option value="chef"${roleVal === 'chef' ? ' selected' : ''}>Chef</option>
+                  <option value="admin"${roleVal === 'admin' ? ' selected' : ''}>Admin</option>
+                </select></td>
+                <td><span class="admin-pill ${u.status === 'suspended' ? 'suspended' : 'active'}">${esc(u.status || 'active')}</span></td>
+                <td><div class="admin-row-actions">
+                  ${!isSelf ? `<button type="button" class="admin-mini-btn ${u.status === 'suspended' ? 'ok' : 'warn'}" data-adm-user-status="${esc(u.id)}" data-next-status="${u.status === 'suspended' ? 'active' : 'suspended'}">${u.status === 'suspended' ? t('Restore|بحال') : t('Suspend|معطل')}</button>` : '<span class="admin-cell-sub">—</span>'}
+                  ${!isSelf ? `<button type="button" class="admin-mini-btn danger" data-adm-del-user="${esc(u.id)}" data-label="${esc(u.displayName || u.email || u.id)}">${t('Delete|حذف')}</button>` : ''}
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>` : `<div class="admin-empty">${t('No users found yet. Accounts appear automatically when users sign in on the website or mobile app.|ابھی کوئی صارف نہیں ملا۔ لاگ ان کے بعد صارفین یہاں خودکار طور پر آ جائیں گے۔')}</div>`}
+      </div>`;
+  } else if (adminSection === 'dishes') {
+    const q = adminDishSearch.trim().toLowerCase();
+    const filteredDishes = dishes.filter((d) => {
+      if (adminDishFilter === 'available' && !d.available) return false;
+      if (adminDishFilter === 'hidden' && d.available) return false;
+      if (['daily', 'frozen', 'special'].includes(adminDishFilter) && d.category !== adminDishFilter) return false;
+      if (q && !(`${d.title} ${d.kitchenName} ${d.area} ${d.description}`.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    panelHtml = `
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2>${t('Manage Dishes|ڈشز کا انتظام')}</h2>
+            <p>${t('Edit dish titles/prices, hide or show items on the mobile app, or delete listings.|ڈش کے نام اور قیمت میں ترمیم کریں، چھپائیں یا حذف کریں۔')}</p>
+          </div>
+        </div>
+        <div class="admin-toolbar">
+          <input id="admDishSearch" type="search" value="${esc(adminDishSearch)}" placeholder="${esc(t('Search dish, kitchen, area...|ڈش، کچن یا علاقہ تلاش کریں...'))}">
+          <div class="admin-chips">
+            ${[['all', 'All|تمام'], ['available', 'Live|دستیاب'], ['hidden', 'Hidden|چھپی'], ['daily', 'Daily|روزانہ'], ['frozen', 'Frozen|فروزن'], ['special', 'Special|خصوصی']].map(([k, lbl]) =>
+              `<button type="button" class="admin-chip${adminDishFilter === k ? ' active' : ''}" data-adm-dish-filter="${k}">${t(lbl)}</button>`
+            ).join('')}
+          </div>
+        </div>
+        ${filteredDishes.length ? `<div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>${t('Photo|تصویر')}</th>
+            <th>${t('Dish|ڈش')}</th>
+            <th>${t('Kitchen|کچن')}</th>
+            <th>${t('Price|قیمت')}</th>
+            <th>${t('Category|قسم')}</th>
+            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Actions|عمل')}</th>
+          </tr></thead>
+          <tbody>
+            ${filteredDishes.map((d) => `<tr>
+              <td><img class="admin-thumb" src="${esc(d.imageKey)}" alt="${esc(d.title)}" loading="lazy"></td>
+              <td><strong>${esc(d.title)}</strong><div class="admin-cell-sub">${esc(d.description || '')}</div></td>
+              <td>${esc(d.kitchenName)}<div class="admin-cell-sub">${esc(d.area)}, Karachi</div></td>
+              <td><strong style="color:#ff868d">Rs ${esc(d.price)}</strong></td>
+              <td><span class="admin-pill provider">${esc(d.category)}</span></td>
+              <td><span class="admin-pill ${d.available ? 'approved' : 'hidden-pill'}">${d.available ? t('Live|دستیاب') : t('Hidden|چھپی')}</span></td>
+              <td><div class="admin-row-actions">
+                <button type="button" class="admin-mini-btn" data-adm-edit-dish="${esc(d.id)}">${t('Edit|ترمیم')}</button>
+                <button type="button" class="admin-mini-btn ${d.available ? 'warn' : 'ok'}" data-adm-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? t('Hide|چھپائیں') : t('Show|دکھائیں')}</button>
+                <button type="button" class="admin-mini-btn danger" data-adm-del-dish="${esc(d.id)}" data-label="${esc(d.title)}">${t('Delete|حذف')}</button>
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>` : `<div class="admin-empty">${t('No dishes found for this filter.|اس فلٹر کے تحت کوئی ڈش نہیں ملی۔')}</div>`}
+      </div>`;
+  } else if (adminSection === 'reviews') {
+    const filteredReviews = reviews.filter((r) => adminReviewFilter === 'all' || r.status === adminReviewFilter);
+    panelHtml = `
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2>${t('Manage Reviews|ریویوز کا انتظام')}</h2>
+            <p>${t('Approve, hide, or delete customer ratings submitted from delivered mobile orders.|موبائل آرڈرز سے موصول ہونے والے ریویوز منظور، چھپائیں یا حذف کریں۔')}</p>
+          </div>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-chips">
+            ${[['all', 'All|تمام'], ['pending', 'Pending|زیر التواء'], ['approved', 'Approved|منظور'], ['hidden', 'Hidden|چھپے']].map(([k, lbl]) =>
+              `<button type="button" class="admin-chip${adminReviewFilter === k ? ' active' : ''}" data-adm-review-filter="${k}">${t(lbl)}</button>`
+            ).join('')}
+          </div>
+        </div>
+        ${filteredReviews.length ? `<div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>${t('Rating|ریٹنگ')}</th>
+            <th>${t('Customer|صارف')}</th>
+            <th>${t('Kitchen / Dish|کچن / ڈش')}</th>
+            <th>${t('Comment|رائے')}</th>
+            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Actions|عمل')}</th>
+          </tr></thead>
+          <tbody>
+            ${filteredReviews.map((r) => {
+              const n = Math.max(1, Math.min(5, Number(r.rating) || 5));
+              const stars = '★'.repeat(n) + '☆'.repeat(5 - n);
+              const cls = r.status === 'hidden' ? 'hidden-pill' : r.status;
+              return `<tr>
+                <td><span class="admin-stars">${stars}</span></td>
+                <td><strong>${esc(r.userName)}</strong></td>
+                <td>${esc(r.kitchenName)}${r.dishTitle ? `<div class="admin-cell-sub">${esc(r.dishTitle)}</div>` : ''}</td>
+                <td>${esc(r.comment)}</td>
+                <td><span class="admin-pill ${esc(cls)}">${esc(r.status)}</span></td>
+                <td><div class="admin-row-actions">
+                  ${r.status !== 'approved' ? `<button type="button" class="admin-mini-btn ok" data-adm-review-status="${esc(r.id)}" data-status="approved">${t('Approve|منظور')}</button>` : ''}
+                  ${r.status !== 'hidden' ? `<button type="button" class="admin-mini-btn warn" data-adm-review-status="${esc(r.id)}" data-status="hidden">${t('Hide|چھپائیں')}</button>` : ''}
+                  <button type="button" class="admin-mini-btn danger" data-adm-del-review="${esc(r.id)}" data-label="${esc(r.userName)}">${t('Delete|حذف')}</button>
+                </div></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>` : `<div class="admin-empty">${t('No customer reviews yet. Reviews appear here after customers rate delivered orders.|ابھی کوئی ریویو نہیں ہے۔ مکمل شدہ آرڈرز پر صارفین کی رائے یہاں نظر آئے گی۔')}</div>`}
+      </div>`;
+  } else {
+    const filteredOrders = orders.filter((o) => {
+      if (adminOrderFilter === 'all') return true;
+      if (adminOrderFilter === 'active') return ['accepted', 'preparing', 'ready'].includes(o.status);
+      return o.status === adminOrderFilter;
+    });
+    panelHtml = `
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <div>
+            <h2>${t('Manage Orders|آرڈرز کا انتظام')}</h2>
+            <p>${t('Track live orders placed on the mobile app across Karachi.|موبائل ایپ پر دیے گئے کراچی بھر کے آرڈرز دیکھیں۔')}</p>
+          </div>
+        </div>
+        <div class="admin-toolbar">
+          <div class="admin-chips">
+            ${[['all', 'All|تمام'], ['pending', 'Pending|زیر التواء'], ['active', 'In Progress|جاری'], ['delivered', 'Delivered|پہنچ گئے'], ['cancelled', 'Cancelled|منسوخ']].map(([k, lbl]) =>
+              `<button type="button" class="admin-chip${adminOrderFilter === k ? ' active' : ''}" data-adm-order-filter="${k}">${t(lbl)}</button>`
+            ).join('')}
+          </div>
+        </div>
+        ${filteredOrders.length ? `<div class="admin-table-wrap"><table class="admin-table">
+          <thead><tr>
+            <th>${t('Order|آرڈر')}</th>
+            <th>${t('Customer|صارف')}</th>
+            <th>${t('Kitchen|کچن')}</th>
+            <th>${t('Total|کل')}</th>
+            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Actions|عمل')}</th>
+          </tr></thead>
+          <tbody>
+            ${filteredOrders.map((o) => `<tr>
+              <td><strong>${esc(o.dishTitle)} × ${esc(o.quantity)}</strong><div class="admin-cell-sub">${esc(o.deliveryAddress || '')}</div></td>
+              <td>${esc(o.customerName)}<div class="admin-cell-sub">${esc(o.customerPhone)}</div></td>
+              <td>${esc(o.kitchenName)}<div class="admin-cell-sub">${esc(o.area)}, Karachi</div></td>
+              <td><strong style="color:#ff868d">Rs ${esc(o.totalPrice)}</strong></td>
+              <td><span class="admin-pill ${esc(o.status)}">${esc(o.status)}</span></td>
+              <td><div class="admin-row-actions">
+                <select class="admin-inline-select" data-adm-order-status="${esc(o.id)}">
+                  ${['pending', 'accepted', 'preparing', 'ready', 'delivered', 'cancelled'].map((st) =>
+                    `<option value="${st}"${o.status === st ? ' selected' : ''}>${st}</option>`
+                  ).join('')}
+                </select>
+                <button type="button" class="admin-mini-btn danger" data-adm-del-order="${esc(o.id)}" data-label="${esc(o.dishTitle)}">${t('Delete|حذف')}</button>
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>` : `<div class="admin-empty">${t('No orders match this filter.|اس فلٹر کے تحت کوئی آرڈر نہیں ملا۔')}</div>`}
+      </div>`;
+  }
+
+  adminShell.innerHTML = `
+    <aside class="admin-sidebar">
+      <div class="admin-side-brand">
+        <img src="./assets/logo/gkk.png" alt="GKK">
+        <div>
+          <strong>${t('Admin Console|ایڈمن پینل')}</strong>
+          <small>${t('Laptop Workspace|لیپ ٹاپ ورک اسپیس')}</small>
+        </div>
+      </div>
+      <div class="admin-side-nav">
+        <button type="button" class="admin-nav-item${adminSection === 'chefs' ? ' active' : ''}" data-adm-sec="chefs"><span>${t('Home Chefs|ہوم شیفس')}</span>${pendingChefs ? `<span class="admin-badge">${pendingChefs}</span>` : ''}</button>
+        <button type="button" class="admin-nav-item${adminSection === 'users' ? ' active' : ''}" data-adm-sec="users"><span>${t('Manage Users|صارفین کا انتظام')}</span><span class="admin-badge">${users.length}</span></button>
+        <button type="button" class="admin-nav-item${adminSection === 'dishes' ? ' active' : ''}" data-adm-sec="dishes"><span>${t('Manage Dishes|ڈشز کا انتظام')}</span><span class="admin-badge">${dishes.length}</span></button>
+        <button type="button" class="admin-nav-item${adminSection === 'reviews' ? ' active' : ''}" data-adm-sec="reviews"><span>${t('Manage Reviews|ریویوز کا انتظام')}</span>${pendingReviews ? `<span class="admin-badge">${pendingReviews}</span>` : ''}</button>
+        <button type="button" class="admin-nav-item${adminSection === 'orders' ? ' active' : ''}" data-adm-sec="orders"><span>${t('Orders|آرڈرز')}</span>${pendingOrders ? `<span class="admin-badge">${pendingOrders}</span>` : ''}</button>
+      </div>
+      <div class="admin-side-user">${esc(currentUser?.email || currentUser?.displayName || 'Admin')}</div>
+      <div class="admin-side-actions">
+        <button type="button" class="btn alt" id="admRefreshBtn">${t('Refresh Data|ڈیٹا تازہ کریں')}</button>
+        <button type="button" class="btn" id="admCloseBtn">${t('Back to Website|ویب سائٹ پر واپس جائیں')}</button>
+      </div>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-kpis">
+        <button type="button" class="admin-kpi${adminSection === 'chefs' ? ' active' : ''}" data-adm-sec="chefs"><strong>${chefs.length}</strong><span>${t('Home Chefs|ہوم شیفس')}</span></button>
+        <button type="button" class="admin-kpi${adminSection === 'users' ? ' active' : ''}" data-adm-sec="users"><strong>${users.length}</strong><span>${t('Users|صارفین')}</span></button>
+        <button type="button" class="admin-kpi${adminSection === 'dishes' ? ' active' : ''}" data-adm-sec="dishes"><strong>${dishes.length}</strong><span>${t('Dishes|ڈشز')}</span></button>
+        <button type="button" class="admin-kpi${adminSection === 'reviews' ? ' active' : ''}" data-adm-sec="reviews"><strong>${reviews.length}</strong><span>${t('Reviews|ریویوز')}</span></button>
+        <button type="button" class="admin-kpi${adminSection === 'orders' ? ' active' : ''}" data-adm-sec="orders"><strong>${orders.length}</strong><span>${t('Orders|آرڈرز')}</span></button>
+      </div>
+      ${panelHtml}
+    </div>`;
+
+  document.getElementById('admRefreshBtn')?.addEventListener('click', loadAdminConsole);
+  document.getElementById('admCloseBtn')?.addEventListener('click', closeAdminConsole);
+  const uSearch = document.getElementById('admUserSearch');
+  if (uSearch) {
+    uSearch.oninput = (e) => {
+      adminUserSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderAdminConsole();
+      const next = document.getElementById('admUserSearch');
+      if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    };
+  }
+  const dSearch = document.getElementById('admDishSearch');
+  if (dSearch) {
+    dSearch.oninput = (e) => {
+      adminDishSearch = e.target.value;
+      const pos = e.target.selectionStart;
+      renderAdminConsole();
+      const next = document.getElementById('admDishSearch');
+      if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+    };
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('[data-open-admin]')) {
+    openAdminConsole();
+    return;
+  }
+  const secBtn = e.target.closest('[data-adm-sec]');
+  if (secBtn) {
+    adminSection = secBtn.dataset.admSec;
+    renderAdminConsole();
+    return;
+  }
+  const uf = e.target.closest('[data-adm-user-filter]');
+  if (uf) { adminUserFilter = uf.dataset.admUserFilter; renderAdminConsole(); return; }
+  const df = e.target.closest('[data-adm-dish-filter]');
+  if (df) { adminDishFilter = df.dataset.admDishFilter; renderAdminConsole(); return; }
+  const rf = e.target.closest('[data-adm-review-filter]');
+  if (rf) { adminReviewFilter = rf.dataset.admReviewFilter; renderAdminConsole(); return; }
+  const of = e.target.closest('[data-adm-order-filter]');
+  if (of) { adminOrderFilter = of.dataset.admOrderFilter; renderAdminConsole(); return; }
+
+  const chefBtn = e.target.closest('[data-adm-chef]');
+  if (chefBtn) {
+    chefBtn.disabled = true;
+    const chefId = chefBtn.dataset.admChef;
+    const status = chefBtn.dataset.status;
+    try {
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'chefs', chefId), { status, updatedAt: serverTimestamp() });
+      const dishSnap = await getDocs(query(collection(db, 'dishes'), where('chefId', '==', chefId), limit(50)));
+      dishSnap.docs.forEach((d) => batch.update(d.ref, { chefStatus: status, updatedAt: serverTimestamp() }));
+      await batch.commit();
+      adminNotify(t(`Chef marked as ${status}.|شیف کا اسٹیٹس ${status} کر دیا گیا۔`));
+      await loadAdminConsole();
+    } catch (err) {
+      console.error('Admin chef update failed:', err);
+      adminNotify(t('Could not update chef status.|شیف اسٹیٹس اپڈیٹ نہیں ہو سکا۔'));
+    }
+    return;
+  }
+
+  const uStatusBtn = e.target.closest('[data-adm-user-status]');
+  if (uStatusBtn) {
+    uStatusBtn.disabled = true;
+    const uid = uStatusBtn.dataset.admUserStatus;
+    const status = uStatusBtn.dataset.nextStatus;
+    try {
+      await updateDoc(doc(db, 'users', uid), { status, updatedAt: serverTimestamp() });
+      const u = adminData.users.find((x) => x.id === uid);
+      if (u) u.status = status;
+      adminNotify(t(`User marked as ${status}.|صارف کا اسٹیٹس ${status} کر دیا گیا۔`));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Admin user status error:', err);
+      adminNotify(t('Could not update user.|صارف اپڈیٹ نہیں ہو سکا۔'));
+    }
+    return;
+  }
+
+  const uDelBtn = e.target.closest('[data-adm-del-user]');
+  if (uDelBtn) {
+    const uid = uDelBtn.dataset.admDelUser;
+    openAdminConfirm(t(`Delete user record for "${uDelBtn.dataset.label}"?|کیا "${uDelBtn.dataset.label}" کا صارف ریکارڈ حذف کریں؟`), async () => {
+      try {
+        await deleteDoc(doc(db, 'users', uid));
+        adminData.users = adminData.users.filter((x) => x.id !== uid);
+        adminNotify(t('User deleted.|صارف حذف ہو گیا۔'));
+        renderAdminConsole();
+      } catch (err) {
+        console.error('Delete user error:', err);
+        adminNotify(t('Could not delete user.|صارف حذف نہیں ہو سکا۔'));
+      }
+    });
+    return;
+  }
+
+  const editDishBtn = e.target.closest('[data-adm-edit-dish]');
+  if (editDishBtn) {
+    const d = adminData.dishes.find((x) => x.id === editDishBtn.dataset.admEditDish);
+    if (d) {
+      editingDishId = d.id;
+      document.getElementById('admEditTitle').value = d.title || '';
+      document.getElementById('admEditPrice').value = String(d.price || '');
+      document.getElementById('admEditCat').value = d.category || 'daily';
+      document.getElementById('admEditDesc').value = d.description || '';
+      document.getElementById('adminEditDishModal').classList.add('open');
+    }
+    return;
+  }
+
+  const toggleDishBtn = e.target.closest('[data-adm-toggle-dish]');
+  if (toggleDishBtn) {
+    const id = toggleDishBtn.dataset.admToggleDish;
+    const available = toggleDishBtn.dataset.avail !== '1';
+    try {
+      await updateDoc(doc(db, 'dishes', id), { available, updatedAt: serverTimestamp() });
+      const d = adminData.dishes.find((x) => x.id === id);
+      if (d) d.available = available;
+      adminNotify(available ? t('Dish is now live.|ڈش اب دستیاب ہے۔') : t('Dish hidden from mobile app.|ڈش موبائل ایپ سے چھپا دی گئی۔'));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Toggle dish error:', err);
+      adminNotify(t('Could not update dish.|ڈش اپڈیٹ نہیں ہو سکی۔'));
+    }
+    return;
+  }
+
+  const delDishBtn = e.target.closest('[data-adm-del-dish]');
+  if (delDishBtn) {
+    const id = delDishBtn.dataset.admDelDish;
+    openAdminConfirm(t(`Delete dish "${delDishBtn.dataset.label}"?|کیا ڈش "${delDishBtn.dataset.label}" حذف کریں؟`), async () => {
+      try {
+        await deleteDoc(doc(db, 'dishes', id));
+        adminData.dishes = adminData.dishes.filter((x) => x.id !== id);
+        adminNotify(t('Dish deleted.|ڈش حذف ہو گئی۔'));
+        renderAdminConsole();
+      } catch (err) {
+        console.error('Delete dish error:', err);
+        adminNotify(t('Could not delete dish.|ڈش حذف نہیں ہو سکی۔'));
+      }
+    });
+    return;
+  }
+
+  const revStatusBtn = e.target.closest('[data-adm-review-status]');
+  if (revStatusBtn) {
+    const id = revStatusBtn.dataset.admReviewStatus;
+    const status = revStatusBtn.dataset.status;
+    try {
+      await updateDoc(doc(db, 'reviews', id), { status, updatedAt: serverTimestamp() });
+      const r = adminData.reviews.find((x) => x.id === id);
+      if (r) r.status = status;
+      adminNotify(t(`Review marked as ${status}.|ریویو کا اسٹیٹس ${status} کر دیا گیا۔`));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Review update error:', err);
+      adminNotify(t('Could not update review.|ریویو اپڈیٹ نہیں ہو سکا۔'));
+    }
+    return;
+  }
+
+  const delRevBtn = e.target.closest('[data-adm-del-review]');
+  if (delRevBtn) {
+    const id = delRevBtn.dataset.admDelReview;
+    openAdminConfirm(t(`Delete review by "${delRevBtn.dataset.label}"?|کیا "${delRevBtn.dataset.label}" کا ریویو حذف کریں؟`), async () => {
+      try {
+        await deleteDoc(doc(db, 'reviews', id));
+        adminData.reviews = adminData.reviews.filter((x) => x.id !== id);
+        adminNotify(t('Review deleted.|ریویو حذف ہو گیا۔'));
+        renderAdminConsole();
+      } catch (err) {
+        console.error('Delete review error:', err);
+        adminNotify(t('Could not delete review.|ریویو حذف نہیں ہو سکا۔'));
+      }
+    });
+    return;
+  }
+
+  const delOrderBtn = e.target.closest('[data-adm-del-order]');
+  if (delOrderBtn) {
+    const id = delOrderBtn.dataset.admDelOrder;
+    openAdminConfirm(t(`Delete order for "${delOrderBtn.dataset.label}"?|کیا "${delOrderBtn.dataset.label}" کا آرڈر حذف کریں؟`), async () => {
+      try {
+        await deleteDoc(doc(db, 'orders', id));
+        adminData.orders = adminData.orders.filter((x) => x.id !== id);
+        adminNotify(t('Order deleted.|آرڈر حذف ہو گیا۔'));
+        renderAdminConsole();
+      } catch (err) {
+        console.error('Delete order error:', err);
+        adminNotify(t('Could not delete order.|آرڈر حذف نہیں ہو سکا۔'));
+      }
+    });
+  }
+});
+
+document.addEventListener('change', async (e) => {
+  const roleSel = e.target.closest('[data-adm-user-role]');
+  if (roleSel) {
+    const uid = roleSel.dataset.admUserRole;
+    const role = roleSel.value;
+    try {
+      await updateDoc(doc(db, 'users', uid), { role, updatedAt: serverTimestamp() });
+      const u = adminData.users.find((x) => x.id === uid);
+      if (u) u.role = role;
+      adminNotify(t(`Role updated to ${role}.|کردار ${role} کر دیا گیا۔`));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Role update error:', err);
+      adminNotify(t('Could not update role.|کردار تبدیل نہیں ہو سکا۔'));
+    }
+    return;
+  }
+  const orderSel = e.target.closest('[data-adm-order-status]');
+  if (orderSel) {
+    const id = orderSel.dataset.admOrderStatus;
+    const status = orderSel.value;
+    try {
+      await updateDoc(doc(db, 'orders', id), { status, updatedAt: serverTimestamp() });
+      const o = adminData.orders.find((x) => x.id === id);
+      if (o) o.status = status;
+      adminNotify(t(`Order updated to ${status}.|آرڈر ${status} کر دیا گیا۔`));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Order update error:', err);
+      adminNotify(t('Could not update order.|آرڈر اپڈیٹ نہیں ہو سکا۔'));
+    }
+  }
+});
+
+document.getElementById('closeAdminMobileBtn')?.addEventListener('click', closeAdminConsole);
+document.getElementById('adminConfirmNoBtn')?.addEventListener('click', () => {
+  pendingConfirmFn = null;
+  document.getElementById('adminConfirmModal').classList.remove('open');
+});
+document.getElementById('adminConfirmYesBtn')?.addEventListener('click', async () => {
+  const fn = pendingConfirmFn;
+  pendingConfirmFn = null;
+  document.getElementById('adminConfirmModal').classList.remove('open');
+  if (fn) await fn();
+});
+document.getElementById('adminEditDishForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!isAdminUser || !editingDishId) return;
+  const f = new FormData(e.target);
+  const title = String(f.get('title') || '').trim();
+  const price = Number(f.get('price'));
+  const category = String(f.get('category') || 'daily');
+  const description = String(f.get('description') || '').trim();
+  if (title.length < 2 || !(price >= 50 && price <= 50000)) {
+    adminNotify(t('Please enter a valid title and price.|درست نام اور قیمت درج کریں۔'));
+    return;
+  }
+  const btn = document.getElementById('admEditSaveBtn');
+  if (btn) btn.disabled = true;
+  try {
+    await updateDoc(doc(db, 'dishes', editingDishId), {
+      title: title.slice(0, 80),
+      price,
+      category,
+      description: description.slice(0, 300),
+      updatedAt: serverTimestamp()
+    });
+    document.getElementById('adminEditDishModal').classList.remove('open');
+    adminNotify(t('Dish updated.|ڈش اپڈیٹ ہو گئی۔'));
+    await loadAdminConsole();
+  } catch (err) {
+    console.error('Dish edit error:', err);
+    adminNotify(t('Could not update dish.|ڈش اپڈیٹ نہیں ہو سکی۔'));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && adminOpen && !document.querySelector('.gkk-modal-backdrop.open')) {
+    closeAdminConsole();
+  }
+});
+window.addEventListener('resize', () => {
+  if (adminOpen && isAdminUser && isDesktopView() && !adminLoaded) {
+    loadAdminConsole();
+  }
+});
 
 async function testConnection() {
   try {
@@ -996,6 +1854,44 @@ async function testConnection() {
     if (error instanceof Error && error.message.includes('the client is offline')) {
       console.error('Please check your Firebase configuration.');
     }
+  }
+}
+
+async function syncUserProfile(user) {
+  if (!user || !db) return;
+  const key = 'gkk_user_synced_' + user.uid;
+  if (sessionStorage.getItem(key) === '1') return;
+  try {
+    const ref = doc(db, 'users', user.uid);
+    const snap = await getDoc(ref);
+    const ids = (user.providerData || []).map((p) => p.providerId);
+    const provider = ids.includes('google.com') ? 'google' : (ids.includes('facebook.com') ? 'facebook' : 'other');
+    const displayName = (user.displayName || user.email || 'User').slice(0, 80);
+    const area = (localStorage.getItem('gkk_karachi_area') || '').slice(0, 60);
+    if (!snap.exists()) {
+      await setDoc(ref, {
+        uid: user.uid,
+        displayName,
+        email: (user.email || '').slice(0, 120),
+        provider,
+        role: 'customer',
+        status: 'active',
+        area,
+        lastLoginAt: serverTimestamp(),
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    } else {
+      await updateDoc(ref, {
+        displayName,
+        area,
+        lastLoginAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    }
+    sessionStorage.setItem(key, '1');
+  } catch (err) {
+    console.warn('User sync skipped:', err?.code || err?.message || err);
   }
 }
 
@@ -1016,9 +1912,32 @@ async function initAuthPortal() {
       currentUser = user;
       myChef = null;
       portalMsg = null;
+      isAdminUser = false;
+      adminLoaded = false;
       if (user) {
+        syncUserProfile(user);
+        if (user.emailVerified && isAdminEmail(user.email)) {
+          isAdminUser = true;
+        } else {
+          try {
+            const adminDoc = await getDoc(doc(db, 'admins', user.uid));
+            if (adminDoc.exists()) isAdminUser = true;
+          } catch {
+            isAdminUser = false;
+          }
+        }
+        adminNavBtn?.classList.toggle('visible', isAdminUser);
+        if (isAdminUser && document.getElementById('adminAuthModal')?.classList.contains('open')) {
+          document.getElementById('adminAuthModal').classList.remove('open');
+          openAdminConsole();
+        }
         await fetchChefProfile(user.uid);
+        if (isAdminUser && window.location.hash === '#admin' && !adminOpen) {
+          openAdminConsole();
+        }
       } else {
+        adminNavBtn?.classList.remove('visible');
+        if (adminOpen) closeAdminConsole();
         renderPortal();
       }
     });
