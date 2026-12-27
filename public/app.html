@@ -11,7 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="GKK" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="icon" type="image/png" href="./assets/logo/gkk.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+<link rel="shortcut icon" type="image/png" href="./pwa-192x192.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -296,7 +298,7 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
   <!-- MAIN APP SHELL -->
   <header class="topbar">
     <div class="brand-row">
-      <button type="button" class="brand-dot" id="showWelcomeBtn" title="Welcome Screen" style="border:0;cursor:pointer;color:#fff">GKK</button>
+      <button type="button" class="brand-dot" id="showWelcomeBtn" title="Welcome Screen" aria-label="Ghar Ka Khana" style="border:0;padding:0;width:auto;height:36px;cursor:pointer;background:transparent;box-shadow:none"><img src="./assets/logo/gkk.png" alt="Ghar Ka Khana" style="height:36px;width:auto;display:block;object-fit:contain"></button>
       <button type="button" class="loc-btn" id="openLocBtn" aria-label="Change Karachi Area">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
         <span id="activeAreaLabel">Karachi</span>

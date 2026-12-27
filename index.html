@@ -13,7 +13,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="GKK" />
 <link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="icon" type="image/png" href="./assets/logo/gkk.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
+<link rel="shortcut icon" type="image/png" href="./pwa-192x192.png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -72,7 +74,8 @@ a{color:inherit;text-decoration:none}
 .wrap{width:min(1440px,100% - clamp(24px,5vw,72px));margin-inline:auto}
 header{position:sticky;top:0;z-index:20;background:rgba(12,2,3,0.56);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--glass-border);box-shadow:0 6px 28px rgba(0,0,0,0.32),var(--glass-shine)}
 nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
-.logo{font-size:1.4rem;font-weight:800;color:var(--red-bright)}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--red-bright)}
+.logo-mark{height:46px;width:auto;flex-shrink:0;display:block;object-fit:contain;filter:drop-shadow(0 3px 10px rgba(0,0,0,0.45))}
 #links{display:flex;gap:24px;align-items:center;font-weight:700}
 #links a:hover{color:var(--red-bright)}
 button,.btn{font:700 1rem "Nunito Sans",sans-serif;border:1.5px solid rgba(255,95,103,0.65);border-radius:99px;padding:9px 20px;background:rgba(229,9,20,0.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;cursor:pointer;display:inline-block;box-shadow:0 6px 18px rgba(229,9,20,0.28),var(--glass-shine);transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
@@ -134,9 +137,44 @@ input::placeholder,textarea::placeholder{color:#baa4a4}
 .on .dish:nth-of-type(n+4){animation-delay:.36s}
 @keyframes pop{from{opacity:0;transform:translateY(28px) scale(.92)}}
 @media(prefers-reduced-motion:reduce){.on .dish{animation:none}}
-footer{background:rgba(229,9,20,0.78);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-top:1px solid rgba(255,255,255,0.2);color:#fff;padding:24px;text-align:center;font-weight:700}
-#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:420px;background:rgba(22,4,6,0.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border:1px solid rgba(229,9,20,0.75);padding:12px 18px;border-radius:14px;display:none;z-index:30;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.5),var(--glass-shine)}
+footer.site-footer{background:linear-gradient(180deg,rgba(26,4,6,0.78),rgba(12,2,3,0.92));-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid rgba(229,9,20,0.52);color:#fff;padding:46px 0 24px;margin-top:24px;box-shadow:0 -10px 36px rgba(0,0,0,0.38)}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:32px;align-items:start}
+.footer-brand .logo{display:inline-flex;font-size:1.55rem;margin-bottom:10px}
+.footer-brand p{color:var(--soft);font-size:.96rem;line-height:1.65;max-width:340px;margin-bottom:16px}
+.footer-col h3{font-size:1.12rem;color:#fff;margin-bottom:14px;padding-bottom:6px;border-bottom:2px solid rgba(229,9,20,0.55);display:inline-block}
+.footer-links{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+.footer-links a,.footer-links button.link-btn{background:none;border:0;padding:0;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;color:var(--soft);font-weight:600;font-size:.96rem;cursor:pointer;text-align:start;transition:color .2s,transform .2s;display:inline-flex;align-items:center;gap:6px}
+.footer-links a:hover,.footer-links button.link-btn:hover{color:var(--red-bright);transform:translateX(3px);background:none;border:0;box-shadow:none}
+[lang=ur] .footer-links a:hover,[lang=ur] .footer-links button.link-btn:hover{transform:translateX(-3px)}
+.social-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.social-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:0;box-shadow:0 4px 12px rgba(0,0,0,0.3);transition:background .2s,border-color .2s,transform .2s}
+.social-btn:hover{background:var(--red);border-color:#ff7e85;transform:translateY(-2px)}
+.social-btn svg{width:18px;height:18px}
+.footer-bottom{margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:.92rem}
+/* Floating right-side Support + Go to Top buttons */
+.fab-stack{position:fixed;right:20px;bottom:20px;z-index:26;display:flex;align-items:center;gap:10px;direction:ltr}
+.fab-support{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:99px;background:rgba(24,5,7,0.84);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1.5px solid rgba(229,9,20,0.75);color:#fff;font-size:.94rem;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.45),0 0 18px rgba(229,9,20,0.25),var(--glass-shine);transition:background .2s,transform .2s,border-color .2s}
+.fab-support:hover{background:var(--red);border-color:#ff8a90;transform:translateY(-2px)}
+.fab-support svg{width:18px;height:18px;flex-shrink:0}
+.fab-top{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(229,9,20,0.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid rgba(255,115,122,0.78);color:#fff;cursor:pointer;box-shadow:0 10px 26px rgba(229,9,20,0.38),var(--glass-shine);transition:background .2s,transform .2s}
+.fab-top:hover{background:var(--red-bright);transform:translateY(-3px)}
+.fab-top svg{width:20px;height:20px}
+/* Policy & Support Modals */
+.gkk-modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(6,1,2,0.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
+.gkk-modal-backdrop.open{display:flex}
+.gkk-modal{width:100%;max-width:560px;max-height:84vh;overflow-y:auto;background:rgba(22,4,6,0.94);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(229,9,20,0.55);border-radius:22px;padding:24px;color:#fff;box-shadow:0 24px 64px rgba(0,0,0,0.65),var(--glass-shine)}
+.gkk-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.12)}
+.gkk-modal-head h3{color:var(--red-bright);font-size:1.35rem;margin:0}
+.gkk-modal-close{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;flex-shrink:0;box-shadow:none}
+.gkk-modal-close:hover{background:var(--red);border-color:#ff7e85;transform:none}
+.gkk-modal-body{color:var(--soft);font-size:.98rem;line-height:1.7;display:grid;gap:10px}
+.support-actions{display:grid;gap:10px;margin-top:6px}
+.support-actions .btn,.support-actions button{width:100%;text-align:center}
+#toast{position:fixed;bottom:78px;inset-inline:16px;margin:auto;max-width:420px;background:rgba(22,4,6,0.88);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);color:#fff;border:1px solid rgba(229,9,20,0.75);padding:12px 18px;border-radius:14px;display:none;z-index:50;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,0.5),var(--glass-shine)}
 #toast a{color:#ff7b82;text-decoration:underline;font-weight:700;margin-inline-start:6px}
+@media(max-width:960px){
+.footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+}
 @media(max-width:760px){
 .hero,.two{grid-template-columns:1fr}
 .plate-wrap{max-width:290px}
@@ -144,6 +182,13 @@ footer{background:rgba(229,9,20,0.78);-webkit-backdrop-filter:blur(16px) saturat
 #links{display:none;position:absolute;top:100%;inset-inline:0;background:rgba(14,2,4,0.82);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);flex-direction:column;padding:18px;border-bottom:1px solid var(--glass-border)}
 #links.open{display:flex}
 .row{border-radius:24px}
+}
+@media(max-width:560px){
+.footer-grid{grid-template-columns:1fr;gap:24px}
+footer.site-footer{padding-bottom:84px}
+.fab-stack{right:14px;bottom:14px;gap:8px}
+.fab-support{height:40px;padding:0 13px;font-size:.86rem}
+.fab-top{width:40px;height:40px}
 }
 </style>
 </head>
@@ -158,7 +203,7 @@ footer{background:rgba(229,9,20,0.78);-webkit-backdrop-filter:blur(16px) saturat
 </div>
 <div class="bg-overlay" aria-hidden="true"></div>
 <header><nav class="wrap">
-<a class="logo" href="#home" data-t="Ghar Ka Khana|گھر کا کھانا"></a>
+<a class="logo" href="#home"><img class="logo-mark" src="./assets/logo/gkk.png" alt="Ghar Ka Khana logo"><span data-t="Ghar Ka Khana|گھر کا کھانا"></span></a>
 <button id="burger" class="alt" aria-label="Menu" aria-expanded="false">☰</button>
 <div id="links">
 <a href="#chefs" data-t="Home Chefs|ہوم شیف"></a>
@@ -247,7 +292,107 @@ footer{background:rgba(229,9,20,0.78);-webkit-backdrop-filter:blur(16px) saturat
 </form>
 </div></section>
 </main>
-<footer>© <span id="year"></span> Ghar Ka Khana</footer>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#home"><img class="logo-mark" src="./assets/logo/gkk.png" alt="Ghar Ka Khana logo"><span data-t="Ghar Ka Khana|گھر کا کھانا"></span></a>
+        <p data-t="Connecting Karachi families with trusted, admin-approved Home Chefs for fresh daily meals, frozen items, and special occasion dishes.|کراچی کے خاندانوں کو منظور شدہ ہوم شیفس کے تازہ روزانہ کھانوں، فروزن آئٹمز اور خاص مواقع کی ڈشز سے جوڑنے والا پلیٹ فارم۔"></p>
+        <div class="social-row" aria-label="Social Media">
+          <button type="button" class="social-btn" data-social="facebook" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.4V21h3.1z"/></svg>
+          </button>
+          <button type="button" class="social-btn" data-social="instagram" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="social-btn" data-social="youtube" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg>
+          </button>
+          <button type="button" class="social-btn" data-social="whatsapp" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.6.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 3 4.7 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-t="Quick Links|فوری لنکس"></h3>
+        <ul class="footer-links">
+          <li><a href="#home" data-t="Home|ہوم"></a></li>
+          <li><a href="#chefs" data-t="Home Chefs|ہوم شیف"></a></li>
+          <li><a href="#today" data-t="Today’s Menu|آج کا مینو"></a></li>
+          <li><a href="#dishes" data-t="Special Offer|خصوصی آفر"></a></li>
+          <li><a href="#occasions" data-t="Special Occasions|خاص مواقع"></a></li>
+          <li><a href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-t="Company & Chefs|ادارہ اور شیفس"></h3>
+        <ul class="footer-links">
+          <li><a href="#services" data-t="Join as Home Chef|ہوم شیف بنیں"></a></li>
+          <li><a href="#about" data-t="About Us|ہمارے بارے میں"></a></li>
+          <li><a href="#contact" data-t="Contact Us|رابطہ کریں"></a></li>
+          <li><button type="button" class="link-btn" data-open-support data-t="Help & Support|مدد اور سپورٹ"></button></li>
+          <li><span style="color:var(--soft);font-size:.9rem" data-t="Serving Karachi Only|صرف کراچی میں دستیاب"></span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 data-t="Policies|پالیسیاں"></h3>
+        <ul class="footer-links">
+          <li><button type="button" class="link-btn" data-policy="privacy" data-t="Privacy Policy|پرائیویسی پالیسی"></button></li>
+          <li><button type="button" class="link-btn" data-policy="terms" data-t="Terms & Conditions|شرائط و ضوابط"></button></li>
+          <li><button type="button" class="link-btn" data-policy="refund" data-t="Refund & Cancellation|رقم واپسی اور منسوخی"></button></li>
+          <li><button type="button" class="link-btn" data-policy="hygiene" data-t="Food Safety & Hygiene|خوراک اور صفائی کی پالیسی"></button></li>
+          <li><button type="button" class="link-btn" data-policy="chef" data-t="Home Chef Guidelines|ہوم شیف رہنما اصول"></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Ghar Ka Khana. <span data-t="All rights reserved.|جملہ حقوق محفوظ ہیں۔"></span></span>
+      <span data-t="Made with love in Karachi, Pakistan|کراچی، پاکستان میں محبت کے ساتھ تیار"></span>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack" aria-label="Quick Actions">
+  <button type="button" class="fab-support" id="supportBtn" data-open-support aria-label="Support">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+    <span data-t="Support|مدد">Support</span>
+  </button>
+  <button type="button" class="fab-top" id="toTopBtn" aria-label="Go to Top" title="Go to Top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<div class="gkk-modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+  <div class="gkk-modal">
+    <div class="gkk-modal-head">
+      <h3 id="policyTitle">Policy</h3>
+      <button type="button" class="gkk-modal-close" data-close-modal="policyModal" aria-label="Close">✕</button>
+    </div>
+    <div class="gkk-modal-body" id="policyBody"></div>
+  </div>
+</div>
+
+<div class="gkk-modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportTitle">
+  <div class="gkk-modal">
+    <div class="gkk-modal-head">
+      <h3 id="supportTitle" data-t="Ghar Ka Khana Support|گھر کا کھانا سپورٹ"></h3>
+      <button type="button" class="gkk-modal-close" data-close-modal="supportModal" aria-label="Close">✕</button>
+    </div>
+    <div class="gkk-modal-body">
+      <p data-t="Need help with an order, Home Chef registration, or delivery in Karachi? Reach out using any option below.|آرڈر، ہوم شیف رجسٹریشن یا کراچی میں ڈیلیوری سے متعلق مدد کے لیے نیچے دیا گیا کوئی بھی آپشن منتخب کریں۔"></p>
+      <div class="support-actions">
+        <button type="button" class="btn" id="supportWhatsappBtn" data-t="Chat on WhatsApp|واٹس ایپ پر رابطہ کریں"></button>
+        <a class="btn alt" href="#contact" data-close-modal="supportModal" data-t="Go to Contact Form|رابطہ فارم پر جائیں"></a>
+        <a class="btn alt" href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" role="status"></div>
 
 <script>
@@ -405,6 +550,78 @@ if(installBtn){
   }
  };
 }
+// Go to Top, Support & Policies
+const POLICIES = {
+ privacy: {
+  t: "Privacy Policy|پرائیویسی پالیسی",
+  b: [
+   "We collect only the details needed to process your orders and verify Home Chef kitchens (name, phone/WhatsApp, delivery area, and email for app login).|ہم صرف آرڈرز کی تکمیل اور ہوم شیف کچن کی تصدیق کے لیے ضروری معلومات جمع کرتے ہیں (نام، فون/واٹس ایپ، علاقہ اور لاگ ان ای میل)۔",
+   "Home Chef phone numbers and personal emails are kept private and are never displayed publicly on the menu.|ہوم شیفس کے فون نمبر اور ذاتی ای میلز خفیہ رکھی جاتی ہیں اور مینو پر ظاہر نہیں کی جاتیں۔",
+   "We do not sell or share your personal information with third-party advertisers.|ہم آپ کی ذاتی معلومات کسی تیسرے فریق یا اشتہاری ادارے کے ساتھ شیئر نہیں کرتے۔"
+  ]
+ },
+ terms: {
+  t: "Terms & Conditions|شرائط و ضوابط",
+  b: [
+   "Ghar Ka Khana currently connects customers and independent Home Chefs across Karachi only.|گھر کا کھانا فی الحال صرف کراچی میں صارفین اور آزاد ہوم شیفس کو آپس میں جوڑتا ہے۔",
+   "Dish availability, pricing, and delivery timelines are set directly by approved Home Chefs.|کھانے کی دستیابی، قیمتیں اور ڈیلیوری کا وقت منظور شدہ ہوم شیفس طے کرتے ہیں۔",
+   "Users agree to provide accurate delivery addresses and contact numbers when placing an order.|آرڈر دیتے وقت صارف درست پتہ اور رابطہ نمبر فراہم کرنے کا پابند ہے۔"
+  ]
+ },
+ refund: {
+  t: "Refund & Cancellation Policy|رقم واپسی اور منسوخی کی پالیسی",
+  b: [
+   "Orders may be cancelled free of charge while their status is still Pending in the app.|جب تک آرڈر کا اسٹیٹس زیر التواء (Pending) ہو، اسے بغیر کسی فیس کے منسوخ کیا جا سکتا ہے۔",
+   "Once a Home Chef accepts and starts preparing your meal, cancellations may not be possible.|ہوم شیف کی جانب سے آرڈر قبول کرنے اور تیاری شروع ہونے کے بعد منسوخی ممکن نہیں ہوگی۔",
+   "If there is a quality or missing-item issue, contact Support promptly with your order details so we can resolve it with the chef.|اگر کھانے کے معیار یا کسی کمی کا مسئلہ ہو تو فوراً سپورٹ سے رابطہ کریں تاکہ مسئلہ حل کیا جا سکے۔"
+  ]
+ },
+ hygiene: {
+  t: "Food Safety & Hygiene Policy|خوراک اور صفائی کی پالیسی",
+  b: [
+   "Every Home Chef must be reviewed and approved by the Ghar Ka Khana admin before listing dishes.|ہر ہوم شیف کو ڈشز پوسٹ کرنے سے پہلے ایڈمن کی جانب سے تصدیق اور منظوری لینا لازمی ہے۔",
+   "Kitchens must prepare food freshly using clean utensils, safe ingredients, and hygienic packaging.|کچن میں تازہ کھانا، صاف برتن، معیاری اجزاء اور محفوظ پیکنگ کا استعمال ضروری ہے۔",
+   "Repeated hygiene or freshness complaints may result in immediate suspension of a kitchen account.|صفائی یا تازگی سے متعلق مسلسل شکایات کی صورت میں کچن اکاؤنٹ معطل کیا جا سکتا ہے۔"
+  ]
+ },
+ chef: {
+  t: "Home Chef Guidelines|ہوم شیف رہنما اصول",
+  b: [
+   "Approved Home Chefs can post daily menus, frozen foods, and special occasion items from the Chef Hub.|منظور شدہ ہوم شیفس شیف ہب سے روزانہ مینو، فروزن آئٹمز اور خصوصی مواقع کی ڈشز پوسٹ کر سکتے ہیں۔",
+   "Listings must show accurate dish names, honest prices in PKR, real photos, and timely availability.|پوسٹنگ میں درست نام، حقیقی قیمت، اصل تصویر اور دستیابی کی صحیح تفصیل ہونا ضروری ہے۔",
+   "Orders should be accepted, prepared, and updated promptly so customers receive live status tracking.|آرڈرز کو بروقت قبول اور اپڈیٹ کریں تاکہ صارفین کو درست اسٹیٹس مل سکے۔"
+  ]
+ }
+};
+const openModal = id => $("#" + id)?.classList.add("open");
+const closeModal = id => $("#" + id)?.classList.remove("open");
+$("#toTopBtn").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+$$("[data-open-support]").forEach(b => b.onclick = () => openModal("supportModal"));
+$("#supportWhatsappBtn").onclick = () => {
+ closeModal("supportModal");
+ send("Assalam o Alaikum, I need support with Ghar Ka Khana.");
+};
+$$("[data-policy]").forEach(b => b.onclick = () => {
+ const p = POLICIES[b.dataset.policy];
+ if(!p) return;
+ $("#policyTitle").textContent = pick(p.t);
+ $("#policyBody").innerHTML = p.b.map(line => `<p>${pick(line)}</p>`).join("");
+ openModal("policyModal");
+});
+$$("[data-close-modal]").forEach(el => el.addEventListener("click", () => closeModal(el.dataset.closeModal)));
+$$(".gkk-modal-backdrop").forEach(bd => bd.addEventListener("click", e => { if(e.target === bd) bd.classList.remove("open"); }));
+document.addEventListener("keydown", e => {
+ if(e.key === "Escape") $$(".gkk-modal-backdrop.open").forEach(m => m.classList.remove("open"));
+});
+$$("[data-social]").forEach(btn => btn.onclick = () => {
+ const s = btn.dataset.social;
+ if(s === "whatsapp"){
+  send("Assalam o Alaikum, I found Ghar Ka Khana on your website.");
+ } else {
+  const label = s.charAt(0).toUpperCase() + s.slice(1);
+  toast(pick(`${label} page coming soon! Follow Ghar Ka Khana updates.|${label} پیج جلد آ رہا ہے! گھر کا کھانا سے جڑے رہیں۔`));
+ }
+});
 </script>
 </body>
 </html>

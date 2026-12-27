@@ -1,8 +1,8 @@
-const CACHE_NAME = 'gkk-pwa-v2';
+const CACHE_NAME = 'gkk-pwa-v3';
 const SHELL_ASSETS = [
   './',
   './manifest.json',
-  './icon.svg',
+  './assets/logo/gkk.png',
   './pwa-192x192.png',
   './pwa-512x512.png',
   './apple-touch-icon.png'

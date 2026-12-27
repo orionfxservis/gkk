@@ -11,6 +11,7 @@ const HOST = '0.0.0.0';
 
 app.use('/images', express.static(path.join(__dirname, 'images'), { dotfiles: 'ignore' }));
 app.use('/fonts', express.static(path.join(__dirname, 'fonts'), { dotfiles: 'ignore', maxAge: '30d' }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { dotfiles: 'ignore', maxAge: '30d' }));
 
 // Public PWA assets
 const pwaFiles = [
