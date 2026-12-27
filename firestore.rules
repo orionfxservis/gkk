@@ -1,0 +1,281 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'orionfxservis@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isChefApproved(chefId) {
+      return exists(/databases/$(database)/documents/chefs/$(chefId)) &&
+        get(/databases/$(database)/documents/chefs/$(chefId)).data.status == 'approved';
+    }
+
+    // Blueprint validators
+    function isValidChef(data) {
+      return data.keys().hasAll(['ownerId', 'kitchenName', 'area', 'city', 'bio', 'specialties', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'kitchenName', 'area', 'city', 'bio', 'specialties', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.kitchenName is string && data.kitchenName.size() >= 2 && data.kitchenName.size() <= 80 &&
+        data.area is string && data.area.size() >= 2 && data.area.size() <= 60 &&
+        data.city == 'Karachi' &&
+        data.bio is string && data.bio.size() <= 400 &&
+        data.specialties is string && data.specialties.size() <= 200 &&
+        data.status in ['pending', 'approved', 'rejected', 'suspended'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChefPrivate(data) {
+      return data.keys().hasAll(['ownerId', 'ownerName', 'phone', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'ownerName', 'phone', 'email', 'createdAt', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 80 &&
+        data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 20 && data.phone.matches('^[0-9+\\-\\s()]{7,20}$') &&
+        data.email is string && data.email.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDish(data) {
+      return data.keys().hasAll(['chefId', 'kitchenName', 'chefStatus', 'city', 'area', 'title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['chefId', 'kitchenName', 'chefStatus', 'city', 'area', 'title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'createdAt', 'updatedAt']) &&
+        isValidId(data.chefId) &&
+        data.kitchenName is string && data.kitchenName.size() >= 2 && data.kitchenName.size() <= 80 &&
+        data.chefStatus in ['pending', 'approved', 'rejected', 'suspended'] &&
+        data.city == 'Karachi' &&
+        data.area is string && data.area.size() >= 2 && data.area.size() <= 60 &&
+        data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
+        data.description is string && data.description.size() <= 300 &&
+        data.price is number && data.price >= 50 && data.price <= 50000 &&
+        data.category in ['daily', 'frozen', 'special'] &&
+        data.imageKey is string && data.imageKey.size() <= 120 && data.imageKey.matches('^/images/[a-zA-Z0-9_%\\-\\s]+\\.jpg$') &&
+        data.available is bool &&
+        data.postingDate is string && data.postingDate.size() == 10 && data.postingDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['customerId', 'customerName', 'customerPhone', 'chefId', 'kitchenName', 'dishId', 'dishTitle', 'unitPrice', 'quantity', 'totalPrice', 'city', 'area', 'deliveryAddress', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['customerId', 'customerName', 'customerPhone', 'chefId', 'kitchenName', 'dishId', 'dishTitle', 'unitPrice', 'quantity', 'totalPrice', 'city', 'area', 'deliveryAddress', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        isValidId(data.customerId) &&
+        data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
+        data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 20 && data.customerPhone.matches('^[0-9+\\-\\s()]{7,20}$') &&
+        isValidId(data.chefId) &&
+        data.kitchenName is string && data.kitchenName.size() >= 2 && data.kitchenName.size() <= 80 &&
+        isValidId(data.dishId) &&
+        data.dishTitle is string && data.dishTitle.size() >= 2 && data.dishTitle.size() <= 80 &&
+        data.unitPrice is number && data.unitPrice >= 50 && data.unitPrice <= 50000 &&
+        data.quantity is int && data.quantity >= 1 && data.quantity <= 50 &&
+        data.totalPrice is number && data.totalPrice == data.unitPrice * data.quantity &&
+        data.city == 'Karachi' &&
+        data.area is string && data.area.size() >= 2 && data.area.size() <= 60 &&
+        data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 250 &&
+        data.notes is string && data.notes.size() <= 250 &&
+        data.status in ['pending', 'accepted', 'preparing', 'ready', 'delivered', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Admins registry (read-only for self/admin, no client writes)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerified() && (request.auth.uid == adminId || isAdmin());
+      allow list, write: if false;
+    }
+
+    // Public Home Chef profiles (NO private PII stored here)
+    match /chefs/{chefId} {
+      allow get: if isValidId(chefId) && (
+        existing().status == 'approved' ||
+        (isVerified() && request.auth.uid == chefId) ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'approved' ||
+        (isVerified() && existing().ownerId == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(chefId) &&
+        isValidChef(incoming()) &&
+        request.auth.uid == chefId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(chefId) &&
+        isValidChef(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (request.auth.uid == chefId &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['kitchenName', 'area', 'bio', 'specialties', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(chefId) && isAdmin();
+    }
+
+    // Isolated Chef private PII (strictly owner or admin)
+    match /chefPrivate/{chefId} {
+      allow get: if isValidId(chefId) && isVerified() && (request.auth.uid == chefId || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(chefId) &&
+        isValidChefPrivate(incoming()) &&
+        request.auth.uid == chefId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerified() &&
+        isValidId(chefId) &&
+        isValidChefPrivate(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        request.auth.uid == chefId &&
+        incoming().email == existing().email &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['ownerName', 'phone', 'updatedAt']);
+
+      allow delete: if isValidId(chefId) && isAdmin();
+    }
+
+    // Menu postings (only approved chefs may create or edit dishes)
+    match /dishes/{dishId} {
+      allow get: if isValidId(dishId) && (
+        (existing().available == true && existing().chefStatus == 'approved') ||
+        (isVerified() && existing().chefId == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if (existing().available == true && existing().chefStatus == 'approved') ||
+        (isVerified() && existing().chefId == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(dishId) &&
+        isValidDish(incoming()) &&
+        incoming().chefId == request.auth.uid &&
+        incoming().chefStatus == 'approved' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isChefApproved(request.auth.uid) &&
+        incoming().area == get(/databases/$(database)/documents/chefs/$(request.auth.uid)).data.area &&
+        incoming().kitchenName == get(/databases/$(database)/documents/chefs/$(request.auth.uid)).data.kitchenName;
+
+      allow update: if isVerified() &&
+        isValidId(dishId) &&
+        isValidDish(incoming()) &&
+        incoming().chefId == existing().chefId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['chefStatus', 'available', 'updatedAt'])) ||
+          (existing().chefId == request.auth.uid &&
+            isChefApproved(request.auth.uid) &&
+            incoming().chefStatus == 'approved' &&
+            incoming().area == existing().area &&
+            incoming().kitchenName == existing().kitchenName &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(dishId) && isVerified() && (existing().chefId == request.auth.uid || isAdmin());
+    }
+
+    // Customer orders (strictly isolated to customer, assigned chef, or admin)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isVerified() && (
+        existing().customerId == request.auth.uid ||
+        existing().chefId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isVerified() && (
+        existing().customerId == request.auth.uid ||
+        existing().chefId == request.auth.uid ||
+        isAdmin()
+      );
+
+      allow create: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().customerId == request.auth.uid &&
+        incoming().status == 'pending' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/dishes/$(incoming().dishId)) &&
+        get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.available == true &&
+        get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.chefStatus == 'approved' &&
+        incoming().chefId == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.chefId &&
+        incoming().unitPrice == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.price &&
+        incoming().dishTitle == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.title &&
+        incoming().kitchenName == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.kitchenName &&
+        incoming().area == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.area;
+
+      allow update: if isVerified() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().customerId == existing().customerId &&
+        incoming().chefId == existing().chefId &&
+        incoming().dishId == existing().dishId &&
+        incoming().unitPrice == existing().unitPrice &&
+        incoming().quantity == existing().quantity &&
+        incoming().totalPrice == existing().totalPrice &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+          (existing().status != 'delivered' && existing().status != 'cancelled' && (
+            // Customer can only cancel while pending
+            (existing().customerId == request.auth.uid &&
+              existing().status == 'pending' &&
+              incoming().status == 'cancelled' &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+            // Assigned chef can progress order status
+            (existing().chefId == request.auth.uid &&
+              (
+                (existing().status == 'pending' && incoming().status in ['accepted', 'cancelled']) ||
+                (existing().status == 'accepted' && incoming().status in ['preparing', 'cancelled']) ||
+                (existing().status == 'preparing' && incoming().status == 'ready') ||
+                (existing().status == 'ready' && incoming().status == 'delivered')
+              ) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+          ))
+        );
+
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+  }
+}

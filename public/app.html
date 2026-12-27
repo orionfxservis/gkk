@@ -1,0 +1,1686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghar Ka Khana — App</title>
+<meta name="description" content="Order fresh home-made food from approved Karachi Home Chefs." />
+<meta name="theme-color" content="#e50914" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="GKK" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="icon" type="image/svg+xml" href="/icon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090102;
+  --surface:rgba(24,5,7,0.58);
+  --surface-strong:rgba(34,7,10,0.78);
+  --glass-border:rgba(255,255,255,0.16);
+  --glass-shine:inset 0 1px 0 rgba(255,255,255,0.16);
+  --red:#e50914;
+  --red-bright:#ff3b45;
+  --red-soft:rgba(229,9,20,0.22);
+  --ok:#2ecc71;
+  --warn:#f59e0b;
+  --muted:#cfbaba;
+  --ink:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font:13.5px/1.45 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+[lang=ur] body,[lang=ur] :is(h1,h2,h3,button,input,textarea,select){font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}
+h1,h2,h3,.brand{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+
+/* Blurred dissolve background */
+.bg-slideshow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#090102}
+.bg-slide{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(6px) saturate(1.15) brightness(0.6);opacity:0;transform:scale(1.03);transition:opacity 2s ease-in-out,transform 7s ease-out}
+.bg-slide.active{opacity:1;transform:scale(1.08)}
+.bg-slide:nth-child(1){background-image:url('/images/biryani.jpg')}
+.bg-slide:nth-child(2){background-image:url('/images/haleem.jpg')}
+.bg-slide:nth-child(3){background-image:url('/images/shami_kabab.jpg')}
+.bg-slide:nth-child(4){background-image:url('/images/kofta.jpg')}
+.bg-slide:nth-child(5){background-image:url('/images/kheer.jpg')}
+.bg-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 15% 15%,rgba(229,9,20,0.22),transparent 52%),linear-gradient(150deg,rgba(10,2,3,0.58),rgba(43,0,0,0.52))}
+@media(prefers-reduced-motion:reduce){.bg-slide{transition:none;transform:none}}
+
+/* Shell */
+.app{position:relative;z-index:2;max-width:960px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;padding-top:max(9px,env(safe-area-inset-top));background:rgba(12,2,3,0.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--glass-border);box-shadow:0 4px 18px rgba(0,0,0,0.34)}
+.brand-row{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-dot{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:.76rem;background:linear-gradient(135deg,#e50914,#ff4d57);box-shadow:0 3px 10px rgba(229,9,20,0.4);flex-shrink:0}
+.brand{font-size:1.05rem;font-weight:800;color:#fff;white-space:nowrap}
+.loc-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid rgba(229,9,20,0.6);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc-btn:hover{background:var(--red-soft)}
+.top-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{padding:5px 10px;border-radius:99px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.07);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.icon-btn:hover{border-color:var(--red-bright);background:var(--red-soft)}
+.install-btn{background:rgba(229,9,20,0.88);border-color:rgba(255,110,118,0.65)}
+.hidden{display:none!important}
+
+/* Views */
+.view{padding:18px 16px 24px;display:none}
+.view.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
+
+/* Cards / Glass */
+.card{background:var(--surface);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--glass-border);border-radius:16px;padding:14px;box-shadow:0 10px 24px rgba(0,0,0,0.28),var(--glass-shine)}
+.card + .card{margin-top:12px}
+.card h2{color:var(--red-bright);font-size:1.2rem;margin-bottom:4px}
+.muted{color:var(--muted);font-size:.86rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;min-height:40px;border-radius:99px;border:1px solid rgba(255,95,103,0.65);background:rgba(229,9,20,0.9);color:#fff;font:700 .92rem "Nunito Sans",sans-serif;cursor:pointer;letter-spacing:.01em;box-shadow:0 4px 14px rgba(229,9,20,0.25),var(--glass-shine);transition:background .18s,transform .18s}
+.btn:hover:not(:disabled){background:var(--red-bright);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:rgba(255,255,255,0.08);border-color:var(--glass-border);box-shadow:none}
+.btn.alt:hover:not(:disabled){background:var(--red-soft);border-color:var(--red-bright)}
+.btn.ok{background:rgba(46,204,113,0.22);border-color:rgba(46,204,113,0.7);color:#b7ffcf;box-shadow:none}
+.btn.warn{background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.65);color:#ffe2a8;box-shadow:none}
+.btn.sm{padding:5px 12px;min-height:32px;font-size:.8rem}
+.btn.full{width:100%}
+
+/* Inputs */
+.field{margin-top:11px}
+.field label{display:block;font-size:.82rem;font-weight:700;color:#dfd0d0;margin-bottom:5px;letter-spacing:.01em}
+input,textarea,select{width:100%;font-family:inherit;font-size:.9rem;line-height:1.35;padding:9px 12px;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(0,0,0,0.44);color:#fff}
+textarea{min-height:78px}
+select option{background:#1d0507;color:#fff;font-size:.9rem}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red-bright);background:rgba(0,0,0,0.58)}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.row-2{grid-template-columns:1fr}}
+
+/* Search & filter bar */
+.search-bar{display:flex;gap:8px;margin:12px 0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer}
+.chip.active{background:rgba(229,9,20,0.88);border-color:var(--red-bright)}
+
+/* Dish grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.dish-card{background:var(--surface);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 26px rgba(0,0,0,0.28),var(--glass-shine)}
+.dish-img{position:relative;aspect-ratio:16/10;background:#1a0406;overflow:hidden}
+.dish-img img{width:100%;height:100%;object-fit:cover}
+.dish-body{padding:11px 13px 12px;flex:1;display:flex;flex-direction:column;gap:4px}
+.dish-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.dish-head h3{font-size:1.02rem}
+.price{color:#ff7f86;font-weight:800;font-size:.95rem;white-space:nowrap}
+.meta{font-size:.8rem;color:var(--muted)}
+.dish-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+/* Status badges (short 1-word status labels) */
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;border:1px solid transparent}
+.tag.pending{background:rgba(245,158,11,0.22);color:#ffd580;border-color:rgba(245,158,11,0.5)}
+.tag.approved,.tag.accepted,.tag.delivered{background:rgba(46,204,113,0.2);color:#9fffc2;border-color:rgba(46,204,113,0.5)}
+.tag.preparing,.tag.ready{background:rgba(59,130,246,0.22);color:#b7d5ff;border-color:rgba(59,130,246,0.5)}
+.tag.rejected,.tag.suspended,.tag.cancelled{background:rgba(229,9,20,0.24);color:#ff9ba1;border-color:rgba(229,9,20,0.55)}
+.tag.daily,.tag.frozen,.tag.special{position:absolute;top:10px;inset-inline-start:10px;background:rgba(12,2,3,0.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-color:rgba(255,255,255,0.24)}
+
+/* Image picker */
+.img-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:6px}
+.img-opt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#180406;padding:0}
+.img-opt img{width:100%;height:100%;object-fit:cover;display:block}
+.img-opt.selected{border-color:var(--red-bright);box-shadow:0 0 0 2px rgba(229,9,20,0.4)}
+
+/* Order / Chef list rows */
+.list-item{background:var(--surface-strong);border:1px solid var(--glass-border);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.list-item + .list-item{margin-top:10px}
+.list-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:rgba(229,9,20,0.14);border:1px solid rgba(229,9,20,0.34);border-radius:16px;padding:12px;text-align:center}
+.stat strong{display:block;font-size:1.35rem;color:#fff;font-family:"Baloo 2",sans-serif;line-height:1.1}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+/* Bottom Nav */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;padding:6px 10px calc(7px + env(safe-area-inset-bottom));background:rgba(12,2,3,0.86);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border-top:1px solid var(--glass-border);display:flex;justify-content:center}
+.bottom-nav-inner{display:flex;width:100%;max-width:620px;gap:6px}
+.tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:.74rem;font-weight:700;cursor:pointer}
+.tab-btn svg{width:18px;height:18px}
+.tab-btn.active{color:#fff;background:rgba(229,9,20,0.24);border-color:rgba(229,9,20,0.55)}
+
+/* Modals / Sheets */
+.modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(5,1,2,0.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:14px}
+.modal-backdrop.open{display:flex}
+@media(min-width:640px){.modal-backdrop{align-items:center}}
+.modal{width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:rgba(22,4,6,0.94);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border:1px solid var(--glass-border);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.6),var(--glass-shine)}
+.modal h2{color:var(--red-bright);font-size:1.25rem;margin-bottom:4px}
+.area-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px;margin-top:12px}
+.area-opt{padding:8px 9px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer;text-align:center}
+.area-opt:hover,.area-opt.selected{background:rgba(229,9,20,0.34);border-color:var(--red-bright)}
+
+/* Auth bar */
+.auth-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.user-info{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;overflow:hidden;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* Toast & Offline */
+#toast{position:fixed;top:66px;inset-inline:16px;margin:auto;max-width:380px;z-index:60;padding:9px 14px;border-radius:12px;background:rgba(22,4,6,0.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--red-bright);color:#fff;font-size:.86rem;font-weight:700;text-align:center;display:none;box-shadow:0 10px 26px rgba(0,0,0,0.5)}
+#offlineBar{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:55;padding:5px 12px;border-radius:99px;background:#b45309;color:#fff;font-size:.78rem;font-weight:700;display:none}
+.empty{text-align:center;padding:24px 14px;color:var(--muted);font-size:.88rem}
+.divider{height:1px;background:rgba(255,255,255,0.1);margin:12px 0}
+
+/* Onboarding Welcome & Intro screens */
+body.onboarding .topbar,body.onboarding .bottom-nav{display:none!important}
+body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify-content:center}
+.onboard-screen{display:none;width:100%;max-width:390px;padding:18px 14px;animation:fadeIn .32s ease}
+.onboard-screen.active{display:block}
+.onboard-card{background:rgba(22,4,6,0.7);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--glass-border);border-radius:22px;padding:20px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5),var(--glass-shine)}
+.onboard-lang-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.welcome-plate{width:136px;height:136px;border-radius:50%;object-fit:cover;margin:4px auto 14px;display:block;border:5px solid rgba(255,255,255,0.82);outline:7px solid rgba(229,9,20,0.78);box-shadow:0 14px 36px rgba(0,0,0,0.5),0 0 32px rgba(229,9,20,0.3)}
+.onboard-card h1{font-size:1.55rem;color:var(--red-bright);margin-bottom:4px;text-shadow:0 2px 12px rgba(0,0,0,0.4)}
+.onboard-card h2{font-size:1.35rem;color:var(--red-bright);margin-bottom:6px}
+.onboard-card p{color:var(--muted);font-size:.88rem;line-height:1.45}
+.city-note{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;border-radius:99px;background:rgba(229,9,20,0.18);border:1px solid rgba(229,9,20,0.45);font-size:.74rem;font-weight:700;color:#ffd5d8;letter-spacing:.02em}
+.city-note svg{width:12px;height:12px;flex-shrink:0}
+.intro-points{text-align:start;display:grid;gap:8px;margin:14px 0 18px}
+.intro-point{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1)}
+.intro-icon{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:rgba(229,9,20,0.22);border:1px solid rgba(229,9,20,0.45);color:#fff;flex-shrink:0}
+.intro-point strong{font-size:.88rem;display:block;color:#fff}
+.intro-point .muted{font-size:.78rem}
+.onboard-actions{display:grid;gap:8px;margin-top:14px}
+.step-dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.step-dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,0.24);transition:width .25s,background .25s}
+.step-dot.active{width:20px;background:var(--red-bright)}
+
+/* Collapsible Dropdown / Accordion Sections */
+.acc-list{display:grid;gap:9px}
+.acc-item{background:var(--surface);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--glass-border);border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.24),var(--glass-shine);transition:border-color .2s}
+.acc-item.open{border-color:rgba(229,9,20,0.65)}
+.acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:start;font:700 1rem "Baloo 2",system-ui,sans-serif}
+.acc-trigger-left{display:flex;align-items:center;gap:10px;min-width:0}
+.acc-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(229,9,20,0.2);border:1px solid rgba(229,9,20,0.42);color:#ff8a90;flex-shrink:0}
+.acc-icon svg{width:16px;height:16px}
+.acc-chevron{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform .25s ease}
+.acc-item.open .acc-chevron{transform:rotate(180deg);color:var(--red-bright)}
+.acc-count{font:700 .76rem "Nunito Sans",sans-serif;color:var(--muted);margin-inline-start:5px}
+.acc-panel{display:none;padding:0 14px 14px;border-top:1px solid rgba(255,255,255,0.08);font-size:.86rem}
+.acc-item.open .acc-panel{display:block;animation:fadeIn .22s ease}
+.occ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}
+.occ-card{background:rgba(32,6,9,0.56);border:1px solid rgba(255,255,255,0.12);border-radius:12px;overflow:hidden;text-align:center}
+.occ-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.occ-card div{padding:7px 6px 8px;font-weight:700;font-size:.82rem}
+
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="onboarding">
+<div class="bg-slideshow" aria-hidden="true">
+  <div class="bg-slide active"></div>
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+  <div class="bg-slide"></div>
+</div>
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<div class="app">
+  <!-- PAGE 1: WELCOME -->
+  <section id="step-welcome" class="onboard-screen active" aria-label="Welcome">
+    <div class="onboard-card">
+      <div class="onboard-lang-row">
+        <a href="/" class="icon-btn" data-t="Site|ویب سائٹ">Site</a>
+        <button type="button" class="icon-btn lang-toggle">اردو</button>
+      </div>
+      <img class="welcome-plate" src="/images/biryani.jpg" alt="Ghar Ka Khana">
+      <h1 data-t="Welcome to|خوش آمدید">Welcome to</h1>
+      <h1 style="font-size:1.78rem;margin-top:-4px" data-t="Ghar Ka Khana|گھر کا کھانا">Ghar Ka Khana</h1>
+      <p data-t="Fresh, authentic home-cooked meals delivered across Karachi.|تازہ، اصلی گھر کا کھانا پورے کراچی میں دستیاب۔"></p>
+      <div class="city-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span data-t="Serving Karachi Only|فی الحال صرف کراچی کے لیے">Serving Karachi Only</span>
+      </div>
+      <div class="field" style="text-align:start;margin-top:14px">
+        <label for="welcomeAreaSelect" data-t="Select Your Area (Karachi)|اپنا علاقہ منتخب کریں (کراچی)">Select Your Area (Karachi)</label>
+        <select id="welcomeAreaSelect"></select>
+      </div>
+      <div class="onboard-actions">
+        <button type="button" class="btn full" id="toIntroBtn" data-t="Get Started →|شروع کریں ←">Get Started →</button>
+      </div>
+      <div class="step-dots"><span class="step-dot active"></span><span class="step-dot"></span></div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: INTRO -->
+  <section id="step-intro" class="onboard-screen" aria-label="Introduction">
+    <div class="onboard-card">
+      <div class="onboard-lang-row">
+        <button type="button" class="icon-btn" id="backToWelcomeBtn" data-t="← Back|واپس →">← Back</button>
+        <button type="button" class="icon-btn lang-toggle">اردو</button>
+      </div>
+      <h2 data-t="About Ghar Ka Khana|گھر کا کھانا کے بارے میں">About Ghar Ka Khana</h2>
+      <p data-t="We connect food lovers in Karachi with trusted, admin-approved Home Chefs who prepare hygienic homemade meals daily, frozen items, and special occasion dishes.|ہم کراچی میں کھانے کے شوقین افراد کو منظور شدہ ہوم شیفس سے جوڑتے ہیں جو روزانہ تازہ گھریلو کھانے، فروزن آئٹمز اور خاص مواقع کی ڈشز تیار کرتے ہیں۔"></p>
+      <div class="intro-points">
+        <div class="intro-point">
+          <div class="intro-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><strong data-t="Admin-Approved Chefs|منظور شدہ ہوم شیفس">Admin-Approved Chefs</strong><div class="muted" data-t="Every kitchen is verified before posting.|ہر کچن کی پوسٹنگ سے پہلے تصدیق۔"></div></div>
+        </div>
+        <div class="intro-point">
+          <div class="intro-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div><strong data-t="Fresh Daily Postings|تازہ روزانہ پوسٹنگز">Fresh Daily Postings</strong><div class="muted" data-t="Daily menus, frozen foods & party deals.|روزانہ مینو، فروزن اور خصوصی آفرز۔"></div></div>
+        </div>
+        <div class="intro-point">
+          <div class="intro-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/></svg></div>
+          <div><strong data-t="Easy Local Ordering|آسان مقامی آرڈرنگ">Easy Local Ordering</strong><div class="muted" data-t="Order right from your Karachi neighborhood.|اپنے کراچی علاقے سے فوراً آرڈر کریں۔"></div></div>
+        </div>
+      </div>
+      <div class="onboard-actions">
+        <button type="button" class="btn full" id="introChefBtn" data-t="Register as Home Chef|ہوم شیف کے طور پر رجسٹر ہوں">Register as Home Chef</button>
+        <button type="button" class="btn alt full" id="introDealsBtn" data-t="View Deals|ڈیلز اور مینو دیکھیں">View Deals</button>
+      </div>
+      <div class="step-dots"><span class="step-dot"></span><span class="step-dot active"></span></div>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <header class="topbar">
+    <div class="brand-row">
+      <button type="button" class="brand-dot" id="showWelcomeBtn" title="Welcome Screen" style="border:0;cursor:pointer;color:#fff">GKK</button>
+      <button type="button" class="loc-btn" id="openLocBtn" aria-label="Change Karachi Area">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span id="activeAreaLabel">Karachi</span>
+      </button>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn install-btn hidden" id="installBtn">Install</button>
+      <button type="button" class="icon-btn lang-toggle" id="langBtn">اردو</button>
+      <a href="/" class="icon-btn" data-t="Site|ویب سائٹ">Site</a>
+    </div>
+  </header>
+
+  <!-- VIEW: MENU (6 COLLAPSIBLE DROPDOWNS) -->
+  <section id="view-menu" class="view">
+    <div class="acc-list" id="menuAccordions">
+      <!-- 1. Home Chef's -->
+      <div class="acc-item" data-acc="chefs">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></span>
+            <span><span data-t="Home Chef's|ہوم شیفس">Home Chef's</span><span class="acc-count" id="countChefs"></span></span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panelChefs"></div>
+      </div>
+
+      <!-- 2. Today's Menu -->
+      <div class="acc-item" data-acc="today">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+            <span><span data-t="Today's Menu|آج کا مینو">Today's Menu</span><span class="acc-count" id="countToday"></span></span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panelToday"></div>
+      </div>
+
+      <!-- 3. Special Offer -->
+      <div class="acc-item" data-acc="offers">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+            <span><span data-t="Special Offer|خصوصی آفر">Special Offer</span><span class="acc-count" id="countOffers"></span></span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel">
+          <div class="search-bar">
+            <input id="searchInput" type="search" data-p="Search deals or kitchens...|ڈیل یا کچن تلاش کریں...">
+          </div>
+          <div class="chips">
+            <button type="button" class="chip active" data-cat="all" data-t="All|تمام">All</button>
+            <button type="button" class="chip" data-cat="daily" data-t="Daily|روزانہ">Daily</button>
+            <button type="button" class="chip" data-cat="frozen" data-t="Frozen|فروزن">Frozen</button>
+            <button type="button" class="chip" data-cat="special" data-t="Special|خصوصی">Special</button>
+            <button type="button" class="chip" id="areaOnlyToggle" data-t="My Area Only|صرف میرا علاقہ">My Area Only</button>
+          </div>
+          <div id="menuGrid" class="grid"></div>
+        </div>
+      </div>
+
+      <!-- 4. Special Occasions -->
+      <div class="acc-item" data-acc="occasions">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z"/></svg></span>
+            <span><span data-t="Special Occasions|خصوصی مواقع">Special Occasions</span></span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" id="panelOccasions"></div>
+      </div>
+
+      <!-- 5. About Us -->
+      <div class="acc-item" data-acc="about">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+            <span data-t="About Us|ہمارے بارے میں">About Us</span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" style="padding-top:12px">
+          <p class="muted" data-t="Ghar Ka Khana began with a simple mission: bring authentic, hygienic home-cooked meals to busy families across Karachi.|گھر کا کھانا ایک سادہ مشن کے ساتھ شروع ہوا: کراچی کے مصروف خاندانوں کو اصلی اور صاف ستھرا گھریلو کھانا پہنچانا۔"></p>
+          <p class="muted" style="margin-top:8px" data-t="Home Chefs apply from Chef Hub, get approved by our admin team, and post fresh daily menus, frozen foods, and special occasion items directly for customers in their area.|ہوم شیفس شیف ہب سے درخواست دیتے ہیں، ایڈمن کی منظوری کے بعد روزانہ مینو، فروزن اور خصوصی کھانے اپنے علاقے کے لیے پوسٹ کرتے ہیں۔"></p>
+        </div>
+      </div>
+
+      <!-- 6. Contact Us -->
+      <div class="acc-item" data-acc="contact">
+        <button type="button" class="acc-trigger" aria-expanded="false">
+          <span class="acc-trigger-left">
+            <span class="acc-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+            <span data-t="Contact Us|رابطہ کریں">Contact Us</span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="acc-panel" style="padding-top:12px">
+          <p class="muted" data-t="Questions about Home Chef approval or large orders in Karachi? Send us a message.|ہوم شیف منظوری یا بڑے آرڈر کے لیے ہم سے رابطہ کریں۔"></p>
+          <form id="contactForm">
+            <div class="field">
+              <label data-t="Your Name|آپ کا نام">Your Name</label>
+              <input name="name" minlength="2" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label data-t="Phone / WhatsApp|فون / واٹس ایپ">Phone / WhatsApp</label>
+              <input name="phone" type="tel" pattern="[0-9+\-\s()]{7,20}" maxlength="20" placeholder="0300-1234567" required>
+            </div>
+            <div class="field">
+              <label data-t="Message|پیغام">Message</label>
+              <textarea name="message" rows="3" maxlength="300" required></textarea>
+            </div>
+            <div style="margin-top:12px">
+              <button type="submit" class="btn full" data-t="Send Inquiry|پیغام بھیجیں">Send Inquiry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW: ORDERS -->
+  <section id="view-orders" class="view">
+    <div id="ordersAuthGate" class="card hidden"></div>
+    <div id="ordersContent" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <div>
+            <h2 data-t="My Orders|میرے آرڈرز">My Orders</h2>
+            <p class="muted" data-t="Track status updates from your Home Chef.|ہوم شیف سے آرڈر کا اسٹیٹس دیکھیں۔"></p>
+          </div>
+          <button type="button" class="btn alt sm" id="refreshOrdersBtn" data-t="Refresh|تازہ کریں">Refresh</button>
+        </div>
+      </div>
+      <div id="ordersList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: CHEF HUB -->
+  <section id="view-chef" class="view">
+    <div id="chefAuthGate" class="card"></div>
+    <div id="chefContent" class="hidden"></div>
+  </section>
+
+  <!-- VIEW: ADMIN -->
+  <section id="view-admin" class="view">
+    <div id="adminContent"></div>
+  </section>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="App navigation">
+  <div class="bottom-nav-inner">
+    <button type="button" class="tab-btn active" data-tab="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span data-t="Menu|مینو">Menu</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="orders">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span data-t="Orders|آرڈرز">Orders</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="chef">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+      <span data-t="Chef Hub|شیف ہب">Chef Hub</span>
+    </button>
+    <button type="button" class="tab-btn hidden" id="adminTabBtn" data-tab="admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-t="Admin|ایڈمن">Admin</span>
+    </button>
+  </div>
+</nav>
+
+<!-- LOCATION MODAL (KARACHI ONLY) -->
+<div class="modal-backdrop" id="locModal" role="dialog" aria-modal="true" aria-labelledby="locHeading">
+  <div class="modal">
+    <h2 id="locHeading" data-t="Select Your Area|اپنا علاقہ منتخب کریں">Select Your Area</h2>
+    <p class="muted" data-t="Currently serving Karachi only. Pick your neighborhood to browse nearby Home Chefs.|فی الحال یہ سروس صرف کراچی کے لیے دستیاب ہے۔ اپنا علاقہ منتخب کریں۔"></p>
+    <div class="field">
+      <input id="areaSearch" type="search" data-p="Filter Karachi areas...|کراچی کا علاقہ تلاش کریں...">
+    </div>
+    <div class="area-grid" id="areaGrid"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn alt sm hidden" id="closeLocBtn" data-t="Cancel|منسوخ">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderHeading">
+  <div class="modal">
+    <h2 id="orderHeading" data-t="Place Order|آرڈر کریں">Place Order</h2>
+    <p class="muted" id="orderDishSummary"></p>
+    <form id="orderForm">
+      <div class="row-2">
+        <div class="field">
+          <label for="orderQty" data-t="Quantity|تعداد">Quantity</label>
+          <input id="orderQty" type="number" min="1" max="50" value="1" required>
+        </div>
+        <div class="field">
+          <label data-t="Total (PKR)|کل رقم (روپے)">Total (PKR)</label>
+          <input id="orderTotal" type="text" readonly>
+        </div>
+      </div>
+      <div class="field">
+        <label for="orderName" data-t="Your Name|آپ کا نام">Your Name</label>
+        <input id="orderName" type="text" minlength="2" maxlength="80" required>
+      </div>
+      <div class="field">
+        <label for="orderPhone" data-t="Phone / WhatsApp|فون / واٹس ایپ">Phone / WhatsApp</label>
+        <input id="orderPhone" type="tel" pattern="[0-9+\-\s()]{7,20}" maxlength="20" placeholder="0300-1234567" required>
+      </div>
+      <div class="field">
+        <label for="orderAddress" data-t="Delivery Address (Karachi)|ڈیلیوری پتہ (کراچی)">Delivery Address (Karachi)</label>
+        <textarea id="orderAddress" rows="2" minlength="5" maxlength="250" required></textarea>
+      </div>
+      <div class="field">
+        <label for="orderNotes" data-t="Notes (Optional)|ہدایات (اختیاری)">Notes (Optional)</label>
+        <textarea id="orderNotes" rows="2" maxlength="250"></textarea>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button type="submit" class="btn full" id="orderSubmitBtn" data-t="Confirm Order|آرڈر کی تصدیق کریں">Confirm Order</button>
+        <button type="button" class="btn alt full" id="closeOrderBtn" data-t="Cancel|منسوخ">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- IOS INSTALL MODAL -->
+<div class="modal-backdrop" id="iosModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h2 data-t="Install on iPhone / iPad|آئی فون پر انسٹال کریں">Install on iPhone / iPad</h2>
+    <p class="muted" style="margin-top:8px" data-t="1. Tap the Share button in Safari. 2. Choose Add to Home Screen.|1. سفاری میں شیئر بٹن دبائیں۔ 2. Add to Home Screen منتخب کریں۔"></p>
+    <div style="margin-top:16px">
+      <button type="button" class="btn full" id="closeIosBtn" data-t="Close|بند کریں">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="offlineBar" data-t="Offline mode — showing cached view|آف لائن موڈ">Offline mode — showing cached view</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocFromServer,
+  getDocs,
+  setDoc,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  where,
+  limit,
+  writeBatch,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+// Constants synchronized with firebase-blueprint.json
+const ADMIN_EMAIL = 'orionfxservis@gmail.com';
+const KARACHI_AREAS = [
+  'All Karachi',
+  'DHA',
+  'Clifton',
+  'Gulshan-e-Iqbal',
+  'Gulistan-e-Johar',
+  'PECHS',
+  'Bahadurabad',
+  'Tariq Road',
+  'North Nazimabad',
+  'Nazimabad',
+  'FB Area',
+  'Saddar',
+  'Garden',
+  'Malir',
+  'Korangi',
+  'Shah Faisal',
+  'Scheme 33',
+  'Landhi',
+  'Orangi Town',
+  'Lyari',
+  'Defence View',
+  'Askari'
+];
+const DISH_IMAGES = [
+  '/images/biryani.jpg',
+  '/images/chicken%20kabab%20roll.jpg',
+  '/images/dal%20chawal.jpg',
+  '/images/haleem.jpg',
+  '/images/kofta.jpg',
+  '/images/paya.jpg',
+  '/images/shami_kabab.jpg',
+  '/images/Basin%20Ka%20Paratha.jpg',
+  '/images/Qeema%20Bhare%20Karele.jpg',
+  '/images/kheer.jpg',
+  '/images/zarda.jpg',
+  '/images/chanay%20ke%20dal%20ka%20halwa.jpg',
+  '/images/panjiri.jpg',
+  '/images/cake.jpg',
+  '/images/anniversary%20cake.jpg',
+  '/images/potato_chips.jpg'
+];
+
+const PHONE_RE = /^[0-9+\-\s()]{7,20}$/;
+const IMG_RE = /^\/images\/[a-zA-Z0-9_%\-\s]+\.jpg$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+const OperationType = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write'
+};
+
+// State
+let db, auth, googleProvider;
+let currentUser = null;
+let authReady = false;
+let isAdminUser = false;
+let selectedArea = localStorage.getItem('gkk_karachi_area') || '';
+let ur = localStorage.getItem('gkk_lang') === 'ur';
+let activeTab = 'menu';
+let activeCat = 'all';
+let areaOnly = false;
+let publicDishes = [];
+let publicChefs = [];
+let selectedDish = null;
+let myChef = null;
+let myChefPrivate = null;
+let selectedDishImage = DISH_IMAGES[0];
+let toastTimer = null;
+const OCCASION_ITEMS = [
+  ['/images/kheer.jpg', 'Kheer', 'کھیر'],
+  ['/images/zarda.jpg', 'Zarda', 'زردہ'],
+  ['/images/chanay%20ke%20dal%20ka%20halwa.jpg', 'Chanay Ki Dal Ka Halwa', 'چنے کی دال کا حلوہ'],
+  ['/images/panjiri.jpg', 'Panjiri', 'پنجیری'],
+  ['/images/cake.jpg', 'Birthday Cake', 'سالگرہ کیک'],
+  ['/images/anniversary%20cake.jpg', 'Anniversary Cake', 'اینیورسری کیک']
+];
+
+// Helpers
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const pick = (s) => s.split('|')[+ur];
+const todayIso = () => new Date().toISOString().slice(0, 10);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function toast(msg, ms = 3600) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, ms);
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth?.currentUser?.uid,
+      email: auth?.currentUser?.email,
+      emailVerified: auth?.currentUser?.emailVerified,
+      isAnonymous: auth?.currentUser?.isAnonymous,
+      tenantId: auth?.currentUser?.tenantId,
+      providerInfo: auth?.currentUser?.providerData?.map((p) => ({
+        providerId: p.providerId,
+        email: p.email
+      })) || []
+    },
+    operationType,
+    path
+  };
+  console.error('Firestore Error:', JSON.stringify(errInfo));
+  const msg = String(error?.message || '');
+  if (msg.includes('Quota exceeded')) {
+    toast(pick('Daily database quota reached. Resets midnight Pacific.|روزانہ ڈیٹا کوٹہ مکمل ہو گیا ہے۔'), 6000);
+  } else {
+    toast(pick('Database error: |ڈیٹا بیس خرابی: ') + (error?.code || 'failed'), 4500);
+  }
+  throw new Error(JSON.stringify(errInfo));
+}
+
+function byCreatedDesc(a, b) {
+  const ta = a.createdAt?.seconds || 0;
+  const tb = b.createdAt?.seconds || 0;
+  return tb - ta;
+}
+
+// Language
+function applyLang() {
+  document.documentElement.lang = ur ? 'ur' : 'en';
+  document.documentElement.dir = ur ? 'rtl' : 'ltr';
+  $$('[data-t]').forEach((el) => { el.textContent = pick(el.dataset.t); });
+  $$('[data-p]').forEach((el) => {
+    el.placeholder = pick(el.dataset.p);
+    el.setAttribute('aria-label', el.placeholder);
+  });
+  $$('.lang-toggle').forEach((b) => { b.textContent = ur ? 'EN' : 'اردو'; });
+  $('#activeAreaLabel').textContent = selectedArea || pick('Karachi|کراچی');
+  renderMenuGrid();
+  renderOrdersAuth();
+  renderChefAuth();
+  if (authReady) {
+    if (currentUser && activeTab === 'orders') loadMyOrders();
+    if (currentUser && activeTab === 'chef') renderChefView();
+    if (isAdminUser && activeTab === 'admin') loadAdminView();
+  }
+}
+
+function showOnboardStep(step) {
+  document.body.classList.add('onboarding');
+  $$('.view').forEach((v) => v.classList.remove('active'));
+  $$('.onboard-screen').forEach((s) => s.classList.toggle('active', s.id === 'step-' + step));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function enterApp(tab = 'menu') {
+  document.body.classList.remove('onboarding');
+  $$('.onboard-screen').forEach((s) => s.classList.remove('active'));
+  switchTab(tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Tabs
+function switchTab(tab) {
+  activeTab = tab;
+  $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+  $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + tab));
+  if (tab === 'menu') loadPublicMenu();
+  if (tab === 'orders') { renderOrdersAuth(); if (currentUser) loadMyOrders(); }
+  if (tab === 'chef') loadChefView();
+  if (tab === 'admin' && isAdminUser) loadAdminView();
+}
+
+// Location Modal (Karachi Only)
+function renderAreaGrid(filter = '') {
+  const q = filter.trim().toLowerCase();
+  const list = KARACHI_AREAS.filter((a) => !q || a.toLowerCase().includes(q));
+  $('#areaGrid').innerHTML = list.map((a) =>
+    `<button type="button" class="area-opt${a === selectedArea ? ' selected' : ''}" data-area="${esc(a)}">${esc(a)}</button>`
+  ).join('');
+}
+
+function openLocModal(required = false) {
+  renderAreaGrid('');
+  $('#areaSearch').value = '';
+  $('#closeLocBtn').classList.toggle('hidden', required);
+  $('#locModal').classList.add('open');
+}
+
+function selectArea(area) {
+  selectedArea = area;
+  localStorage.setItem('gkk_karachi_area', area);
+  $('#activeAreaLabel').textContent = area;
+  $('#locModal').classList.remove('open');
+  toast(pick(`Serving ${area}, Karachi|` + `کراچی (${area}) منتخب`));
+  renderMenuGrid();
+}
+
+// Auth
+async function doSignIn() {
+  try {
+    await signInWithPopup(auth, googleProvider);
+  } catch (err) {
+    console.error(err);
+    toast(pick('Sign-in cancelled or blocked.|سائن ان منسوخ ہو گیا۔'));
+  }
+}
+
+async function doSignOut() {
+  try {
+    await signOut(auth);
+    myChef = null;
+    myChefPrivate = null;
+    isAdminUser = false;
+    $('#adminTabBtn').classList.add('hidden');
+    if (activeTab === 'admin') switchTab('menu');
+    toast(pick('Signed out.|سائن آؤٹ ہو گئے۔'));
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+function authStripHtml() {
+  if (!currentUser) return '';
+  const name = esc(currentUser.displayName || currentUser.email || 'User');
+  const photo = currentUser.photoURL
+    ? `<img src="${esc(currentUser.photoURL)}" alt="">`
+    : esc((currentUser.displayName || 'U').slice(0, 1).toUpperCase());
+  return `<div class="auth-strip">
+    <div class="user-info">
+      <div class="avatar">${photo}</div>
+      <div>
+        <div style="font-weight:800">${name}</div>
+        <div class="muted" style="font-size:.78rem">${esc(currentUser.email || '')}</div>
+      </div>
+    </div>
+    <button type="button" class="btn alt sm" id="signOutBtn">${pick('Sign Out|سائن آؤٹ')}</button>
+  </div>`;
+}
+
+// Load public approved chefs & menu from Firestore
+async function loadPublicMenu() {
+  try {
+    const [dSnap, cSnap] = await Promise.all([
+      getDocs(query(
+        collection(db, 'dishes'),
+        where('chefStatus', '==', 'approved'),
+        where('available', '==', true),
+        limit(50)
+      )),
+      getDocs(query(
+        collection(db, 'chefs'),
+        where('status', '==', 'approved'),
+        limit(50)
+      ))
+    ]);
+    publicDishes = dSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    publicChefs = cSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    renderMenuGrid();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'dishes/chefs');
+  }
+}
+
+function dishCardHtml(d) {
+  return `<article class="dish-card">
+    <div class="dish-img">
+      <img src="${esc(d.imageKey)}" alt="${esc(d.title)}" loading="lazy">
+      <span class="tag ${esc(d.category)}">${esc(d.category)}</span>
+    </div>
+    <div class="dish-body">
+      <div class="dish-head">
+        <h3>${esc(d.title)}</h3>
+        <span class="price">Rs ${esc(d.price)}</span>
+      </div>
+      <div class="meta">${esc(d.kitchenName)} • ${esc(d.area)}, Karachi</div>
+      <p class="muted" style="font-size:.82rem">${esc(d.description || '')}</p>
+      <div class="dish-foot">
+        <span class="meta">${esc(d.postingDate || '')}</span>
+        <button type="button" class="btn sm" data-order-id="${esc(d.id)}">${pick('Order|آرڈر')}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderMenuGrid() {
+  // 1. Home Chef's panel
+  const chefsEl = $('#panelChefs');
+  if (chefsEl) {
+    const visibleChefs = areaOnly && selectedArea && selectedArea !== 'All Karachi'
+      ? publicChefs.filter((c) => c.area === selectedArea)
+      : publicChefs;
+    $('#countChefs').textContent = visibleChefs.length ? `(${visibleChefs.length})` : '';
+    chefsEl.innerHTML = visibleChefs.length
+      ? `<div style="margin-top:12px">${visibleChefs.map((c) => `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <strong>${esc(c.kitchenName)}</strong>
+                <div class="meta">${esc(c.area)}, Karachi • ${esc(c.specialties)}</div>
+                <div class="muted" style="font-size:.8rem;margin-top:3px">${esc(c.bio || '')}</div>
+              </div>
+              <span class="tag approved">approved</span>
+            </div>
+          </div>
+        `).join('')}</div>`
+      : `<div class="empty" style="padding:18px 8px">
+          <p>${pick('No approved Home Chefs in this area yet.|اس علاقے میں ابھی کوئی منظور شدہ ہوم شیف نہیں ہے۔')}</p>
+          <button type="button" class="btn sm" style="margin-top:10px" id="emptyChefRegBtn">${pick('Register as Home Chef|ہوم شیف کے طور پر رجسٹر ہوں')}</button>
+        </div>`;
+    $('#emptyChefRegBtn')?.addEventListener('click', () => switchTab('chef'));
+  }
+
+  // 2. Today's Menu panel
+  const todayEl = $('#panelToday');
+  if (todayEl) {
+    const todayDishes = publicDishes.filter((d) => {
+      if (d.category !== 'daily') return false;
+      if (areaOnly && selectedArea && selectedArea !== 'All Karachi' && d.area !== selectedArea) return false;
+      return true;
+    });
+    $('#countToday').textContent = todayDishes.length ? `(${todayDishes.length})` : '';
+    todayEl.innerHTML = todayDishes.length
+      ? `<div class="grid">${todayDishes.map(dishCardHtml).join('')}</div>`
+      : `<div class="empty" style="padding:18px 8px">
+          <p>${pick('No daily dishes posted for today yet. Approved chefs can post from Chef Hub.|آج کے لیے ابھی کوئی روزانہ ڈش پوسٹ نہیں ہوئی۔')}</p>
+        </div>`;
+  }
+
+  // 3. Special Offer panel
+  const grid = $('#menuGrid');
+  const term = ($('#searchInput')?.value || '').trim().toLowerCase();
+  const filtered = publicDishes.filter((d) => {
+    if (activeCat !== 'all' && d.category !== activeCat) return false;
+    if (areaOnly && selectedArea && selectedArea !== 'All Karachi' && d.area !== selectedArea) return false;
+    if (term && !(`${d.title} ${d.description} ${d.kitchenName} ${d.area}`.toLowerCase().includes(term))) return false;
+    return true;
+  });
+  $('#countOffers').textContent = publicDishes.length ? `(${publicDishes.length})` : '';
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;padding:18px 8px">
+      <p>${pick('No offers posted yet. Check back soon or register as a Home Chef.|ابھی کوئی آفر پوسٹ نہیں ہوئی۔')}</p>
+    </div>`;
+  } else {
+    grid.innerHTML = filtered.map(dishCardHtml).join('');
+  }
+
+  // 4. Special Occasions panel
+  const occEl = $('#panelOccasions');
+  if (occEl) {
+    const liveSpecials = publicDishes.filter((d) => d.category === 'special');
+    occEl.innerHTML = (liveSpecials.length ? `<div class="grid">${liveSpecials.map(dishCardHtml).join('')}</div>` : '') +
+      `<p class="muted" style="margin-top:10px;font-size:.82rem">${pick('Made-to-order sweets & cakes across Karachi:|کراچی میں آرڈر پر تیار مٹھائیاں اور کیک:')}</p>` +
+      `<div class="occ-grid">${OCCASION_ITEMS.map(([src, en, u]) =>
+        `<div class="occ-card"><img src="${esc(src)}" alt="${esc(en)}" loading="lazy"><div>${esc(ur ? u : en)}</div></div>`
+      ).join('')}</div>`;
+  }
+}
+
+// Order Modal
+function openOrderModal(dish) {
+  if (!currentUser) {
+    toast(pick('Please sign in with Google to place an order.|آرڈر کرنے کے لیے گوگل سے سائن ان کریں۔'));
+    switchTab('orders');
+    return;
+  }
+  selectedDish = dish;
+  $('#orderDishSummary').textContent = `${dish.title} — ${dish.kitchenName} (${dish.area}, Karachi) • Rs ${dish.price}`;
+  $('#orderQty').value = '1';
+  $('#orderTotal').value = `Rs ${dish.price}`;
+  $('#orderName').value = currentUser.displayName || '';
+  $('#orderPhone').value = localStorage.getItem('gkk_last_phone') || '';
+  $('#orderAddress').value = localStorage.getItem('gkk_last_addr') || '';
+  $('#orderNotes').value = '';
+  $('#orderModal').classList.add('open');
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+  if (!selectedDish || !currentUser) return;
+  const qty = parseInt($('#orderQty').value, 10);
+  const name = $('#orderName').value.trim();
+  const phone = $('#orderPhone').value.trim();
+  const address = $('#orderAddress').value.trim();
+  const notes = $('#orderNotes').value.trim();
+
+  if (!(qty >= 1 && qty <= 50) || name.length < 2 || !PHONE_RE.test(phone) || address.length < 5) {
+    toast(pick('Please fill all required fields accurately.|براہ کرم تمام فیلڈز درست پُر کریں۔'));
+    return;
+  }
+
+  localStorage.setItem('gkk_last_phone', phone);
+  localStorage.setItem('gkk_last_addr', address);
+
+  const unitPrice = Number(selectedDish.price);
+  const totalPrice = unitPrice * qty;
+  const payload = {
+    customerId: currentUser.uid,
+    customerName: name.slice(0, 80),
+    customerPhone: phone.slice(0, 20),
+    chefId: selectedDish.chefId,
+    kitchenName: selectedDish.kitchenName.slice(0, 80),
+    dishId: selectedDish.id,
+    dishTitle: selectedDish.title.slice(0, 80),
+    unitPrice,
+    quantity: qty,
+    totalPrice,
+    city: 'Karachi',
+    area: selectedDish.area.slice(0, 60),
+    deliveryAddress: address.slice(0, 250),
+    notes: notes.slice(0, 250),
+    status: 'pending',
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  $('#orderSubmitBtn').disabled = true;
+  try {
+    await addDoc(collection(db, 'orders'), payload);
+    $('#orderModal').classList.remove('open');
+    toast(pick('Order placed! Track it in Orders.|آرڈر موصول ہو گیا۔ آرڈرز ٹیب میں اسٹیٹس دیکھیں۔'));
+    switchTab('orders');
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, 'orders');
+  } finally {
+    $('#orderSubmitBtn').disabled = false;
+  }
+}
+
+// Orders View
+function renderOrdersAuth() {
+  const gate = $('#ordersAuthGate');
+  const content = $('#ordersContent');
+  if (!currentUser) {
+    gate.classList.remove('hidden');
+    content.classList.add('hidden');
+    gate.innerHTML = `<h2>${pick('Sign in to view orders|آرڈرز دیکھنے کے لیے سائن ان کریں')}</h2>
+      <p class="muted" style="margin:6px 0 14px">${pick('Sign in with Google to place orders and track live status updates.|آرڈر دینے اور اسٹیٹس دیکھنے کے لیے گوگل سے سائن ان کریں۔')}</p>
+      <button type="button" class="btn" id="ordersSignInBtn">${pick('Sign in with Google|گوگل سے سائن ان کریں')}</button>`;
+    $('#ordersSignInBtn').onclick = doSignIn;
+  } else {
+    gate.classList.add('hidden');
+    content.classList.remove('hidden');
+  }
+}
+
+async function loadMyOrders() {
+  if (!currentUser) return;
+  const listEl = $('#ordersList');
+  listEl.innerHTML = `<div class="card empty">${pick('Loading orders...|لوڈ ہو رہا ہے...')}</div>`;
+  try {
+    const q = query(collection(db, 'orders'), where('customerId', '==', currentUser.uid), limit(50));
+    const snap = await getDocs(q);
+    const items = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    if (!items.length) {
+      listEl.innerHTML = `<div class="card empty">${pick('No orders yet. Browse the menu to place your first order!|ابھی کوئی آرڈر نہیں ہے۔ مینو سے اپنا پہلا آرڈر دیں۔')}</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map((o) => `
+      <div class="card">
+        <div class="list-top">
+          <div>
+            <h3>${esc(o.dishTitle)} × ${esc(o.quantity)}</h3>
+            <div class="meta">${esc(o.kitchenName)} • ${esc(o.area)}, Karachi</div>
+          </div>
+          <span class="tag ${esc(o.status)}">${esc(o.status)}</span>
+        </div>
+        <div class="muted" style="margin-top:8px">Rs ${esc(o.totalPrice)} • ${esc(o.deliveryAddress)}</div>
+        ${o.notes ? `<div class="meta">${esc(o.notes)}</div>` : ''}
+        ${o.status === 'pending' ? `<div class="actions" style="margin-top:10px">
+          <button type="button" class="btn alt sm" data-cancel-order="${esc(o.id)}">${pick('Cancel Order|آرڈر منسوخ کریں')}</button>
+        </div>` : ''}
+      </div>
+    `).join('');
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'orders');
+  }
+}
+
+// Chef Hub
+function renderChefAuth() {
+  const gate = $('#chefAuthGate');
+  const content = $('#chefContent');
+  if (!currentUser) {
+    gate.classList.remove('hidden');
+    content.classList.add('hidden');
+    gate.innerHTML = `<h2>${pick('Home Chef Portal|ہوم شیف پورٹل')}</h2>
+      <p class="muted" style="margin:6px 0 14px">${pick('Create your Home Chef account, get admin approval, and post your daily Karachi menu.|اپنا ہوم شیف اکاؤنٹ بنائیں، ایڈمن کی منظوری کے بعد روزانہ ڈشز پوسٹ کریں۔')}</p>
+      <button type="button" class="btn" id="chefSignInBtn">${pick('Sign in with Google|گوگل سے سائن ان کریں')}</button>`;
+    $('#chefSignInBtn').onclick = doSignIn;
+    return true;
+  }
+  gate.classList.add('hidden');
+  content.classList.remove('hidden');
+  return false;
+}
+
+async function loadChefView() {
+  if (renderChefAuth()) return;
+  try {
+    const chefSnap = await getDoc(doc(db, 'chefs', currentUser.uid));
+    myChef = chefSnap.exists() ? { id: chefSnap.id, ...chefSnap.data() } : null;
+    if (myChef) {
+      const privSnap = await getDoc(doc(db, 'chefPrivate', currentUser.uid));
+      myChefPrivate = privSnap.exists() ? privSnap.data() : null;
+    } else {
+      myChefPrivate = null;
+    }
+    await renderChefView();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.GET, 'chefs/' + currentUser.uid);
+  }
+}
+
+async function renderChefView() {
+  if (!currentUser) return;
+  const content = $('#chefContent');
+  const strip = authStripHtml();
+
+  if (!myChef) {
+    const areasOpt = KARACHI_AREAS.filter((a) => a !== 'All Karachi')
+      .map((a) => `<option value="${esc(a)}"${a === selectedArea ? ' selected' : ''}>${esc(a)}</option>`).join('');
+    content.innerHTML = `<div class="card">
+      ${strip}
+      <div class="divider"></div>
+      <h2>${pick('Apply as a Karachi Home Chef|کراچی ہوم شیف کے لیے درخواست دیں')}</h2>
+      <p class="muted">${pick('Your profile will be reviewed by our admin before you can publish daily postings.|ڈشز پوسٹ کرنے سے پہلے ایڈمن آپ کی درخواست کی تصدیق کرے گا۔')}</p>
+      <form id="chefApplyForm">
+        <div class="field">
+          <label>${pick('Kitchen Name|کچن کا نام')}</label>
+          <input name="kitchenName" minlength="2" maxlength="80" placeholder="e.g. Ammi's Biryani House" required>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>${pick('Owner Full Name|آپ کا نام')}</label>
+            <input name="ownerName" minlength="2" maxlength="80" value="${esc(currentUser.displayName || '')}" required>
+          </div>
+          <div class="field">
+            <label>${pick('WhatsApp / Phone|واٹس ایپ / فون')}</label>
+            <input name="phone" type="tel" pattern="[0-9+\\-\\s()]{7,20}" maxlength="20" placeholder="0300-1234567" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>${pick('Karachi Area|کراچی کا علاقہ')}</label>
+          <select name="area" required>${areasOpt}</select>
+        </div>
+        <div class="field">
+          <label>${pick('Specialties|خاص ڈشز')}</label>
+          <input name="specialties" maxlength="200" placeholder="Biryani, Haleem, Frozen Kababs" required>
+        </div>
+        <div class="field">
+          <label>${pick('About Your Kitchen|اپنے کچن کے بارے میں')}</label>
+          <textarea name="bio" rows="3" maxlength="400" placeholder="Fresh home-cooked meals prepared hygienically..." required></textarea>
+        </div>
+        <div style="margin-top:14px">
+          <button type="submit" class="btn full">${pick('Submit for Admin Approval|منظوری کے لیے درخواست بھیجیں')}</button>
+        </div>
+      </form>
+    </div>`;
+    $('#signOutBtn')?.addEventListener('click', doSignOut);
+    $('#chefApplyForm').onsubmit = submitChefApplication;
+    return;
+  }
+
+  if (myChef.status !== 'approved') {
+    const statusMsg = myChef.status === 'pending'
+      ? pick('Your application is waiting for Admin approval. Once approved, you can post daily menus here.|آپ کی درخواست ایڈمن کی منظوری کی منتظر ہے۔ منظوری کے بعد آپ روزانہ ڈشز پوسٹ کر سکیں گے۔')
+      : pick('Your kitchen account is currently not approved to post. Contact admin for details.|آپ کا اکاؤنٹ فی الحال پوسٹنگ کے لیے منظور نہیں ہے۔');
+    content.innerHTML = `<div class="card">
+      ${strip}
+      <div class="divider"></div>
+      <div class="list-top">
+        <div>
+          <h2>${esc(myChef.kitchenName)}</h2>
+          <div class="meta">${esc(myChef.area)}, Karachi</div>
+        </div>
+        <span class="tag ${esc(myChef.status)}">${esc(myChef.status)}</span>
+      </div>
+      <p class="muted" style="margin-top:12px">${statusMsg}</p>
+    </div>`;
+    $('#signOutBtn')?.addEventListener('click', doSignOut);
+    return;
+  }
+
+  // Approved Chef Dashboard
+  let myDishes = [];
+  let myChefOrders = [];
+  try {
+    const [dSnap, oSnap] = await Promise.all([
+      getDocs(query(collection(db, 'dishes'), where('chefId', '==', currentUser.uid), limit(50))),
+      getDocs(query(collection(db, 'orders'), where('chefId', '==', currentUser.uid), limit(50)))
+    ]);
+    myDishes = dSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    myChefOrders = oSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'dishes/orders');
+  }
+
+  const pickerHtml = DISH_IMAGES.map((src) =>
+    `<button type="button" class="img-opt${src === selectedDishImage ? ' selected' : ''}" data-pick-img="${esc(src)}"><img src="${esc(src)}" alt=""></button>`
+  ).join('');
+
+  content.innerHTML = `
+    <div class="card">
+      ${strip}
+      <div class="divider"></div>
+      <div class="list-top">
+        <div>
+          <h2>${esc(myChef.kitchenName)}</h2>
+          <div class="meta">${esc(myChef.area)}, Karachi • ${esc(myChef.specialties)}</div>
+        </div>
+        <span class="tag approved">approved</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>${pick('Post a Dish / Daily Menu|نئی ڈش پوسٹ کریں')}</h2>
+      <form id="newDishForm">
+        <div class="row-2">
+          <div class="field">
+            <label>${pick('Dish Title|ڈش کا نام')}</label>
+            <input name="title" minlength="2" maxlength="80" placeholder="Chicken Biryani" required>
+          </div>
+          <div class="field">
+            <label>${pick('Price (PKR)|قیمت (روپے)')}</label>
+            <input name="price" type="number" min="50" max="50000" required placeholder="450">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>${pick('Category|قسم')}</label>
+            <select name="category">
+              <option value="daily">Daily Menu</option>
+              <option value="frozen">Frozen</option>
+              <option value="special">Special Occasion</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>${pick('Posting Date|تاریخ')}</label>
+            <input name="postingDate" type="date" value="${todayIso()}" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>${pick('Description / Serving Note|تفصیل')}</label>
+          <textarea name="description" rows="2" maxlength="300" placeholder="Freshly cooked with raita, serves 1-2"></textarea>
+        </div>
+        <div class="field">
+          <label>${pick('Choose Photo|تصویر منتخب کریں')}</label>
+          <div class="img-picker" id="imgPicker">${pickerHtml}</div>
+        </div>
+        <div style="margin-top:14px">
+          <button type="submit" class="btn full">${pick('Publish Dish|ڈش شائع کریں')}</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>${pick('Incoming Orders|موصول شدہ آرڈرز')} (${myChefOrders.length})</h2>
+      <div style="margin-top:10px">
+        ${myChefOrders.length ? myChefOrders.map((o) => chefOrderHtml(o)).join('') : `<p class="muted">${pick('No incoming orders yet.|ابھی کوئی آرڈر موصول نہیں ہوا۔')}</p>`}
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>${pick('My Menu Postings|میری ڈشز')} (${myDishes.length})</h2>
+      <div style="margin-top:10px">
+        ${myDishes.length ? myDishes.map((d) => `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <strong>${esc(d.title)}</strong> — Rs ${esc(d.price)}
+                <div class="meta">${esc(d.category)} • ${esc(d.postingDate)} • ${d.available ? pick('Available|دستیاب') : pick('Hidden|چھپی ہوئی')}</div>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn alt sm" data-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? pick('Pause|روکیں') : pick('Show|دکھائیں')}</button>
+                <button type="button" class="btn sm" data-del-dish="${esc(d.id)}">${pick('Delete|حذف')}</button>
+              </div>
+            </div>
+          </div>
+        `).join('') : `<p class="muted">${pick('Post your first dish above.|اوپر سے اپنی پہلی ڈش پوسٹ کریں۔')}</p>`}
+      </div>
+    </div>
+  `;
+  $('#signOutBtn')?.addEventListener('click', doSignOut);
+  $('#newDishForm').onsubmit = submitNewDish;
+}
+
+function chefOrderHtml(o) {
+  const nextMap = {
+    pending: [['accepted', pick('Accept|قبول کریں'), 'ok'], ['cancelled', pick('Decline|رد کریں'), 'alt']],
+    accepted: [['preparing', pick('Start Preparing|تیاری شروع کریں'), ''], ['cancelled', pick('Cancel|منسوخ کریں'), 'alt']],
+    preparing: [['ready', pick('Mark Ready|تیار ہے'), 'ok']],
+    ready: [['delivered', pick('Mark Delivered|پہنچا دیا'), 'ok']]
+  };
+  const btns = (nextMap[o.status] || []).map(([st, lbl, cls]) =>
+    `<button type="button" class="btn ${cls} sm" data-order-status="${esc(o.id)}" data-next="${esc(st)}">${lbl}</button>`
+  ).join('');
+  return `<div class="list-item">
+    <div class="list-top">
+      <div>
+        <strong>${esc(o.dishTitle)} × ${esc(o.quantity)}</strong> — Rs ${esc(o.totalPrice)}
+        <div class="meta">${esc(o.customerName)} • ${esc(o.customerPhone)}</div>
+        <div class="meta">${esc(o.deliveryAddress)}${o.notes ? ' — ' + esc(o.notes) : ''}</div>
+      </div>
+      <span class="tag ${esc(o.status)}">${esc(o.status)}</span>
+    </div>
+    ${btns ? `<div class="actions">${btns}</div>` : ''}
+  </div>`;
+}
+
+async function submitChefApplication(e) {
+  e.preventDefault();
+  if (!currentUser) return;
+  const f = new FormData(e.target);
+  const kitchenName = String(f.get('kitchenName') || '').trim();
+  const ownerName = String(f.get('ownerName') || '').trim();
+  const phone = String(f.get('phone') || '').trim();
+  const area = String(f.get('area') || '').trim();
+  const specialties = String(f.get('specialties') || '').trim();
+  const bio = String(f.get('bio') || '').trim();
+
+  if (kitchenName.length < 2 || ownerName.length < 2 || !PHONE_RE.test(phone) || area.length < 2) {
+    toast(pick('Please complete all fields accurately.|تمام فیلڈز درست پُر کریں۔'));
+    return;
+  }
+
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'chefs', currentUser.uid), {
+      ownerId: currentUser.uid,
+      kitchenName: kitchenName.slice(0, 80),
+      area: area.slice(0, 60),
+      city: 'Karachi',
+      bio: bio.slice(0, 400),
+      specialties: specialties.slice(0, 200),
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'chefPrivate', currentUser.uid), {
+      ownerId: currentUser.uid,
+      ownerName: ownerName.slice(0, 80),
+      phone: phone.slice(0, 20),
+      email: (currentUser.email || '').slice(0, 120),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    await batch.commit();
+    toast(pick('Application submitted! Waiting for admin approval.|درخواست جمع ہو گئی۔ ایڈمن کی منظوری کا انتظار کریں۔'));
+    await loadChefView();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.WRITE, 'chefs/' + currentUser.uid);
+  }
+}
+
+async function submitNewDish(e) {
+  e.preventDefault();
+  if (!currentUser || !myChef || myChef.status !== 'approved') return;
+  const f = new FormData(e.target);
+  const title = String(f.get('title') || '').trim();
+  const price = Number(f.get('price'));
+  const category = String(f.get('category') || 'daily');
+  const postingDate = String(f.get('postingDate') || todayIso());
+  const description = String(f.get('description') || '').trim();
+
+  if (title.length < 2 || !(price >= 50 && price <= 50000) || !DATE_RE.test(postingDate) || !IMG_RE.test(selectedDishImage)) {
+    toast(pick('Please check dish title, price, and date.|ڈش کا نام، قیمت اور تاریخ چیک کریں۔'));
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, 'dishes'), {
+      chefId: currentUser.uid,
+      kitchenName: myChef.kitchenName.slice(0, 80),
+      chefStatus: 'approved',
+      city: 'Karachi',
+      area: myChef.area.slice(0, 60),
+      title: title.slice(0, 80),
+      description: description.slice(0, 300),
+      price,
+      category,
+      imageKey: selectedDishImage,
+      available: true,
+      postingDate,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    toast(pick('Dish published to Karachi menu!|ڈش مینو میں شامل ہو گئی۔'));
+    await renderChefView();
+    await loadPublicMenu();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, 'dishes');
+  }
+}
+
+// Admin Panel
+async function loadAdminView() {
+  if (!isAdminUser) return;
+  const container = $('#adminContent');
+  container.innerHTML = `<div class="card empty">${pick('Loading admin panel...|لوڈ ہو رہا ہے...')}</div>`;
+  try {
+    const [cSnap, pSnap, dSnap, oSnap] = await Promise.all([
+      getDocs(query(collection(db, 'chefs'), limit(50))),
+      getDocs(query(collection(db, 'chefPrivate'), limit(50))),
+      getDocs(query(collection(db, 'dishes'), limit(50))),
+      getDocs(query(collection(db, 'orders'), limit(50)))
+    ]);
+    const privMap = new Map(pSnap.docs.map((d) => [d.id, d.data()]));
+    const chefs = cSnap.docs.map((d) => ({ id: d.id, ...d.data(), priv: privMap.get(d.id) })).sort(byCreatedDesc);
+    const pendingCount = chefs.filter((c) => c.status === 'pending').length;
+    const approvedCount = chefs.filter((c) => c.status === 'approved').length;
+
+    container.innerHTML = `
+      <div class="card">
+        <h2>${pick('Admin Approval Console|ایڈمن منظوری پینل')}</h2>
+        <p class="muted">${pick('Approve or suspend Karachi Home Chefs and monitor live orders.|کراچی ہوم شیفس کی منظوری دیں اور آرڈرز مانیٹر کریں۔')}</p>
+        <div class="stats" style="margin-top:14px">
+          <div class="stat"><strong>${pendingCount}</strong><span>Pending</span></div>
+          <div class="stat"><strong>${approvedCount}</strong><span>Approved</span></div>
+          <div class="stat"><strong>${dSnap.size}</strong><span>Dishes</span></div>
+          <div class="stat"><strong>${oSnap.size}</strong><span>Orders</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>${pick('Home Chef Applications|ہوم شیف درخواستیں')}</h2>
+        <div style="margin-top:10px">
+          ${chefs.length ? chefs.map((c) => `
+            <div class="list-item">
+              <div class="list-top">
+                <div>
+                  <strong>${esc(c.kitchenName)}</strong>
+                  <div class="meta">${esc(c.area)}, Karachi • ${esc(c.specialties)}</div>
+                  ${c.priv ? `<div class="meta">${esc(c.priv.ownerName)} • ${esc(c.priv.phone)} • ${esc(c.priv.email)}</div>` : ''}
+                  <div class="muted" style="font-size:.8rem;margin-top:3px">${esc(c.bio)}</div>
+                </div>
+                <span class="tag ${esc(c.status)}">${esc(c.status)}</span>
+              </div>
+              <div class="actions">
+                ${c.status !== 'approved' ? `<button type="button" class="btn ok sm" data-admin-chef="${esc(c.id)}" data-status="approved">Approve</button>` : ''}
+                ${c.status === 'pending' ? `<button type="button" class="btn alt sm" data-admin-chef="${esc(c.id)}" data-status="rejected">Reject</button>` : ''}
+                ${c.status === 'approved' ? `<button type="button" class="btn warn sm" data-admin-chef="${esc(c.id)}" data-status="suspended">Suspend</button>` : ''}
+              </div>
+            </div>
+          `).join('') : `<p class="muted">${pick('No Home Chef applications yet.|ابھی کوئی درخواست نہیں آئی۔')}</p>`}
+        </div>
+      </div>
+    `;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'chefs');
+  }
+}
+
+async function adminSetChefStatus(chefId, status) {
+  try {
+    const batch = writeBatch(db);
+    batch.update(doc(db, 'chefs', chefId), { status, updatedAt: serverTimestamp() });
+    // Sync chefStatus on that chef's existing dishes so menu visibility matches immediately
+    const dishSnap = await getDocs(query(collection(db, 'dishes'), where('chefId', '==', chefId), limit(50)));
+    dishSnap.docs.forEach((d) => {
+      batch.update(d.ref, { chefStatus: status, updatedAt: serverTimestamp() });
+    });
+    await batch.commit();
+    toast(`Chef marked as ${status}.`);
+    await loadAdminView();
+    await loadPublicMenu();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, 'chefs/' + chefId);
+  }
+}
+
+// Delegated event listeners
+document.addEventListener('click', async (e) => {
+  const tabBtn = e.target.closest('.tab-btn');
+  if (tabBtn) return switchTab(tabBtn.dataset.tab);
+
+  const areaOpt = e.target.closest('[data-area]');
+  if (areaOpt) return selectArea(areaOpt.dataset.area);
+
+  const catBtn = e.target.closest('[data-cat]');
+  if (catBtn) {
+    activeCat = catBtn.dataset.cat;
+    $$('[data-cat]').forEach((b) => b.classList.toggle('active', b === catBtn));
+    renderMenuGrid();
+    return;
+  }
+
+  const orderBtn = e.target.closest('[data-order-id]');
+  if (orderBtn) {
+    const dish = publicDishes.find((d) => d.id === orderBtn.dataset.orderId);
+    if (dish) openOrderModal(dish);
+    return;
+  }
+
+  const pickImg = e.target.closest('[data-pick-img]');
+  if (pickImg) {
+    selectedDishImage = pickImg.dataset.pickImg;
+    $$('.img-opt').forEach((b) => b.classList.toggle('selected', b === pickImg));
+    return;
+  }
+
+  const cancelBtn = e.target.closest('[data-cancel-order]');
+  if (cancelBtn) {
+    try {
+      await updateDoc(doc(db, 'orders', cancelBtn.dataset.cancelOrder), {
+        status: 'cancelled',
+        updatedAt: serverTimestamp()
+      });
+      toast(pick('Order cancelled.|آرڈر منسوخ ہو گیا۔'));
+      loadMyOrders();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, 'orders');
+    }
+    return;
+  }
+
+  const statusBtn = e.target.closest('[data-order-status]');
+  if (statusBtn) {
+    try {
+      await updateDoc(doc(db, 'orders', statusBtn.dataset.orderStatus), {
+        status: statusBtn.dataset.next,
+        updatedAt: serverTimestamp()
+      });
+      toast(`Order updated: ${statusBtn.dataset.next}`);
+      renderChefView();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, 'orders');
+    }
+    return;
+  }
+
+  const toggleDish = e.target.closest('[data-toggle-dish]');
+  if (toggleDish) {
+    try {
+      await updateDoc(doc(db, 'dishes', toggleDish.dataset.toggleDish), {
+        available: toggleDish.dataset.avail !== '1',
+        updatedAt: serverTimestamp()
+      });
+      renderChefView();
+      loadPublicMenu();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.UPDATE, 'dishes');
+    }
+    return;
+  }
+
+  const delDish = e.target.closest('[data-del-dish]');
+  if (delDish) {
+    try {
+      await deleteDoc(doc(db, 'dishes', delDish.dataset.delDish));
+      toast(pick('Dish removed.|ڈش حذف ہو گئی۔'));
+      renderChefView();
+      loadPublicMenu();
+    } catch (err) {
+      handleFirestoreError(err, OperationType.DELETE, 'dishes');
+    }
+    return;
+  }
+
+  const adminBtn = e.target.closest('[data-admin-chef]');
+  if (adminBtn) {
+    adminBtn.disabled = true;
+    await adminSetChefStatus(adminBtn.dataset.adminChef, adminBtn.dataset.status);
+  }
+});
+
+// Wire accordion dropdown triggers
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('.acc-trigger');
+  if (!trigger) return;
+  const item = trigger.closest('.acc-item');
+  const willOpen = !item.classList.contains('open');
+  item.classList.toggle('open', willOpen);
+  trigger.setAttribute('aria-expanded', String(willOpen));
+});
+
+// Wire onboarding buttons & area selector
+$('#welcomeAreaSelect').innerHTML = KARACHI_AREAS.map((a) =>
+  `<option value="${esc(a)}"${a === (selectedArea || 'All Karachi') ? ' selected' : ''}>${esc(a === 'All Karachi' ? a : a + ', Karachi')}</option>`
+).join('');
+$('#toIntroBtn').onclick = () => {
+  selectedArea = $('#welcomeAreaSelect').value || 'All Karachi';
+  localStorage.setItem('gkk_karachi_area', selectedArea);
+  $('#activeAreaLabel').textContent = selectedArea;
+  showOnboardStep('intro');
+};
+$('#backToWelcomeBtn').onclick = () => showOnboardStep('welcome');
+$('#introChefBtn').onclick = () => enterApp('chef');
+$('#introDealsBtn').onclick = () => enterApp('menu');
+$('#showWelcomeBtn').onclick = () => showOnboardStep('welcome');
+
+// Wire controls
+$('#openLocBtn').onclick = () => openLocModal(false);
+$('#closeLocBtn').onclick = () => $('#locModal').classList.remove('open');
+$('#areaSearch').oninput = (e) => renderAreaGrid(e.target.value);
+$('#searchInput').oninput = renderMenuGrid;
+$('#areaOnlyToggle').onclick = () => {
+  areaOnly = !areaOnly;
+  $('#areaOnlyToggle').classList.toggle('active', areaOnly);
+  renderMenuGrid();
+};
+$('#refreshOrdersBtn').onclick = loadMyOrders;
+$('#closeOrderBtn').onclick = () => $('#orderModal').classList.remove('open');
+$('#orderQty').oninput = () => {
+  if (!selectedDish) return;
+  const q = Math.max(1, Math.min(50, parseInt($('#orderQty').value, 10) || 1));
+  $('#orderTotal').value = `Rs ${selectedDish.price * q}`;
+};
+$('#orderForm').onsubmit = submitOrder;
+$('#contactForm').onsubmit = (e) => {
+  e.preventDefault();
+  e.target.reset();
+  toast(pick('Thanks! We received your inquiry and will reply soon.|شکریہ! آپ کا پیغام موصول ہو گیا۔'));
+};
+$$('.lang-toggle').forEach((b) => {
+  b.onclick = () => {
+    ur = !ur;
+    localStorage.setItem('gkk_lang', ur ? 'ur' : 'en');
+    applyLang();
+  };
+});
+$('#closeIosBtn').onclick = () => $('#iosModal').classList.remove('open');
+
+// Dissolve background
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const slides = $$('.bg-slide');
+  let i = 0;
+  setInterval(() => {
+    slides[i].classList.remove('active');
+    i = (i + 1) % slides.length;
+    slides[i].classList.add('active');
+  }, 6000);
+}
+
+// PWA install prompt & offline status
+let deferredPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (!isStandalone && isIOS) {
+  $('#installBtn').classList.remove('hidden');
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone) $('#installBtn').classList.remove('hidden');
+});
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  $('#installBtn').classList.add('hidden');
+});
+$('#installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    await deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') $('#installBtn').classList.add('hidden');
+    deferredPrompt = null;
+  } else if (isIOS) {
+    $('#iosModal').classList.add('open');
+  }
+};
+const syncOnline = () => { $('#offlineBar').style.display = navigator.onLine ? 'none' : 'block'; };
+window.addEventListener('online', syncOnline);
+window.addEventListener('offline', syncOnline);
+syncOnline();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+
+// Startup Firebase initialization + connection check
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+
+async function init() {
+  applyLang();
+  showOnboardStep('welcome');
+
+  try {
+    const cfg = await fetch('/firebase-applet-config.json').then((r) => r.json());
+    const app = initializeApp(cfg);
+    db = getFirestore(app, cfg.firestoreDatabaseId);
+    auth = getAuth(app);
+    googleProvider = new GoogleAuthProvider();
+    testConnection();
+
+    await loadPublicMenu();
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      authReady = true;
+      isAdminUser = false;
+      if (user) {
+        if (user.emailVerified && user.email === ADMIN_EMAIL) {
+          isAdminUser = true;
+        } else {
+          try {
+            const adminDoc = await getDoc(doc(db, 'admins', user.uid));
+            if (adminDoc.exists()) isAdminUser = true;
+          } catch {
+            isAdminUser = false;
+          }
+        }
+      }
+      $('#adminTabBtn').classList.toggle('hidden', !isAdminUser);
+      renderOrdersAuth();
+      if (activeTab === 'orders' && user) loadMyOrders();
+      if (activeTab === 'chef') loadChefView();
+      if (activeTab === 'admin' && isAdminUser) loadAdminView();
+    });
+  } catch (err) {
+    console.error('Firebase init failed:', err);
+    toast('Could not connect to database.');
+  }
+}
+
+init();
+</script>
+</body>
+</html>

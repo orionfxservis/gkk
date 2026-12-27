@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghar Ka Khana | Fresh home-made food</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7faf5;--mint:#e3f1e4;--green:#24694a;--haldi:#f6c651;--chili:#b83d29;--ink:#1d2b23;--soft:#56685c;--line:#d6e4d7}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2}
+[lang=ur] body,[lang=ur] :is(h1,h2,h3,button,input,textarea,.logo){font-family:"Noto Nastaliq Urdu",serif;line-height:2.1}
+h1{font-size:clamp(2.3rem,6vw,4rem);color:var(--green)}
+h2{font-size:2rem;margin-bottom:8px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#f7faf5ee;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+.logo{font-size:1.4rem;font-weight:800;color:var(--green)}
+#links{display:flex;gap:24px;align-items:center;font-weight:700}
+button,.btn{font:700 1rem "Nunito Sans",sans-serif;border:2px solid var(--green);border-radius:99px;padding:9px 20px;background:var(--green);color:#fff;cursor:pointer;display:inline-block}
+.alt{background:transparent;color:var(--green)}
+:focus-visible{outline:3px solid var(--chili);outline-offset:2px}
+#burger{display:none}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-block:56px}
+.hero p{font-size:1.15rem;color:var(--soft);margin:16px 0 24px;max-width:46ch}
+.hero .btn{margin-inline-end:8px;margin-bottom:8px}
+.plate{width:100%;max-width:430px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:12px solid #fff;outline:14px solid var(--haldi);justify-self:center}
+section{padding-block:56px}
+.band{background:var(--mint)}
+.sub{color:var(--soft);margin-bottom:28px}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;padding:12px;border-radius:99px}
+.row img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.row h3{flex:1;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 20px}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--mint)}
+.dish h3{margin-top:8px}
+.dish p{color:var(--soft);font-size:.95rem;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.two ul{padding-inline-start:20px;margin-top:12px}
+form{display:grid;gap:10px;background:#fff;padding:24px;border-radius:24px;border:1px solid var(--line)}
+input,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chefs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chefs button{background:#fff;color:var(--ink);border-color:var(--line);border-radius:18px;text-align:start}
+.chefs button[aria-pressed=true]{background:var(--mint);border-color:var(--green)}
+.chefs small{display:block;font-weight:400;color:var(--soft)}
+#slider{overflow:hidden;touch-action:pan-y}
+#chefDishes{display:flex;align-items:flex-start;transition:transform .6s ease}
+#chefDishes>.grid{flex:0 0 100%;align-content:start;padding:4px}
+@media(prefers-reduced-motion:reduce){#chefDishes{transition:none}}
+#chefDishes>.grid{background:linear-gradient(160deg,var(--mint),#fff4d6);border-radius:28px;padding:20px}
+.menu-title{grid-column:1/-1;text-align:center;color:var(--green);font-size:1.6rem;border-bottom:3px dotted var(--haldi);padding-bottom:8px}
+#chefDishes .dish{background:#fff;border-radius:24px;padding:10px 10px 16px;text-align:center;box-shadow:0 8px 20px #24694a1a;transition:translate .25s,box-shadow .25s}
+#chefDishes .dish:hover{translate:0 -6px;box-shadow:0 16px 30px #24694a33}
+#chefDishes .dish img{transition:scale .35s}
+#chefDishes .dish:hover img{scale:1.04}
+.on .dish{animation:pop .55s ease backwards}
+.on .dish:nth-of-type(2){animation-delay:.12s}
+.on .dish:nth-of-type(3){animation-delay:.24s}
+.on .dish:nth-of-type(n+4){animation-delay:.36s}
+@keyframes pop{from{opacity:0;transform:translateY(28px) scale(.92)}}
+@media(prefers-reduced-motion:reduce){.on .dish{animation:none}}
+footer{background:var(--haldi);padding:24px;text-align:center;font-weight:700}
+#toast{position:fixed;bottom:20px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;display:none;z-index:9}
+@media(max-width:760px){
+.hero,.two{grid-template-columns:1fr}
+.plate{max-width:290px}
+#burger{display:block}
+#links{display:none;position:absolute;top:100%;inset-inline:0;background:var(--bg);flex-direction:column;padding:18px;border-bottom:1px solid var(--line)}
+#links.open{display:flex}
+.row{border-radius:24px}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a class="logo" href="#home" data-t="Ghar Ka Khana|گھر کا کھانا"></a>
+<button id="burger" class="alt" aria-label="Menu" aria-expanded="false">☰</button>
+<div id="links">
+<a href="#today" data-t="Today’s Menu|آج کا مینو"></a>
+<a href="#services" data-t="Services|خدمات"></a>
+<a href="#about" data-t="About|ہمارے بارے میں"></a>
+<a href="#contact" data-t="Contact|رابطہ"></a>
+<button id="lang" class="alt"></button>
+</div>
+</nav></header>
+
+<main id="home">
+<div class="wrap hero">
+<div>
+<h1 data-t="Fresh, home-made food at your door|تازہ گھر کا کھانا، آپ کی دہلیز پر"></h1>
+<p data-t="Enjoy the taste of home without the work. Pick a dish and order on WhatsApp.|بغیر محنت گھر کے ذائقے کا لطف لیں۔ کھانا چنیں اور واٹس ایپ پر آرڈر کریں۔"></p>
+<a class="btn" href="#today" data-t="See today’s menu|آج کا مینو دیکھیں"></a>
+<a class="btn alt" href="#services" data-t="Sell your food|اپنا کھانا بیچیں"></a>
+</div>
+<img class="plate" src="https://orionfxservis.github.io/gkk/images/biryani.jpg" alt="Chicken biryani">
+</div>
+
+<section id="chefs"><div class="wrap">
+<h2 data-t="Home Chefs|ہوم شیف"></h2>
+<p class="sub" data-t="Choose a chef to see their food.|کسی شیف کا کھانا دیکھنے کے لیے اسے منتخب کریں۔"></p>
+<div class="chefs" id="chefList"></div>
+<div id="slider"><div id="chefDishes"></div></div>
+</div></section>
+
+<section id="today" class="band"><div class="wrap">
+<h2 data-t="Today’s Menu|آج کا مینو"></h2>
+<p class="sub" id="date"></p>
+<div class="today" id="todayList"></div>
+</div></section>
+
+<section id="dishes"><div class="wrap">
+<h2 data-t="All dishes|تمام کھانے"></h2>
+<p class="sub" data-t="Message us for prices and availability.|قیمت اور دستیابی کے لیے پیغام بھیجیں۔"></p>
+<div class="grid" id="dishList"></div>
+</div></section>
+
+<section id="occasions" class="band"><div class="wrap">
+<h2 data-t="Special occasions|خاص مواقع"></h2>
+<p class="sub" data-t="Sweets and cakes made to order.|مٹھائیاں اور کیک آرڈر پر تیار۔"></p>
+<div class="grid" id="specialList"></div>
+</div></section>
+
+<section id="services"><div class="wrap two">
+<div>
+<h2 data-t="Cook at home? Join us|گھر پر کھانا بناتے ہیں؟ ہمارے ساتھ شامل ہوں"></h2>
+<p data-t="A service for people who provide home-made food. Tell us about your kitchen and we will contact you.|گھر کا کھانا فراہم کرنے والوں کے لیے سروس۔ اپنے کچن کے بارے میں بتائیں، ہم آپ سے رابطہ کریں گے۔"></p>
+<ul>
+<li data-t="List your dishes on our menu|اپنے کھانے ہمارے مینو میں شامل کریں"></li>
+<li data-t="Daily meals and tiffin|روزانہ کھانا اور ٹفن"></li>
+<li data-t="Frozen food such as kabab and kofta|فروزن کھانے جیسے کباب اور کوفتے"></li>
+<li data-t="Party and occasion orders|دعوت اور تقریبات کے آرڈر"></li>
+</ul>
+</div>
+<form data-subject="New home cook registration">
+<input name="Name" required data-p="Your name|آپ کا نام">
+<input name="Phone" type="tel" required data-p="WhatsApp number|واٹس ایپ نمبر">
+<input name="Area" required data-p="Your area|آپ کا علاقہ">
+<textarea name="Food" rows="3" required data-p="What do you cook?|آپ کیا بناتے ہیں؟"></textarea>
+<button data-t="Join as a home cook|ہوم کک کے طور پر شامل ہوں"></button>
+</form>
+</div></section>
+
+<section id="about" class="band"><div class="wrap">
+<h2 data-t="About us|ہمارے بارے میں"></h2>
+<p data-t="Ghar Ka Khana began with a simple mission: bring authentic home-cooked meals to busy families.|گھر کا کھانا ایک سادہ مشن کے ساتھ شروع ہوا: مصروف خاندانوں کو اصلی گھریلو کھانے پہنچانا۔"></p>
+</div></section>
+
+<section id="contact"><div class="wrap two">
+<div>
+<h2 data-t="Contact us|رابطہ کریں"></h2>
+<p data-t="Questions or a big order? Send us a message on WhatsApp.|سوال ہے یا بڑا آرڈر؟ ہمیں واٹس ایپ پر پیغام بھیجیں۔"></p>
+</div>
+<form data-subject="Website message">
+<input name="Name" required data-p="Name|نام">
+<input name="Phone" type="tel" required data-p="Contact number|رابطہ نمبر">
+<textarea name="Message" rows="4" required data-p="Message|پیغام"></textarea>
+<button data-t="Send on WhatsApp|واٹس ایپ پر بھیجیں"></button>
+</form>
+</div></section>
+</main>
+<footer>© <span id="year"></span> Ghar Ka Khana</footer>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== EDIT HERE =====
+const WHATSAPP = ""; // your number, e.g. "923001234567"
+const TODAY = ["biryani","dal","shami","haleem"]; // change daily
+// id: [image, English, Urdu, note English, note Urdu]
+const DISHES = {
+ biryani:["biryani","Chicken Biryani","چکن بریانی"],
+ roll:["chicken kabab roll","Chicken Kabab Roll","چکن کباب رول"],
+ dal:["dal chawal","Dal Chawal","دال چاول"],
+ haleem:["haleem","Haleem","حلیم","Chicken or mutton","چکن یا مٹن"],
+ kofta:["kofta","Koftay","کوفتے","Frozen available","فروزن دستیاب"],
+ paya:["paya","Paya","پائے"],
+ shami:["shami_kabab","Shami Kabab","شامی کباب","Frozen available","فروزن دستیاب"],
+ paratha:["Basin Ka Paratha","Besan Ka Paratha","بیسن کا پراٹھا","Frozen available","فروزن دستیاب"],
+ karela:["Qeema Bhare Karele","Qeema Bhare Karele","قیمہ بھرے کریلے"]
+};
+const SPECIALS = [["kheer","Kheer","کھیر"],["zarda","Zarda","زردہ"],["chanay ke dal ka halwa","Chanay Ki Dal Ka Halwa","چنے کی دال کا حلوہ"],["panjiri","Panjiri","پنجیری"],["cake","Birthday Cake","سالگرہ کیک"],["anniversary cake","Anniversary Cake","اینیورسری کیک"]];
+// Home chefs: replace these samples with real providers
+const CHEFS = [
+ {name:["Sample Chef 1","نمونہ شیف 1"],area:["Your area","آپ کا علاقہ"],phone:"",dishes:["biryani","roll","dal"]},
+ {name:["Sample Chef 2","نمونہ شیف 2"],area:["Your area","آپ کا علاقہ"],phone:"",dishes:["haleem","paya","karela"]},
+ {name:["Sample Chef 3","نمونہ شیف 3"],area:["Your area","آپ کا علاقہ"],phone:"",dishes:["shami","kofta","paratha"]}
+];
+// =====================
+let chef = 0;
+let ur = false;
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const pick = s => s.split("|")[+ur];
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3500)}
+function send(text, num = WHATSAPP){
+ if(!num) return toast(pick("WhatsApp number is not set yet.|واٹس ایپ نمبر ابھی شامل نہیں کیا گیا۔"));
+ window.open("https://wa.me/"+num+"?text="+encodeURIComponent(text),"_blank");
+}
+function item(d, row){
+ const name = d[ur?2:1], note = d[ur?4:3] || pick("Home-made|گھر کا بنا ہوا");
+ const img = `<img src="https://orionfxservis.github.io/gkk/images/${encodeURI(d[0])}.jpg" alt="${name}" loading="lazy">`;
+ const btn = `<button data-order="${d[1]}">${pick("Order|آرڈر")}</button>`;
+ return row ? `<div class="row">${img}<h3>${name}</h3>${btn}</div>` : `<div class="dish">${img}<h3>${name}</h3><p>${note}</p>${btn}</div>`;
+}
+function show(i){
+ chef = (i + CHEFS.length) % CHEFS.length;
+ $("#chefDishes").style.transform = `translateX(${(ur?1:-1)*chef*100}%)`;
+ [...$("#chefDishes").children].forEach((el,n)=>{el.inert = n!==chef; el.classList.toggle("on",n===chef)});
+ $$("[data-chef]").forEach((b,n)=>b.setAttribute("aria-pressed",n===chef));
+}
+function render(){
+ document.documentElement.lang = ur?"ur":"en";
+ document.documentElement.dir = ur?"rtl":"ltr";
+ $$("[data-t]").forEach(e=>e.textContent=pick(e.dataset.t));
+ $$("[data-p]").forEach(e=>{e.placeholder=pick(e.dataset.p);e.setAttribute("aria-label",e.placeholder)});
+ $("#lang").textContent = ur?"English":"اردو";
+ $("#chefList").innerHTML = CHEFS.map((c,i)=>`<button data-chef="${i}" aria-pressed="${i===chef}">${c.name[+ur]}<small>${c.area[+ur]}</small></button>`).join("");
+ $("#chefDishes").innerHTML = CHEFS.map((c,i)=>`<div class="grid"><h3 class="menu-title">${c.name[+ur]}</h3>${c.dishes.map(k=>item(DISHES[k]).replace("data-order=",`data-by="${i}" data-order=`)).join("")}</div>`).join("");
+ show(chef);
+ $("#todayList").innerHTML = TODAY.map(k=>item(DISHES[k],true)).join("");
+ $("#dishList").innerHTML = Object.values(DISHES).map(d=>item(d)).join("");
+ $("#specialList").innerHTML = SPECIALS.map(d=>item(d)).join("");
+ $("#date").textContent = new Date().toLocaleDateString(ur?"ur-PK":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+}
+const menu = open => {$("#links").classList.toggle("open",open);$("#burger").setAttribute("aria-expanded",open)};
+$("#burger").onclick = ()=>menu(!$("#links").classList.contains("open"));
+$$("#links a").forEach(a=>a.onclick=()=>menu(false));
+$("#lang").onclick = ()=>{ur=!ur;render();menu(false)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-order]");if(b){const c=CHEFS[b.dataset.by];send("Assalam o Alaikum, I would like to order: "+b.dataset.order+(c?" from "+c.name[0]:""), c?.phone||WHATSAPP)}
+ const t=e.target.closest("[data-chef]");if(t){show(+t.dataset.chef)}});
+$$("form").forEach(f=>f.onsubmit=e=>{e.preventDefault();send(f.dataset.subject+"\n"+[...new FormData(f)].map(([k,v])=>k+": "+v).join("\n"))});
+// swipe
+let startX = null;
+$("#slider").onpointerdown = e => startX = e.clientX;
+$("#slider").onpointerup = e => {
+ const dx = e.clientX - startX;
+ if(startX!==null && Math.abs(dx)>50) show(chef + ((dx<0) !== ur ? 1 : -1));
+ startX = null;
+};
+// auto slide, paused while the visitor is using the section
+let busy = false;
+const area = $("#chefs");
+area.onpointerenter = area.onpointerdown = area.onfocusin = ()=>busy=true;
+area.onpointerleave = area.onfocusout = ()=>busy=false;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(()=>{if(!busy) show(chef+1)},5000);
+$("#year").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
