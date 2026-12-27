@@ -15,6 +15,20 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
+@font-face{
+  font-family:"JameelNooriNastaleeq";
+  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"JameelNooriNastaleeq";
+  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
   --bg:#090102;
   --surface:rgba(24,5,7,0.58);
@@ -31,7 +45,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%;font:13.5px/1.45 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
-[lang=ur] body,[lang=ur] :is(h1,h2,h3,button,input,textarea,select){font-family:"Noto Nastaliq Urdu",serif;line-height:1.9}
+[lang=ur] body,[lang=ur] :is(h1,h2,h3,p,a,span,div,label,strong,button,.btn,.acc-trigger,.acc-count,.stat strong,.brand,.loc-btn,.icon-btn,.tab-btn,.chip,input,textarea,select){font-family:"JameelNooriNastaleeq","Noto Nastaliq Urdu",serif;line-height:1.85}
 h1,h2,h3,.brand{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2}
 a{color:inherit;text-decoration:none}
 
