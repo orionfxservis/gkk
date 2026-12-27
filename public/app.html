@@ -98,6 +98,13 @@ a{color:inherit;text-decoration:none}
 .btn.warn{background:rgba(245,158,11,0.2);border-color:rgba(245,158,11,0.65);color:#ffe2a8;box-shadow:none}
 .btn.sm{padding:5px 12px;min-height:32px;font-size:.8rem}
 .btn.full{width:100%}
+.auth-btn-stack{display:grid;gap:9px;margin-top:10px}
+.btn-google,.btn-facebook{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:42px;padding:9px 16px;border-radius:99px;font:700 .9rem "Nunito Sans",sans-serif;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s}
+.btn-google{background:#fff;color:#1f1f1f;border:1px solid rgba(255,255,255,0.7);box-shadow:0 4px 14px rgba(0,0,0,0.28)}
+.btn-facebook{background:#1877f2;color:#fff;border:1px solid rgba(130,185,255,0.55);box-shadow:0 4px 14px rgba(24,119,242,0.32)}
+.btn-google:hover,.btn-facebook:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.btn-google svg,.btn-facebook svg{width:18px;height:18px;flex-shrink:0}
+.auth-sync-note{font-size:.78rem;color:var(--muted);margin-top:10px;line-height:1.45}
 
 /* Inputs */
 .field{margin-top:11px}
@@ -547,6 +554,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebas
 import {
   getAuth,
   GoogleAuthProvider,
+  FacebookAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
   signOut
@@ -628,7 +636,7 @@ const OperationType = {
 };
 
 // State
-let db, auth, googleProvider;
+let db, auth, googleProvider, facebookProvider;
 let currentUser = null;
 let authReady = false;
 let isAdminUser = false;
@@ -773,13 +781,55 @@ function selectArea(area) {
 }
 
 // Auth
-async function doSignIn() {
-  try {
-    await signInWithPopup(auth, googleProvider);
-  } catch (err) {
-    console.error(err);
-    toast(pick('Sign-in cancelled or blocked.|سائن ان منسوخ ہو گیا۔'));
+const GOOGLE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2l-3.41 2.63C4.56 19.67 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.75a6.03 6.03 0 0 1 0-3.5L2.89 7.62a9.98 9.98 0 0 0 0 8.76l3.41-2.63z"/><path fill="#FBBC05" d="M12 6.05c1.5 0 2.84.51 3.9 1.52l2.92-2.92C17.05 2.99 14.74 2 12 2 8.01 2 4.56 4.33 2.89 7.62l3.41 2.63c.8-2.41 3.05-4.2 5.7-4.2z"/></svg>';
+const FACEBOOK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>';
+
+function authErrorMessage(err) {
+  const code = err?.code || '';
+  if (code === 'auth/operation-not-allowed') {
+    return pick('This sign-in provider is not enabled yet in Firebase Console.|یہ سائن ان سہولت ابھی Firebase Console میں فعال نہیں کی گئی ہے۔');
   }
+  if (code === 'auth/unauthorized-domain') {
+    return pick('This domain is not authorized for sign-in yet.|یہ ڈومین ابھی سائن ان کے لیے منظور شدہ نہیں ہے۔');
+  }
+  if (code === 'auth/account-exists-with-different-credential') {
+    return pick('An account already exists with this email. Please sign in with the other provider.|اس ای میل سے پہلے سے اکاؤنٹ موجود ہے۔ دوسرے بٹن سے سائن ان کریں۔');
+  }
+  if (code === 'auth/popup-blocked') {
+    return pick('Pop-up blocked by browser. Please allow pop-ups and try again.|براؤزر نے پاپ اپ روک دیا۔ براہ کرم پاپ اپ کی اجازت دیں۔');
+  }
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return pick('Sign-in cancelled.|سائن ان منسوخ ہو گیا۔');
+  }
+  return pick('Sign-in failed. Please try again.|سائن ان ناکام ہو گیا۔ دوبارہ کوشش کریں۔');
+}
+
+async function doProviderSignIn(provider) {
+  if (!auth || !provider) {
+    toast(pick('Connecting to authentication service...|تصدیقی سروس سے رابطہ ہو رہا ہے...'));
+    return;
+  }
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    console.error('Auth error:', err?.code || err);
+    toast(authErrorMessage(err), 5500);
+  }
+}
+
+function doSignIn() {
+  return doProviderSignIn(googleProvider);
+}
+
+function doFacebookSignIn() {
+  return doProviderSignIn(facebookProvider);
+}
+
+function authButtonsHtml(prefix) {
+  return `<div class="auth-btn-stack">
+    <button type="button" class="btn-google" id="${prefix}GoogleBtn">${GOOGLE_ICON}<span>${pick('Login with Google Account|گوگل اکاؤنٹ سے لاگ ان کریں')}</span></button>
+    <button type="button" class="btn-facebook" id="${prefix}FacebookBtn">${FACEBOOK_ICON}<span>${pick('Login with Facebook|فیس بک سے لاگ ان کریں')}</span></button>
+  </div>`;
 }
 
 async function doSignOut() {
@@ -937,7 +987,7 @@ function renderMenuGrid() {
 // Order Modal
 function openOrderModal(dish) {
   if (!currentUser) {
-    toast(pick('Please sign in with Google to place an order.|آرڈر کرنے کے لیے گوگل سے سائن ان کریں۔'));
+    toast(pick('Please sign in with Google or Facebook to place an order.|آرڈر کرنے کے لیے گوگل یا فیس بک سے سائن ان کریں۔'));
     switchTab('orders');
     return;
   }
@@ -1012,9 +1062,11 @@ function renderOrdersAuth() {
     gate.classList.remove('hidden');
     content.classList.add('hidden');
     gate.innerHTML = `<h2>${pick('Sign in to view orders|آرڈرز دیکھنے کے لیے سائن ان کریں')}</h2>
-      <p class="muted" style="margin:6px 0 14px">${pick('Sign in with Google to place orders and track live status updates.|آرڈر دینے اور اسٹیٹس دیکھنے کے لیے گوگل سے سائن ان کریں۔')}</p>
-      <button type="button" class="btn" id="ordersSignInBtn">${pick('Sign in with Google|گوگل سے سائن ان کریں')}</button>`;
-    $('#ordersSignInBtn').onclick = doSignIn;
+      <p class="muted" style="margin:6px 0 8px">${pick('Sign in with Google or Facebook to place orders and track live status updates.|آرڈر دینے اور اسٹیٹس دیکھنے کے لیے گوگل یا فیس بک سے سائن ان کریں۔')}</p>
+      ${authButtonsHtml('orders')}
+      <p class="auth-sync-note">${pick('Same account works on the website and mobile app.|یہی اکاؤنٹ ویب سائٹ اور موبائل ایپ دونوں پر کام کرتا ہے۔')}</p>`;
+    $('#ordersGoogleBtn').onclick = doSignIn;
+    $('#ordersFacebookBtn').onclick = doFacebookSignIn;
   } else {
     gate.classList.add('hidden');
     content.classList.remove('hidden');
@@ -1062,9 +1114,11 @@ function renderChefAuth() {
     gate.classList.remove('hidden');
     content.classList.add('hidden');
     gate.innerHTML = `<h2>${pick('Home Chef Portal|ہوم شیف پورٹل')}</h2>
-      <p class="muted" style="margin:6px 0 14px">${pick('Create your Home Chef account, get admin approval, and post your daily Karachi menu.|اپنا ہوم شیف اکاؤنٹ بنائیں، ایڈمن کی منظوری کے بعد روزانہ ڈشز پوسٹ کریں۔')}</p>
-      <button type="button" class="btn" id="chefSignInBtn">${pick('Sign in with Google|گوگل سے سائن ان کریں')}</button>`;
-    $('#chefSignInBtn').onclick = doSignIn;
+      <p class="muted" style="margin:6px 0 8px">${pick('Sign in with the same Google or Facebook account you used on our website to manage your kitchen and daily Karachi menu.|ویب سائٹ پر استعمال کیے گئے اسی گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں تاکہ آپ کا کچن اور مینیو سنک رہے۔')}</p>
+      ${authButtonsHtml('chef')}
+      <p class="auth-sync-note">${pick('Synced automatically with the Ghar Ka Khana landing page.|گھر کا کھانا ویب سائٹ کے ساتھ خودکار طور پر منسلک۔')}</p>`;
+    $('#chefGoogleBtn').onclick = doSignIn;
+    $('#chefFacebookBtn').onclick = doFacebookSignIn;
     return true;
   }
   gate.classList.add('hidden');
@@ -1659,11 +1713,13 @@ async function init() {
   showOnboardStep('welcome');
 
   try {
-    const cfg = await fetch('/firebase-applet-config.json').then((r) => r.json());
+    const cfg = await fetch('./firebase-applet-config.json').then((r) => r.json());
     const app = initializeApp(cfg);
     db = getFirestore(app, cfg.firestoreDatabaseId);
     auth = getAuth(app);
     googleProvider = new GoogleAuthProvider();
+    facebookProvider = new FacebookAuthProvider();
+    facebookProvider.addScope('email');
     testConnection();
 
     await loadPublicMenu();

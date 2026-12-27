@@ -118,14 +118,14 @@ service cloud.firestore {
     match /chefs/{chefId} {
       allow get: if isValidId(chefId) && (
         existing().status == 'approved' ||
-        (isVerified() && request.auth.uid == chefId) ||
+        (isSignedIn() && request.auth.uid == chefId) ||
         isAdmin()
       );
       allow list: if existing().status == 'approved' ||
-        (isVerified() && existing().ownerId == request.auth.uid) ||
+        (isSignedIn() && existing().ownerId == request.auth.uid) ||
         isAdmin();
 
-      allow create: if isVerified() &&
+      allow create: if isSignedIn() &&
         isValidId(chefId) &&
         isValidChef(incoming()) &&
         request.auth.uid == chefId &&
@@ -134,7 +134,7 @@ service cloud.firestore {
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
 
-      allow update: if isVerified() &&
+      allow update: if isSignedIn() &&
         isValidId(chefId) &&
         isValidChef(incoming()) &&
         incoming().ownerId == existing().ownerId &&
@@ -151,19 +151,22 @@ service cloud.firestore {
 
     // Isolated Chef private PII (strictly owner or admin)
     match /chefPrivate/{chefId} {
-      allow get: if isValidId(chefId) && isVerified() && (request.auth.uid == chefId || isAdmin());
+      allow get: if isValidId(chefId) && isSignedIn() && (request.auth.uid == chefId || isAdmin());
       allow list: if isAdmin();
 
-      allow create: if isVerified() &&
+      allow create: if isSignedIn() &&
         isValidId(chefId) &&
         isValidChefPrivate(incoming()) &&
         request.auth.uid == chefId &&
         incoming().ownerId == request.auth.uid &&
-        incoming().email == request.auth.token.email &&
+        (
+          ('email' in request.auth.token && request.auth.token.email is string && incoming().email == request.auth.token.email) ||
+          (!('email' in request.auth.token) && incoming().email == '')
+        ) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
 
-      allow update: if isVerified() &&
+      allow update: if isSignedIn() &&
         isValidId(chefId) &&
         isValidChefPrivate(incoming()) &&
         incoming().ownerId == existing().ownerId &&
@@ -180,14 +183,14 @@ service cloud.firestore {
     match /dishes/{dishId} {
       allow get: if isValidId(dishId) && (
         (existing().available == true && existing().chefStatus == 'approved') ||
-        (isVerified() && existing().chefId == request.auth.uid) ||
+        (isSignedIn() && existing().chefId == request.auth.uid) ||
         isAdmin()
       );
       allow list: if (existing().available == true && existing().chefStatus == 'approved') ||
-        (isVerified() && existing().chefId == request.auth.uid) ||
+        (isSignedIn() && existing().chefId == request.auth.uid) ||
         isAdmin();
 
-      allow create: if isVerified() &&
+      allow create: if isSignedIn() &&
         isValidId(dishId) &&
         isValidDish(incoming()) &&
         incoming().chefId == request.auth.uid &&
@@ -198,7 +201,7 @@ service cloud.firestore {
         incoming().area == get(/databases/$(database)/documents/chefs/$(request.auth.uid)).data.area &&
         incoming().kitchenName == get(/databases/$(database)/documents/chefs/$(request.auth.uid)).data.kitchenName;
 
-      allow update: if isVerified() &&
+      allow update: if isSignedIn() &&
         isValidId(dishId) &&
         isValidDish(incoming()) &&
         incoming().chefId == existing().chefId &&
@@ -213,23 +216,23 @@ service cloud.firestore {
             incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'updatedAt']))
         );
 
-      allow delete: if isValidId(dishId) && isVerified() && (existing().chefId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(dishId) && isSignedIn() && (existing().chefId == request.auth.uid || isAdmin());
     }
 
     // Customer orders (strictly isolated to customer, assigned chef, or admin)
     match /orders/{orderId} {
-      allow get: if isValidId(orderId) && isVerified() && (
+      allow get: if isValidId(orderId) && isSignedIn() && (
         existing().customerId == request.auth.uid ||
         existing().chefId == request.auth.uid ||
         isAdmin()
       );
-      allow list: if isVerified() && (
+      allow list: if isSignedIn() && (
         existing().customerId == request.auth.uid ||
         existing().chefId == request.auth.uid ||
         isAdmin()
       );
 
-      allow create: if isVerified() &&
+      allow create: if isSignedIn() &&
         isValidId(orderId) &&
         isValidOrder(incoming()) &&
         incoming().customerId == request.auth.uid &&
@@ -245,7 +248,7 @@ service cloud.firestore {
         incoming().kitchenName == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.kitchenName &&
         incoming().area == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.area;
 
-      allow update: if isVerified() &&
+      allow update: if isSignedIn() &&
         isValidId(orderId) &&
         isValidOrder(incoming()) &&
         incoming().customerId == existing().customerId &&

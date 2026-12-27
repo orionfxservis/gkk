@@ -3,11 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ghar Ka Khana</title>
-<meta name="description" content="Providing Home Made Foods" />
-<meta property="og:title" content="Ghar Ka Khana" />
-<meta property="og:description" content="Providing Home Made Foods" />
-<meta name="theme-color" content="#e50914" />
+<title>Ghar Ka Khana – Find Home Chefs &amp; Homemade Food in Karachi</title>
+<meta name="description" content="Discover talented home chefs in Karachi with Ghar Ka Khana. Explore homemade Pakistani meals, daily tiffin, frozen food and special occasion dishes through our mobile app." />
+<meta name="keywords" content="Home Chefs in Karachi, Homemade Food Karachi, Pakistani Homemade Food, Daily Tiffin Karachi, Frozen Food Karachi, گھر کا کھانا, ہوم شیف کراچی, تازہ گھر کا کھانا, پاکستانی کھانے" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Ghar Ka Khana" />
+<meta property="og:title" content="Ghar Ka Khana – Find Home Chefs &amp; Homemade Food in Karachi" />
+<meta property="og:description" content="Discover talented home chefs in Karachi with Ghar Ka Khana. Explore homemade Pakistani meals, daily tiffin, frozen food and special occasion dishes through our mobile app." />
+<meta property="og:image" content="./assets/logo/gkk.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ghar Ka Khana – Find Home Chefs &amp; Homemade Food in Karachi" />
+<meta name="twitter:description" content="Discover talented home chefs in Karachi with Ghar Ka Khana. Explore homemade Pakistani meals, daily tiffin, frozen food and special occasion dishes through our mobile app." />
+<meta name="twitter:image" content="./assets/logo/gkk.png" />
+<meta name="theme-color" content="#7a070d" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Ghar Ka Khana",
+  "slogan": "Good Food… Good Mood…",
+  "description": "Discover talented home chefs in Karachi with Ghar Ka Khana. Explore homemade Pakistani meals, daily tiffin, frozen food and special occasion dishes through our mobile app.",
+  "areaServed": {
+    "@type": "City",
+    "name": "Karachi"
+  }
+}
+</script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -44,9 +65,12 @@
   --red:#e50914;
   --red-bright:#ff3b45;
   --red-soft:rgba(229,9,20,0.22);
+  --gold:#f5b942;
+  --gold-soft:rgba(245,185,66,0.2);
+  --burgundy:#4a090c;
   --ink:#ffffff;
-  --soft:#e0cbcb;
-  --line:rgba(229,9,20,0.34);
+  --soft:#eadad2;
+  --line:rgba(245,185,66,0.34);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -61,14 +85,14 @@ body{background:#090102;color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,s
 .bg-slide:nth-child(4){background-image:url('./images/kofta.jpg')}
 .bg-slide:nth-child(5){background-image:url('./images/kheer.jpg')}
 .bg-slide:nth-child(6){background-image:url('./images/dal%20chawal.jpg')}
-.bg-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 18% 22%,rgba(229,9,20,0.2),transparent 52%),radial-gradient(circle at 82% 76%,rgba(120,0,10,0.26),transparent 56%),linear-gradient(135deg,rgba(10,2,3,0.42),rgba(43,0,0,0.34))}
+.bg-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 18% 20%,rgba(245,185,66,0.14),transparent 46%),radial-gradient(circle at 82% 76%,rgba(120,10,16,0.34),transparent 58%),linear-gradient(135deg,rgba(24,9,5,0.52),rgba(66,7,11,0.42))}
 @media(prefers-reduced-motion:reduce){.bg-slide{transition:none;transform:none}}
 header,main,footer{position:relative;z-index:2}
 h1,h2,h3,.logo{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.2}
 [lang=ur] body,[lang=ur] :is(h1,h2,h3,p,a,span,label,button,.btn,input,textarea,select,.logo){font-family:"JameelNooriNastaleeq","Noto Nastaliq Urdu",serif;line-height:1.95}
-[lang=ur] .hero h1{white-space:nowrap;font-size:clamp(1.65rem,3.35vw,3.1rem);line-height:1.85}
-@media(max-width:760px){[lang=ur] .hero h1{white-space:normal;font-size:clamp(1.65rem,6vw,2.3rem)}}
-h1{font-size:clamp(2.3rem,6vw,4rem);color:var(--red-bright);text-shadow:0 4px 24px rgba(0,0,0,0.45)}
+[lang=ur] .hero h1{white-space:normal;font-size:clamp(1.75rem,3.6vw,3.15rem);line-height:1.8}
+@media(max-width:760px){[lang=ur] .hero h1{font-size:clamp(1.65rem,6.2vw,2.35rem)}}
+h1{font-size:clamp(2.25rem,5.2vw,3.65rem);color:var(--red-bright);text-shadow:0 4px 24px rgba(0,0,0,0.48)}
 h2{font-size:2rem;margin-bottom:8px;color:var(--red-bright);text-shadow:0 2px 14px rgba(0,0,0,0.4)}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1440px,100% - clamp(24px,5vw,72px));margin-inline:auto}
@@ -85,9 +109,12 @@ button:hover,.btn:hover{background:var(--red-bright);border-color:#ff7e85;transf
 :focus-visible{outline:3px solid var(--red-bright);outline-offset:2px}
 #burger{display:none}
 .hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(76px,8.5vw,120px);padding-bottom:clamp(68px,7vw,104px)}
-.hero p{font-size:1.15rem;color:var(--soft);margin:16px 0 24px;max-width:52ch;text-shadow:0 2px 12px rgba(0,0,0,0.45)}
-.hero .btn{margin-inline-end:8px;margin-bottom:8px}
-.plate-wrap{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:center;border-radius:50%;border:10px solid rgba(255,255,255,0.78);outline:14px solid rgba(229,9,20,0.78);box-shadow:0 24px 60px rgba(0,0,0,0.55),0 0 60px rgba(229,9,20,0.34);overflow:hidden;background:var(--surface-strong)}
+.hero-tagline{display:inline-flex;align-items:center;gap:8px;font-size:.98rem;font-weight:800;letter-spacing:.04em;color:var(--gold);margin-bottom:10px;text-shadow:0 2px 12px rgba(0,0,0,0.5)}
+.hero-sub{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(1.18rem,2vw,1.5rem);font-weight:700;color:#ffe6b5;margin:10px 0 6px;line-height:1.35;text-shadow:0 2px 14px rgba(0,0,0,0.45)}
+[lang=ur] .hero-sub{font-family:"JameelNooriNastaleeq","Noto Nastaliq Urdu",serif;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.85}
+.hero p{font-size:1.08rem;color:var(--soft);margin:10px 0 24px;max-width:58ch;text-shadow:0 2px 12px rgba(0,0,0,0.45)}
+.hero .btn{margin-inline-end:10px;margin-bottom:10px}
+.plate-wrap{position:relative;width:100%;max-width:460px;aspect-ratio:1;justify-self:center;border-radius:50%;border:10px solid rgba(255,244,218,0.85);outline:14px solid rgba(168,14,22,0.82);box-shadow:0 24px 60px rgba(0,0,0,0.58),0 0 54px rgba(245,185,66,0.22),0 0 70px rgba(229,9,20,0.28);overflow:hidden;background:var(--surface-strong)}
 .plate-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease-in-out;will-change:opacity;pointer-events:none}
 .plate-slide.active{opacity:1}
 .plate-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 5.2s ease-out;will-change:transform}
@@ -110,13 +137,58 @@ section{padding-block:56px}
 .dish img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--surface-strong);border:1px solid rgba(255,255,255,0.12)}
 .dish h3{margin-top:10px}
 .dish p{color:var(--soft);font-size:.95rem;margin-bottom:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.two p{color:var(--soft)}
-.two ul{padding-inline-start:20px;margin-top:12px;color:var(--ink)}
+.two{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:start}
+.two p{color:var(--soft);margin-top:10px}
+.section-eyebrow{color:var(--gold);font-weight:800;font-size:.96rem;margin-bottom:4px;letter-spacing:.02em}
+.section-lead{font-family:"Baloo 2",system-ui,sans-serif;font-size:1.25rem;color:#ffe6b5;margin:6px 0 8px;line-height:1.35}
+[lang=ur] .section-lead{font-family:"JameelNooriNastaleeq","Noto Nastaliq Urdu",serif;font-size:1.35rem;line-height:1.8}
+.benefits-title{color:#fff;font-size:1.15rem;margin-top:18px;margin-bottom:8px}
+.two ul{padding-inline-start:20px;margin-top:6px;color:var(--soft);display:grid;gap:8px;line-height:1.6}
+.two ul strong{color:#ffe6b5}
+.form-note{font-size:.9rem;color:var(--soft);text-align:center;margin-top:4px;font-style:italic}
+.about-content{display:grid;gap:14px;max-width:960px;color:var(--soft);font-size:1.05rem;line-height:1.75}
+.mission-box{margin-top:8px;padding:16px 20px;border-radius:16px;background:rgba(245,185,66,0.1);border-inline-start:4px solid var(--gold);color:#fff;font-size:1.04rem}
+.mission-box strong{color:var(--gold)}
 form{display:grid;gap:10px;background:rgba(22,4,6,0.52);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);padding:24px;border-radius:24px;border:1px solid var(--glass-border);box-shadow:0 16px 38px rgba(0,0,0,0.36),var(--glass-shine)}
-input,textarea{font:inherit;width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;background:rgba(0,0,0,0.36);color:var(--ink);transition:border-color .2s,background .2s}
-input:focus,textarea:focus{border-color:var(--red-bright);background:rgba(0,0,0,0.5);outline:none}
+input,textarea,select{font:inherit;width:100%;padding:11px 14px;border:1px solid rgba(255,255,255,0.18);border-radius:12px;background:rgba(0,0,0,0.36);color:var(--ink);transition:border-color .2s,background .2s}
+select option{background:#1d0507;color:#fff}
+input:focus,textarea:focus,select:focus{border-color:var(--red-bright);background:rgba(0,0,0,0.5);outline:none}
 input::placeholder,textarea::placeholder{color:#baa4a4}
+.chef-portal-card{display:grid;gap:12px;background:rgba(22,4,6,0.56);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);padding:24px;border-radius:24px;border:1px solid var(--glass-border);box-shadow:0 16px 38px rgba(0,0,0,0.36),var(--glass-shine)}
+.chef-portal-card h3{color:#fff;font-size:1.3rem;margin:0;text-align:center}
+.chef-portal-sub{color:var(--soft);font-size:.94rem;text-align:center;margin:0!important;line-height:1.55}
+.auth-btn-stack{display:grid;gap:10px;margin-top:4px}
+.btn-google,.btn-facebook{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:10px 18px;border-radius:99px;font:700 .98rem "Nunito Sans",sans-serif;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s}
+.btn-google{background:#fff;color:#1f1f1f;border:1px solid rgba(255,255,255,0.75);box-shadow:0 6px 18px rgba(0,0,0,0.28)}
+.btn-facebook{background:#1877f2;color:#fff;border:1px solid rgba(130,185,255,0.55);box-shadow:0 6px 18px rgba(24,119,242,0.35)}
+.btn-google:hover,.btn-facebook:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-google:disabled,.btn-facebook:disabled{opacity:.65;cursor:not-allowed;transform:none}
+.btn-google svg,.btn-facebook svg{width:20px;height:20px;flex-shrink:0}
+[lang=ur] .btn-google,[lang=ur] .btn-facebook{font-family:"JameelNooriNastaleeq","Noto Nastaliq Urdu",serif;font-size:1.05rem;line-height:1.5}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:.85rem;margin:2px 0}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,0.16)}
+.chef-user-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.14)}
+.chef-user-meta{display:flex;align-items:center;gap:10px;min-width:0}
+.chef-avatar{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:800;font-size:.95rem;border:1.5px solid rgba(245,185,66,0.5)}
+.chef-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chef-user-name{font-weight:700;color:#fff;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chef-user-email{font-size:.8rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chef-signout-btn{padding:6px 12px;font-size:.82rem;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.22);color:#fff;box-shadow:none;white-space:nowrap}
+.chef-signout-btn:hover{background:rgba(229,9,20,0.85);border-color:var(--red-bright);transform:none}
+.chef-inline-form{display:grid;gap:10px;padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.chef-inline-form .btn,.chef-portal-card .btn{width:100%;text-align:center}
+.chef-portal-msg{padding:10px 12px;border-radius:12px;font-size:.9rem;line-height:1.5;border:1px solid rgba(245,185,66,0.45);background:rgba(245,185,66,0.12);color:#ffe9b5}
+.chef-portal-msg.err{border-color:rgba(255,80,90,0.65);background:rgba(229,9,20,0.18);color:#ffd2d4}
+.chef-portal-msg.ok{border-color:rgba(46,204,113,0.55);background:rgba(46,204,113,0.14);color:#c2ffd9}
+.chef-sync-card{padding:14px;border-radius:16px;background:rgba(0,0,0,0.28);border:1px solid rgba(245,185,66,0.28);display:grid;gap:8px}
+.chef-sync-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chef-sync-head strong{color:#fff;font-size:1.1rem}
+.chef-status-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border:1px solid transparent}
+.chef-status-badge.pending{background:rgba(245,158,11,0.22);color:#ffd580;border-color:rgba(245,158,11,0.5)}
+.chef-status-badge.approved{background:rgba(46,204,113,0.2);color:#9fffc2;border-color:rgba(46,204,113,0.5)}
+.chef-status-badge.rejected,.chef-status-badge.suspended{background:rgba(229,9,20,0.24);color:#ff9ba1;border-color:rgba(229,9,20,0.55)}
+.chef-sync-meta{font-size:.88rem;color:var(--soft)}
+.sync-pill-note{text-align:center;font-size:.84rem;color:#ffe6b5;margin:0!important}
 .chefs{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
 .chefs button{background:var(--surface);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);color:var(--ink);border-color:var(--glass-border);border-radius:18px;text-align:start;box-shadow:0 8px 22px rgba(0,0,0,0.28),var(--glass-shine)}
 .chefs button:hover{background:var(--red-soft);border-color:var(--red-bright);box-shadow:0 10px 24px rgba(229,9,20,0.24),var(--glass-shine)}
@@ -219,11 +291,12 @@ footer.site-footer{padding-bottom:84px}
 <main id="home">
 <div class="wrap hero">
 <div>
-<h1 data-t="Fresh, home-made food at your door|تازہ گھر کا کھانا، آپ کی دہلیز پر"></h1>
-<p data-t="Enjoy the taste of home without the work. Pick a dish and order on WhatsApp.|بغیر محنت گھر کے ذائقے کا لطف لیں۔ کھانا چنیں اور واٹس ایپ پر آرڈر کریں۔"></p>
+<div class="hero-tagline" data-t="Good Food… Good Mood…|اچھا کھانا۔۔۔ اچھا موڈ۔۔۔"></div>
+<h1 data-t="Discover the Taste of Homemade Food Across Karachi!|کراچی بھر کے ہوم شیفس کے گھر کے کھانوں کا ذائقہ دریافت کریں!"></h1>
+<div class="hero-sub" data-t="Karachi’s Home-Chef Discovery &amp; Food-Ordering App|کراچی کا ہوم شیف ڈسکوری اور فوڈ آرڈرنگ موبائل ایپ پلیٹ فارم"></div>
+<p data-t="Connect with talented home chefs, explore delicious homemade meals, and order your favourite dishes through the Ghar Ka Khana mobile app.|باصلاحیت ہوم شیفس سے جڑیں، گھر میں تیار کیے گئے مزیدار کھانے دریافت کریں اور گھر کا کھانا موبائل ایپ کے ذریعے اپنے پسندیدہ پکوان آرڈر کریں۔"></p>
 <a class="btn" href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
-<a class="btn alt" href="#today" data-t="See today’s menu|آج کا مینو دیکھیں"></a>
-<a class="btn alt" href="#services" data-t="Sell your food|اپنا کھانا بیچیں"></a>
+<a class="btn alt" href="#services" data-t="Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں"></a>
 <button type="button" class="btn alt" id="landingInstallBtn" style="display:none" data-t="Install App|ایپ انسٹال کریں"></button>
 </div>
 <div class="plate-wrap" id="heroPlate" aria-live="polite"></div>
@@ -256,27 +329,43 @@ footer.site-footer{padding-bottom:84px}
 
 <section id="services"><div class="wrap two">
 <div>
-<h2 data-t="Cook at home? Join us|گھر پر کھانا بناتے ہیں؟ ہمارے ساتھ شامل ہوں"></h2>
-<p data-t="A service for people who provide home-made food. Tell us about your kitchen and we will contact you.|گھر کا کھانا فراہم کرنے والوں کے لیے سروس۔ اپنے کچن کے بارے میں بتائیں، ہم آپ سے رابطہ کریں گے۔"></p>
+<div class="section-eyebrow" data-t="Cook at Home? Join Ghar Ka Khana!|گھر میں کھانا بناتے ہیں؟ گھر کا کھانا کے ساتھ شامل ہوں!"></div>
+<h2 data-t="Become a Home Chef in Karachi – Join Ghar Ka Khana|کراچی میں ہوم شیف بنیں — گھر کا کھانا سے جڑیں"></h2>
+<div class="section-lead" data-t="Turn Your Cooking Skills into an Opportunity!|اپنے کھانا پکانے کے ہنر کو کاروباری مواقع میں تبدیل کریں!"></div>
+<p data-t="Are you a home chef who prepares delicious homemade food? Join Ghar Ka Khana and showcase your cooking skills to customers across Karachi.|کیا آپ گھر میں مزیدار کھانے تیار کرتے ہیں؟ گھر کا کھانا کے ساتھ رجسٹر ہوں اور کراچی بھر میں اپنے کھانوں کو زیادہ سے زیادہ لوگوں تک پہنچانے کا موقع حاصل کریں۔"></p>
+<p data-t="Whether you specialize in daily meals, traditional Pakistani dishes, frozen food, or special occasion orders, our platform helps you connect with customers looking for fresh, homemade food.|چاہے آپ روزمرہ کے کھانے، روایتی پاکستانی پکوان، فریزڈ فوڈ یا تقریبات کے لیے خصوصی کھانے تیار کرتے ہوں، ہمارا پلیٹ فارم آپ کو اپنے ممکنہ گاہکوں سے رابطے کا موقع فراہم کرتا ہے۔"></p>
+<h3 class="benefits-title" data-t="Why Join Ghar Ka Khana?|گھر کا کھانا کے ساتھ شامل ہونے کے فوائد"></h3>
 <ul>
-<li data-t="List your dishes on our menu|اپنے کھانے ہمارے مینو میں شامل کریں"></li>
-<li data-t="Daily meals and tiffin|روزانہ کھانا اور ٹفن"></li>
-<li data-t="Frozen food such as kabab and kofta|فروزن کھانے جیسے کباب اور کوفتے"></li>
-<li data-t="Party and occasion orders|دعوت اور تقریبات کے آرڈر"></li>
+<li><strong data-t="Showcase Your Dishes:|اپنے کھانوں کی تشہیر:"></strong> <span data-t="List your homemade food and specialties on our platform.|اپنے تیار کردہ کھانوں اور خصوصی پکوانوں کو پلیٹ فارم پر متعارف کروائیں۔"></span></li>
+<li><strong data-t="Daily Meals &amp; Tiffin:|روزمرہ کے کھانے اور ٹفن:"></strong> <span data-t="Reach customers looking for regular home-cooked meals.|روزانہ گھر کے کھانے کی تلاش کرنے والے گاہکوں تک پہنچیں۔"></span></li>
+<li><strong data-t="Frozen Food:|فریزڈ فوڈ:"></strong> <span data-t="Offer homemade frozen items such as kebabs, koftas, samosas, and more.|گھر میں تیار کیے گئے کباب، کوفتے، سموسے اور دیگر فریزڈ آئٹمز پیش کریں۔"></span></li>
+<li><strong data-t="Party &amp; Occasion Orders:|تقریبات کے آرڈرز:"></strong> <span data-t="Get opportunities to serve customers for family gatherings and special events.|خاندانی تقریبات اور خصوصی مواقع کے لیے کھانے کے آرڈرز حاصل کرنے کے مواقع پائیں۔"></span></li>
+<li><strong data-t="Reach Customers Across Karachi:|پورے کراچی میں تشہیر:"></strong> <span data-t="Promote your home kitchen and connect with potential customers in different areas of the city.|شہر کے مختلف علاقوں میں اپنے ہوم کچن اور کھانوں کو متعارف کروائیں۔"></span></li>
 </ul>
 </div>
-<form data-subject="New home cook registration">
-<input name="Name" required data-p="Your name|آپ کا نام">
-<input name="Phone" type="tel" required data-p="WhatsApp number|واٹس ایپ نمبر">
-<input name="Area" required data-p="Your area|آپ کا علاقہ">
-<textarea name="Food" rows="3" required data-p="What do you cook?|آپ کیا بناتے ہیں؟"></textarea>
-<button data-t="Join as a home cook|ہوم کک کے طور پر شامل ہوں"></button>
-</form>
+<div id="chefPortalCard" class="chef-portal-card" aria-live="polite">
+<h3 data-t="Home Chef Login &amp; Registration|ہوم شیف لاگ ان اور رجسٹریشن"></h3>
+<p class="chef-portal-sub" data-t="Sign in with your Google or Facebook account. Your profile syncs directly with the Ghar Ka Khana mobile app.|اپنے گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔ آپ کا اکاؤنٹ گھر کا کھانا موبائل ایپ کے ساتھ خودکار طور پر منسلک رہے گا۔"></p>
+<div class="auth-btn-stack">
+<button type="button" class="btn-google" id="landingGoogleBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2l-3.41 2.63C4.56 19.67 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.75a6.03 6.03 0 0 1 0-3.5L2.89 7.62a9.98 9.98 0 0 0 0 8.76l3.41-2.63z"/><path fill="#FBBC05" d="M12 6.05c1.5 0 2.84.51 3.9 1.52l2.92-2.92C17.05 2.99 14.74 2 12 2 8.01 2 4.56 4.33 2.89 7.62l3.41 2.63c.8-2.41 3.05-4.2 5.7-4.2z"/></svg><span data-t="Login with Google Account|گوگل اکاؤنٹ سے لاگ ان کریں"></span></button>
+<button type="button" class="btn-facebook" id="landingFacebookBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg><span data-t="Login with Facebook|فیس بک سے لاگ ان کریں"></span></button>
+</div>
+<p class="form-note" data-t="Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔"></p>
+</div>
 </div></section>
 
 <section id="about" class="band"><div class="wrap">
-<h2 data-t="About us|ہمارے بارے میں"></h2>
-<p data-t="Ghar Ka Khana began with a simple mission: bring authentic home-cooked meals to busy families.|گھر کا کھانا ایک سادہ مشن کے ساتھ شروع ہوا: مصروف خاندانوں کو اصلی گھریلو کھانے پہنچانا۔"></p>
+<h2 data-t="About Us|ہمارے بارے میں"></h2>
+<h3 class="section-lead" data-t="Bringing Homemade Food from Local Kitchens to Your Doorstep|مقامی گھریلو باورچیوں کے کھانے، اب آپ کی دہلیز تک!"></h3>
+<div class="about-content">
+<p data-t="Ghar Ka Khana is a home-chef and food-ordering platform designed to connect customers with talented home chefs across Karachi.|گھر کا کھانا ایک ایسا پلیٹ فارم ہے جو کراچی بھر کے باصلاحیت گھریلو باورچیوں کو ان گاہکوں سے جوڑنے کے لیے بنایا گیا ہے جو گھر میں تیار کیے گئے مزیدار کھانوں کی تلاش میں ہیں۔"></p>
+<p data-t="We believe great food starts at home. Our mission is to support local home chefs by giving them an opportunity to showcase their cooking, reach more customers, and grow their home-based food businesses.|ہمارا یقین ہے کہ بہترین کھانے کا آغاز گھر سے ہوتا ہے۔ ہمارا مقصد گھریلو باورچیوں کو اپنے کھانے متعارف کروانے، زیادہ گاہکوں تک پہنچنے اور اپنے گھریلو کاروبار کو فروغ دینے کے مواقع فراہم کرنا ہے۔"></p>
+<p data-t="Through our mobile app, customers can discover home chefs, explore available dishes, and conveniently place food orders. From everyday meals and traditional Pakistani cuisine to homemade frozen food and special occasion catering, Ghar Ka Khana brings more homemade food choices closer to you.|ہماری موبائل ایپ کے ذریعے گاہک مختلف ہوم شیفس کو تلاش کر سکتے ہیں، دستیاب کھانوں کا مینیو دیکھ سکتے ہیں اور آسانی سے اپنے آرڈرز دے سکتے ہیں۔ روزمرہ کے کھانوں اور روایتی پاکستانی پکوانوں سے لے کر فریزڈ فوڈ اور خصوصی تقریبات کے کھانوں تک، گھر کا کھانا آپ کے لیے گھریلو کھانوں کے مزید انتخاب فراہم کرتا ہے۔"></p>
+<div class="mission-box">
+<strong data-t="Our Mission:|ہمارا مشن:"></strong>
+<span data-t="To promote home-based food businesses and make delicious homemade food accessible to customers across Karachi.|گھریلو فوڈ بزنسز کو فروغ دینا اور کراچی بھر کے لوگوں کے لیے مزیدار گھر کے کھانوں تک رسائی آسان بنانا۔"></span>
+</div>
+</div>
 </div></section>
 
 <section id="contact"><div class="wrap two">
@@ -297,7 +386,8 @@ footer.site-footer{padding-bottom:84px}
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="#home"><img class="logo-mark" src="./assets/logo/gkk.png" alt="Ghar Ka Khana logo"><span data-t="Ghar Ka Khana|گھر کا کھانا"></span></a>
-        <p data-t="Connecting Karachi families with trusted, admin-approved Home Chefs for fresh daily meals, frozen items, and special occasion dishes.|کراچی کے خاندانوں کو منظور شدہ ہوم شیفس کے تازہ روزانہ کھانوں، فروزن آئٹمز اور خاص مواقع کی ڈشز سے جوڑنے والا پلیٹ فارم۔"></p>
+        <div style="color:var(--gold);font-weight:700;font-size:.94rem;margin-bottom:8px" data-t="Good Food… Good Mood…|اچھا کھانا۔۔۔ اچھا موڈ۔۔۔"></div>
+        <p data-t="Connecting Karachi families with trusted, admin-approved Home Chefs for fresh homemade meals, frozen items, and traditional Pakistani cuisine.|کراچی کے خاندانوں کو منظور شدہ ہوم شیفس کے تازہ گھر کا کھانا، فروزن آئٹمز اور روایتی پاکستانی کھانوں سے جوڑنے والا پلیٹ فارم۔"></p>
         <div class="social-row" aria-label="Social Media">
           <button type="button" class="social-btn" data-social="facebook" aria-label="Facebook">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4v2.2H8v3h2.4V21h3.1z"/></svg>
@@ -421,7 +511,7 @@ const CHEFS = [
 // =====================
 let chef = 0;
 let todayIdx = 0;
-let ur = false;
+let ur = localStorage.getItem("gkk_lang") === "ur";
 let toastTimer = null;
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const pick = s => s.split("|")[+ur];
@@ -447,7 +537,7 @@ function send(text, num = WHATSAPP){
 }
 function item(d, row){
  const name = d[ur?2:1], note = d[ur?4:3] || pick("Home-made|گھر کا بنا ہوا");
- const img = `<img src="./images/${encodeURI(d[0])}.jpg" alt="${name}" loading="lazy">`;
+ const img = `<img src="./images/${encodeURI(d[0])}.jpg" alt="Ghar Ka Khana homemade Pakistani food – ${name}" loading="lazy">`;
  const btn = `<button data-order="${d[1]}">${pick("Order|آرڈر")}</button>`;
  return row ? `<div class="row">${img}<h3>${name}</h3>${btn}</div>` : `<div class="dish">${img}<h3>${name}</h3><p>${note}</p>${btn}</div>`;
 }
@@ -478,20 +568,21 @@ function render(){
  $("#heroPlate").innerHTML = validToday.map((k,i)=>{
   const d = DISHES[k];
   const label = d[ur?2:1];
-  return `<figure class="plate-slide${i===todayIdx?' active':''}"><img src="./images/${encodeURI(d[0])}.jpg" alt="${label}"><figcaption class="plate-caption">${label}</figcaption></figure>`;
+  return `<figure class="plate-slide${i===todayIdx?' active':''}"><img src="./images/${encodeURI(d[0])}.jpg" alt="Ghar Ka Khana homemade Pakistani food including biryani, curry and traditional meals – ${label}"><figcaption class="plate-caption">${label}</figcaption></figure>`;
  }).join("");
  showTodayPlate(todayIdx);
  $("#dishList").innerHTML = Object.values(DISHES).map(d=>item(d)).join("");
  $("#specialList").innerHTML = SPECIALS.map(d=>item(d)).join("");
  $("#date").textContent = new Date().toLocaleDateString(ur?"ur-PK":"en-GB",{weekday:"long",day:"numeric",month:"long"});
+ document.dispatchEvent(new CustomEvent("gkk-lang-change",{detail:{ur}}));
 }
 const menu = open => {$("#links").classList.toggle("open",open);$("#burger").setAttribute("aria-expanded",open)};
 $("#burger").onclick = ()=>menu(!$("#links").classList.contains("open"));
 $$("#links a").forEach(a=>a.onclick=()=>menu(false));
-$("#lang").onclick = ()=>{ur=!ur;render();menu(false)};
+$("#lang").onclick = ()=>{ur=!ur;localStorage.setItem("gkk_lang",ur?"ur":"en");render();menu(false)};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-order]");if(b){const c=CHEFS[b.dataset.by];send("Assalam o Alaikum, I would like to order: "+b.dataset.order+(c?" from "+c.name[0]:""), c?.phone||WHATSAPP)}
  const t=e.target.closest("[data-chef]");if(t){show(+t.dataset.chef)}});
-$$("form").forEach(f=>f.onsubmit=e=>{e.preventDefault();send(f.dataset.subject+"\n"+[...new FormData(f)].map(([k,v])=>k+": "+v).join("\n"))});
+$$("form[data-subject]").forEach(f=>f.onsubmit=e=>{e.preventDefault();send(f.dataset.subject+"\n"+[...new FormData(f)].map(([k,v])=>k+": "+v).join("\n"))});
 // swipe
 let startX = null;
 $("#slider").onpointerdown = e => startX = e.clientX;
@@ -622,6 +713,323 @@ $$("[data-social]").forEach(btn => btn.onclick = () => {
   toast(pick(`${label} page coming soon! Follow Ghar Ka Khana updates.|${label} پیج جلد آ رہا ہے! گھر کا کھانا سے جڑے رہیں۔`));
  }
 });
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  FacebookAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocFromServer,
+  writeBatch,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+const KARACHI_AREAS = [
+  'DHA','Clifton','Gulshan-e-Iqbal','Gulistan-e-Johar','PECHS','Bahadurabad',
+  'Tariq Road','North Nazimabad','Nazimabad','FB Area','Saddar','Garden',
+  'Malir','Korangi','Shah Faisal','Scheme 33','Landhi','Orangi Town',
+  'Lyari','Defence View','Askari'
+];
+const PHONE_RE = /^[0-9+\-\s()]{7,20}$/;
+const GOOGLE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.75 0 5.06-.91 6.75-2.46l-3.3-2.56c-.91.61-2.08.97-3.45.97-2.65 0-4.9-1.79-5.7-4.2l-3.41 2.63C4.56 19.67 8.01 22 12 22z"/><path fill="#4A90E2" d="M6.3 13.75a6.03 6.03 0 0 1 0-3.5L2.89 7.62a9.98 9.98 0 0 0 0 8.76l3.41-2.63z"/><path fill="#FBBC05" d="M12 6.05c1.5 0 2.84.51 3.9 1.52l2.92-2.92C17.05 2.99 14.74 2 12 2 8.01 2 4.56 4.33 2.89 7.62l3.41 2.63c.8-2.41 3.05-4.2 5.7-4.2z"/></svg>';
+const FACEBOOK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>';
+
+const card = document.getElementById('chefPortalCard');
+let db, auth, googleProvider, facebookProvider;
+let fbReady = false;
+let currentUser = null;
+let myChef = null;
+let loadingChef = false;
+let portalMsg = null; // { type: 'err' | 'ok' | 'info', text: string }
+
+const isUr = () => document.documentElement.lang === 'ur';
+const t = (s) => s.split('|')[+isUr()];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function authErrorText(err) {
+  const code = err?.code || '';
+  if (code === 'auth/operation-not-allowed') {
+    return t('This sign-in provider is not enabled yet in Firebase Console. Please enable Facebook under Authentication → Sign-in method.|یہ لاگ ان سہولت ابھی Firebase Console میں فعال نہیں کی گئی۔ براہ کرم Authentication → Sign-in method میں Facebook کو آن کریں۔');
+  }
+  if (code === 'auth/unauthorized-domain') {
+    return t('This domain is not authorized for login yet in Firebase Console.|یہ ڈومین ابھی Firebase Console میں لاگ ان کے لیے منظور شدہ نہیں ہے۔');
+  }
+  if (code === 'auth/account-exists-with-different-credential') {
+    return t('An account already exists with this email using a different login option. Please sign in with the other button.|اس ای میل سے دوسرے طریقے کے ساتھ اکاؤنٹ پہلے سے موجود ہے۔ براہ کرم دوسرے بٹن سے لاگ ان کریں۔');
+  }
+  if (code === 'auth/popup-blocked') {
+    return t('Pop-up blocked by your browser. Please allow pop-ups and try again.|براؤزر نے پاپ اپ روک دیا۔ براہ کرم پاپ اپ کی اجازت دیں اور دوبارہ کوشش کریں۔');
+  }
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+    return t('Sign-in was cancelled.|لاگ ان منسوخ ہو گیا۔');
+  }
+  return t('Could not sign in right now. Please try again.|اس وقت لاگ ان نہیں ہو سکا۔ دوبارہ کوشش کریں۔');
+}
+
+function providerLabel(user) {
+  const ids = (user?.providerData || []).map((p) => p.providerId);
+  if (ids.includes('facebook.com')) return t('Facebook Account|فیس بک اکاؤنٹ');
+  if (ids.includes('google.com')) return t('Google Account|گوگل اکاؤنٹ');
+  return t('Synced Account|منسلک اکاؤنٹ');
+}
+
+function userStripHtml() {
+  const name = esc(currentUser?.displayName || currentUser?.email || 'Chef');
+  const email = esc(currentUser?.email || providerLabel(currentUser));
+  const avatar = currentUser?.photoURL
+    ? `<img src="${esc(currentUser.photoURL)}" alt="">`
+    : esc((currentUser?.displayName || 'C').slice(0, 1).toUpperCase());
+  return `<div class="chef-user-strip">
+    <div class="chef-user-meta">
+      <div class="chef-avatar">${avatar}</div>
+      <div style="min-width:0">
+        <div class="chef-user-name">${name}</div>
+        <div class="chef-user-email">${email}</div>
+      </div>
+    </div>
+    <button type="button" class="chef-signout-btn" id="landingSignOutBtn">${t('Sign Out|سائن آؤٹ')}</button>
+  </div>`;
+}
+
+function msgHtml() {
+  if (!portalMsg?.text) return '';
+  const cls = portalMsg.type === 'err' ? ' err' : (portalMsg.type === 'ok' ? ' ok' : '');
+  return `<div class="chef-portal-msg${cls}">${esc(portalMsg.text)}</div>`;
+}
+
+function renderPortal() {
+  if (!card) return;
+  if (!currentUser) {
+    card.innerHTML = `
+      <h3>${t('Home Chef Login & Registration|ہوم شیف لاگ ان اور رجسٹریشن')}</h3>
+      <p class="chef-portal-sub">${t('Sign in with your Google or Facebook account. Your profile syncs directly with the Ghar Ka Khana mobile app.|اپنے گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔ آپ کا اکاؤنٹ گھر کا کھانا موبائل ایپ کے ساتھ خودکار طور پر منسلک رہے گا۔')}</p>
+      ${msgHtml()}
+      <div class="auth-btn-stack">
+        <button type="button" class="btn-google" id="landingGoogleBtn"${fbReady ? '' : ' disabled'}>${GOOGLE_ICON}<span>${t('Login with Google Account|گوگل اکاؤنٹ سے لاگ ان کریں')}</span></button>
+        <button type="button" class="btn-facebook" id="landingFacebookBtn"${fbReady ? '' : ' disabled'}>${FACEBOOK_ICON}<span>${t('Login with Facebook|فیس بک سے لاگ ان کریں')}</span></button>
+      </div>
+      <div class="auth-divider"><span>${t('Synced with Mobile App|موبائل ایپ سے منسلک')}</span></div>
+      <p class="sync-pill-note">${t('Use the exact same account inside the mobile app to manage dishes & orders.|ڈشز اور آرڈرز منیج کرنے کے لیے موبائل ایپ میں یہی اکاؤنٹ استعمال کریں۔')}</p>
+      <p class="form-note">${t('Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔')}</p>`;
+    document.getElementById('landingGoogleBtn')?.addEventListener('click', () => handleSignIn(googleProvider));
+    document.getElementById('landingFacebookBtn')?.addEventListener('click', () => handleSignIn(facebookProvider));
+    return;
+  }
+
+  if (loadingChef) {
+    card.innerHTML = `
+      ${userStripHtml()}
+      ${msgHtml()}
+      <p class="chef-portal-sub">${t('Syncing your Home Chef profile...|آپ کا ہوم شیف پروفائل سنک ہو رہا ہے...')}</p>`;
+    document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
+    return;
+  }
+
+  if (myChef) {
+    const statusMap = {
+      pending: t('Your application is waiting for Admin approval. You can check live status anytime in the mobile app.|آپ کی درخواست ایڈمن کی منظوری کی منتظر ہے۔ آپ موبائل ایپ میں کبھی بھی اسٹیٹس دیکھ سکتے ہیں۔'),
+      approved: t('Your kitchen is approved! Open Chef Hub in the mobile app to post daily dishes and manage orders.|آپ کا کچن منظور ہو چکا ہے! روزانہ ڈشز پوسٹ کرنے اور آرڈرز لینے کے لیے موبائل ایپ میں شیف ہب کھولیں۔'),
+      rejected: t('Your kitchen application was not approved. Please contact Support for details.|آپ کی درخواست منظور نہیں ہو سکی۔ تفصیلات کے لیے سپورٹ سے رابطہ کریں۔'),
+      suspended: t('Your kitchen account is currently suspended. Please contact Support.|آپ کا کچن اکاؤنٹ فی الحال معطل ہے۔ براہ کرم سپورٹ سے رابطہ کریں۔')
+    };
+    const st = myChef.status || 'pending';
+    card.innerHTML = `
+      <h3>${t('Account Synced with Mobile App|اکاؤنٹ موبائل ایپ سے منسلک ہے')}</h3>
+      ${userStripHtml()}
+      ${msgHtml()}
+      <div class="chef-sync-card">
+        <div class="chef-sync-head">
+          <strong>${esc(myChef.kitchenName)}</strong>
+          <span class="chef-status-badge ${esc(st)}">${esc(st)}</span>
+        </div>
+        <div class="chef-sync-meta">${esc(myChef.area)}, Karachi • ${esc(myChef.specialties || '')}</div>
+        <div class="chef-sync-meta">${statusMap[st] || statusMap.pending}</div>
+      </div>
+      <a class="btn" href="/app">${t('Open Chef Hub in Mobile App|موبائل ایپ میں شیف ہب کھولیں')}</a>
+      <p class="sync-pill-note">${t('Log in on mobile with this same Google or Facebook account.|موبائل ایپ میں اسی گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔')}</p>`;
+    document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
+    return;
+  }
+
+  const savedArea = localStorage.getItem('gkk_karachi_area') || '';
+  const areaOptions = KARACHI_AREAS.map((a) => `<option value="${esc(a)}"${a === savedArea ? ' selected' : ''}>${esc(a)}, Karachi</option>`).join('');
+  card.innerHTML = `
+    <h3>${t('Complete Home Chef Registration|ہوم شیف رجسٹریشن مکمل کریں')}</h3>
+    ${userStripHtml()}
+    ${msgHtml()}
+    <form class="chef-inline-form" id="landingChefForm">
+      <input name="kitchenName" minlength="2" maxlength="80" required placeholder="${esc(t('Kitchen name (e.g. Ammi’s Kitchen)|کچن کا نام (مثلاً امی کا کچن)'))}">
+      <input name="ownerName" minlength="2" maxlength="80" required value="${esc(currentUser.displayName || '')}" placeholder="${esc(t('Your full name|آپ کا پورا نام'))}">
+      <input name="phone" type="tel" pattern="[0-9+\\-\\s()]{7,20}" maxlength="20" required placeholder="${esc(t('WhatsApp / Phone (e.g. 0300-1234567)|واٹس ایپ / فون نمبر'))}">
+      <select name="area" required aria-label="${esc(t('Karachi area|کراچی کا علاقہ'))}">${areaOptions}</select>
+      <input name="specialties" maxlength="200" required placeholder="${esc(t('What do you cook? (Biryani, Haleem, Frozen Kababs)|آپ کیا بناتے ہیں؟ (بریانی، حلیم، فروزن کباب)'))}">
+      <textarea name="bio" rows="2" maxlength="400" required placeholder="${esc(t('Short note about your kitchen|اپنے کچن کے بارے میں مختصر تعارف'))}"></textarea>
+      <button type="submit" class="btn" id="landingChefSubmitBtn">${t('Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں')}</button>
+    </form>
+    <a class="btn alt" href="/app">${t('Already Registered? Open Mobile App|پہلے سے رجسٹرڈ ہیں؟ ایپ کھولیں')}</a>
+    <p class="form-note">${t('Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔')}</p>`;
+  document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
+  document.getElementById('landingChefForm')?.addEventListener('submit', submitChefProfile);
+}
+
+async function handleSignIn(provider) {
+  if (!auth || !provider) return;
+  portalMsg = null;
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    console.error('Landing auth error:', err?.code || err);
+    portalMsg = { type: 'err', text: authErrorText(err) };
+    renderPortal();
+  }
+}
+
+async function handleSignOut() {
+  if (!auth) return;
+  try {
+    await signOut(auth);
+    myChef = null;
+    portalMsg = null;
+    renderPortal();
+  } catch (err) {
+    console.error('Sign-out error:', err);
+  }
+}
+
+async function fetchChefProfile(uid) {
+  loadingChef = true;
+  renderPortal();
+  try {
+    const snap = await getDoc(doc(db, 'chefs', uid));
+    myChef = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+  } catch (err) {
+    console.error('Chef fetch error:', JSON.stringify({
+      error: err instanceof Error ? err.message : String(err),
+      userId: auth?.currentUser?.uid,
+      operationType: 'get',
+      path: 'chefs/' + uid
+    }));
+    portalMsg = { type: 'err', text: t('Could not load your chef profile. Please try again.|آپ کا پروفائل لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔') };
+    myChef = null;
+  } finally {
+    loadingChef = false;
+    renderPortal();
+  }
+}
+
+async function submitChefProfile(e) {
+  e.preventDefault();
+  if (!currentUser) return;
+  const f = new FormData(e.target);
+  const kitchenName = String(f.get('kitchenName') || '').trim();
+  const ownerName = String(f.get('ownerName') || '').trim();
+  const phone = String(f.get('phone') || '').trim();
+  const area = String(f.get('area') || '').trim();
+  const specialties = String(f.get('specialties') || '').trim();
+  const bio = String(f.get('bio') || '').trim();
+
+  if (kitchenName.length < 2 || ownerName.length < 2 || !PHONE_RE.test(phone) || area.length < 2) {
+    portalMsg = { type: 'err', text: t('Please complete all required fields accurately.|براہ کرم تمام ضروری خانے درست پُر کریں۔') };
+    renderPortal();
+    return;
+  }
+
+  const submitBtn = document.getElementById('landingChefSubmitBtn');
+  if (submitBtn) submitBtn.disabled = true;
+  portalMsg = null;
+
+  try {
+    const batch = writeBatch(db);
+    batch.set(doc(db, 'chefs', currentUser.uid), {
+      ownerId: currentUser.uid,
+      kitchenName: kitchenName.slice(0, 80),
+      area: area.slice(0, 60),
+      city: 'Karachi',
+      bio: bio.slice(0, 400),
+      specialties: specialties.slice(0, 200),
+      status: 'pending',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    batch.set(doc(db, 'chefPrivate', currentUser.uid), {
+      ownerId: currentUser.uid,
+      ownerName: ownerName.slice(0, 80),
+      phone: phone.slice(0, 20),
+      email: (currentUser.email || '').slice(0, 120),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    await batch.commit();
+    localStorage.setItem('gkk_karachi_area', area);
+    portalMsg = {
+      type: 'ok',
+      text: t('Registration submitted and synced with the mobile app! Waiting for admin approval.|رجسٹریشن مکمل ہو گئی اور موبائل ایپ سے منسلک کر دی گئی ہے! ایڈمن کی منظوری کا انتظار ہے۔')
+    };
+    await fetchChefProfile(currentUser.uid);
+  } catch (err) {
+    console.error('Chef write error:', JSON.stringify({
+      error: err instanceof Error ? err.message : String(err),
+      userId: auth?.currentUser?.uid,
+      operationType: 'write',
+      path: 'chefs/' + currentUser.uid
+    }));
+    portalMsg = { type: 'err', text: t('Could not submit registration right now. Please try again.|رجسٹریشن محفوظ نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔') };
+    renderPortal();
+  }
+}
+
+document.addEventListener('gkk-lang-change', renderPortal);
+
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+
+async function initAuthPortal() {
+  try {
+    const cfg = await fetch('./firebase-applet-config.json').then((r) => r.json());
+    const app = initializeApp(cfg);
+    db = getFirestore(app, cfg.firestoreDatabaseId);
+    auth = getAuth(app);
+    googleProvider = new GoogleAuthProvider();
+    facebookProvider = new FacebookAuthProvider();
+    facebookProvider.addScope('email');
+    fbReady = true;
+    testConnection();
+    renderPortal();
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      myChef = null;
+      portalMsg = null;
+      if (user) {
+        await fetchChefProfile(user.uid);
+      } else {
+        renderPortal();
+      }
+    });
+  } catch (err) {
+    console.error('Landing Firebase init failed:', err);
+    portalMsg = { type: 'err', text: t('Could not connect to login service right now.|اس وقت لاگ ان سروس سے رابطہ نہیں ہو سکا۔') };
+    renderPortal();
+  }
+}
+
+initAuthPortal();
 </script>
 </body>
 </html>
