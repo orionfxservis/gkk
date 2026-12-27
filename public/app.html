@@ -10,21 +10,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="GKK" />
-<link rel="manifest" href="/manifest.json" />
-<link rel="icon" type="image/svg+xml" href="/icon.svg" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{
   font-family:"JameelNooriNastaleeq";
-  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  src:url("./fonts/JameelNooriNastaleeq.ttf") format("truetype");
   font-weight:400;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"JameelNooriNastaleeq";
-  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  src:url("./fonts/JameelNooriNastaleeq.ttf") format("truetype");
   font-weight:700;
   font-style:normal;
   font-display:swap;
@@ -1638,7 +1638,7 @@ window.addEventListener('offline', syncOnline);
 syncOnline();
 
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 // Startup Firebase initialization + connection check

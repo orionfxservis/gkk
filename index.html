@@ -12,21 +12,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="GKK" />
-<link rel="manifest" href="/manifest.json" />
-<link rel="icon" type="image/svg+xml" href="/icon.svg" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 @font-face{
   font-family:"JameelNooriNastaleeq";
-  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  src:url("./fonts/JameelNooriNastaleeq.ttf") format("truetype");
   font-weight:400;
   font-style:normal;
   font-display:swap;
 }
 @font-face{
   font-family:"JameelNooriNastaleeq";
-  src:url("/fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  src:url("./fonts/JameelNooriNastaleeq.ttf") format("truetype");
   font-weight:700;
   font-style:normal;
   font-display:swap;
@@ -53,12 +53,12 @@ body{background:#090102;color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,s
 .bg-slideshow{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#090102}
 .bg-slide{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(4px) saturate(1.15) brightness(0.78);opacity:0;transform:scale(1.02);transition:opacity 2.2s ease-in-out,transform 7s ease-out;will-change:opacity,transform}
 .bg-slide.active{opacity:1;transform:scale(1.07)}
-.bg-slide:nth-child(1){background-image:url('/images/biryani.jpg')}
-.bg-slide:nth-child(2){background-image:url('/images/haleem.jpg')}
-.bg-slide:nth-child(3){background-image:url('/images/shami_kabab.jpg')}
-.bg-slide:nth-child(4){background-image:url('/images/kofta.jpg')}
-.bg-slide:nth-child(5){background-image:url('/images/kheer.jpg')}
-.bg-slide:nth-child(6){background-image:url('/images/dal%20chawal.jpg')}
+.bg-slide:nth-child(1){background-image:url('./images/biryani.jpg')}
+.bg-slide:nth-child(2){background-image:url('./images/haleem.jpg')}
+.bg-slide:nth-child(3){background-image:url('./images/shami_kabab.jpg')}
+.bg-slide:nth-child(4){background-image:url('./images/kofta.jpg')}
+.bg-slide:nth-child(5){background-image:url('./images/kheer.jpg')}
+.bg-slide:nth-child(6){background-image:url('./images/dal%20chawal.jpg')}
 .bg-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 18% 22%,rgba(229,9,20,0.2),transparent 52%),radial-gradient(circle at 82% 76%,rgba(120,0,10,0.26),transparent 56%),linear-gradient(135deg,rgba(10,2,3,0.42),rgba(43,0,0,0.34))}
 @media(prefers-reduced-motion:reduce){.bg-slide{transition:none;transform:none}}
 header,main,footer{position:relative;z-index:2}
@@ -302,7 +302,7 @@ function send(text, num = WHATSAPP){
 }
 function item(d, row){
  const name = d[ur?2:1], note = d[ur?4:3] || pick("Home-made|گھر کا بنا ہوا");
- const img = `<img src="/images/${encodeURI(d[0])}.jpg" alt="${name}" loading="lazy">`;
+ const img = `<img src="./images/${encodeURI(d[0])}.jpg" alt="${name}" loading="lazy">`;
  const btn = `<button data-order="${d[1]}">${pick("Order|آرڈر")}</button>`;
  return row ? `<div class="row">${img}<h3>${name}</h3>${btn}</div>` : `<div class="dish">${img}<h3>${name}</h3><p>${note}</p>${btn}</div>`;
 }
@@ -333,7 +333,7 @@ function render(){
  $("#heroPlate").innerHTML = validToday.map((k,i)=>{
   const d = DISHES[k];
   const label = d[ur?2:1];
-  return `<figure class="plate-slide${i===todayIdx?' active':''}"><img src="/images/${encodeURI(d[0])}.jpg" alt="${label}"><figcaption class="plate-caption">${label}</figcaption></figure>`;
+  return `<figure class="plate-slide${i===todayIdx?' active':''}"><img src="./images/${encodeURI(d[0])}.jpg" alt="${label}"><figcaption class="plate-caption">${label}</figcaption></figure>`;
  }).join("");
  showTodayPlate(todayIdx);
  $("#dishList").innerHTML = Object.values(DISHES).map(d=>item(d)).join("");
@@ -377,7 +377,7 @@ $("#year").textContent = new Date().getFullYear();
 render();
 // PWA registration & install prompt
 if("serviceWorker" in navigator){
- navigator.serviceWorker.register("/sw.js").catch(()=>{});
+ navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 let landingPrompt = null;
 const installBtn = $("#landingInstallBtn");

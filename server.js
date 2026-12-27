@@ -24,7 +24,7 @@ const pwaFiles = [
 ];
 for (const file of pwaFiles) {
   app.get(`/${file}`, (_req, res) => {
-    res.sendFile(path.join(__dirname, 'public', file));
+    res.sendFile(path.join(__dirname, file));
   });
 }
 
@@ -33,8 +33,11 @@ app.get('/firebase-applet-config.json', (_req, res) => {
   res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
 });
 
-// Mobile web app shell
-app.get(['/app', '/app/'], (_req, res) => {
+// Mobile web app shell (redirect trailing slash so relative ./ paths resolve to root)
+app.get(['/app', '/app/'], (req, res) => {
+  if (req.path === '/app/') {
+    return res.redirect(301, '/app');
+  }
   res.sendFile(path.join(__dirname, 'public', 'app.html'));
 });
 

@@ -1,12 +1,11 @@
-const CACHE_NAME = 'gkk-pwa-v1';
+const CACHE_NAME = 'gkk-pwa-v2';
 const SHELL_ASSETS = [
-  '/',
-  '/app',
-  '/manifest.json',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/apple-touch-icon.png'
+  './',
+  './manifest.json',
+  './icon.svg',
+  './pwa-192x192.png',
+  './pwa-512x512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,16 +34,17 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('firestore.googleapis.com') ||
     url.hostname.includes('identitytoolkit.googleapis.com') ||
     url.hostname.includes('securetoken.googleapis.com') ||
-    url.pathname === '/firebase-applet-config.json'
+    url.pathname.endsWith('/firebase-applet-config.json')
   ) {
     return;
   }
 
-  // Cache-first for fonts and local images
+  // Cache-first for fonts and local images (works on root and subpath deployments)
   if (
     url.hostname === 'fonts.googleapis.com' ||
     url.hostname === 'fonts.gstatic.com' ||
-    url.pathname.startsWith('/images/')
+    url.pathname.includes('/images/') ||
+    url.pathname.includes('/fonts/')
   ) {
     event.respondWith(
       caches.match(request).then((cached) => {
@@ -71,6 +71,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(request).then((c) => c || caches.match('/app')))
+      .catch(() => caches.match(request).then((c) => c || caches.match('./')))
   );
 });
