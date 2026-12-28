@@ -34,12 +34,15 @@ app.get('/firebase-applet-config.json', (_req, res) => {
   res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
 });
 
-// Mobile web app shell (redirect trailing slash so relative ./ paths resolve to root)
-app.get(['/app', '/app/'], (req, res) => {
+// Mobile web app shell (root app.html works on both Express and static hosts like GitHub Pages)
+app.get(['/app', '/app/', '/app.html'], (req, res) => {
   if (req.path === '/app/') {
-    return res.redirect(301, '/app');
+    return res.redirect(301, '/app.html');
   }
-  res.sendFile(path.join(__dirname, 'public', 'app.html'));
+  res.sendFile(path.join(__dirname, 'app.html'));
+});
+app.get('/public/app.html', (_req, res) => {
+  res.redirect(301, '/app.html');
 });
 
 // Landing page

@@ -1,7 +1,7 @@
-const CACHE_NAME = 'gkk-pwa-v4';
+const CACHE_NAME = 'gkk-pwa-v5';
 const SHELL_ASSETS = [
   './',
-  './app',
+  './app.html',
   './manifest.json',
   './assets/logo/gkk.png',
   './pwa-192x192.png',
@@ -72,6 +72,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(request).then((c) => c || caches.match(url.pathname.endsWith('/app') ? './app' : './')))
+      .catch(() => caches.match(request).then((c) => c || caches.match(url.pathname.endsWith('/app') || url.pathname.endsWith('/app.html') ? './app.html' : './')))
   );
 });
