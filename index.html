@@ -34,6 +34,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="GKK" />
 <link rel="manifest" href="./manifest.json" />
+<script>
+(function(){
+  try {
+    var params = new URLSearchParams(location.search);
+    if (params.get("site") === "1") {
+      sessionStorage.setItem("gkk_stay_landing", "1");
+      return;
+    }
+    var isStandalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    if (isStandalone && !sessionStorage.getItem("gkk_stay_landing")) {
+      location.replace("./app");
+    }
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" href="./assets/logo/gkk.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
 <link rel="shortcut icon" type="image/png" href="./pwa-192x192.png" />
@@ -359,7 +374,7 @@ footer.site-footer{padding-bottom:84px}
 <a href="#services" data-t="Services|خدمات"></a>
 <a href="#about" data-t="About|ہمارے بارے میں"></a>
 <a href="#contact" data-t="Contact|رابطہ"></a>
-<a class="btn" style="padding:7px 16px" href="/app" data-t="Open App|ایپ کھولیں"></a>
+<a class="btn" style="padding:7px 16px" href="./app" data-t="Open App|ایپ کھولیں"></a>
 <button type="button" id="adminNavBtn" data-open-admin data-t="Admin Console|ایڈمن پینل"></button>
 <button id="lang" class="alt"></button>
 </div>
@@ -372,7 +387,7 @@ footer.site-footer{padding-bottom:84px}
 <h1 data-t="Discover the Taste of Homemade Food Across Karachi!|کراچی بھر کے ہوم شیفس کے گھر کے کھانوں کا ذائقہ دریافت کریں!"></h1>
 <div class="hero-sub" data-t="Karachi’s Home-Chef Discovery &amp; Food-Ordering App|کراچی کا ہوم شیف ڈسکوری اور فوڈ آرڈرنگ موبائل ایپ پلیٹ فارم"></div>
 <p data-t="Connect with talented home chefs, explore delicious homemade meals, and order your favourite dishes through the Ghar Ka Khana mobile app.|باصلاحیت ہوم شیفس سے جڑیں، گھر میں تیار کیے گئے مزیدار کھانے دریافت کریں اور گھر کا کھانا موبائل ایپ کے ذریعے اپنے پسندیدہ پکوان آرڈر کریں۔"></p>
-<a class="btn" href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
+<a class="btn" href="./app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
 <a class="btn alt" href="#services" data-t="Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں"></a>
 <button type="button" class="btn alt" id="landingInstallBtn" style="display:none" data-t="Install App|ایپ انسٹال کریں"></button>
 </div>
@@ -489,7 +504,7 @@ footer.site-footer{padding-bottom:84px}
           <li><a href="#today" data-t="Today’s Menu|آج کا مینو"></a></li>
           <li><a href="#dishes" data-t="Special Offer|خصوصی آفر"></a></li>
           <li><a href="#occasions" data-t="Special Occasions|خاص مواقع"></a></li>
-          <li><a href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a></li>
+          <li><a href="./app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a></li>
         </ul>
       </div>
 
@@ -555,7 +570,7 @@ footer.site-footer{padding-bottom:84px}
       <div class="support-actions">
         <button type="button" class="btn" id="supportWhatsappBtn" data-t="Chat on WhatsApp|واٹس ایپ پر رابطہ کریں"></button>
         <a class="btn alt" href="#contact" data-close-modal="supportModal" data-t="Go to Contact Form|رابطہ فارم پر جائیں"></a>
-        <a class="btn alt" href="/app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
+        <a class="btn alt" href="./app" data-t="Open Mobile App|موبائل ایپ کھولیں"></a>
       </div>
     </div>
   </div>
@@ -1071,7 +1086,7 @@ function renderPortal() {
         <div class="chef-sync-meta">${esc(myChef.area)}, Karachi • ${esc(myChef.specialties || '')}</div>
         <div class="chef-sync-meta">${statusMap[st] || statusMap.pending}</div>
       </div>
-      <a class="btn" href="/app">${t('Open Chef Hub in Mobile App|موبائل ایپ میں شیف ہب کھولیں')}</a>
+      <a class="btn" href="./app">${t('Open Chef Hub in Mobile App|موبائل ایپ میں شیف ہب کھولیں')}</a>
       <p class="sync-pill-note">${t('Log in on mobile with this same Google or Facebook account.|موبائل ایپ میں اسی گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔')}</p>`;
     document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
     return;
@@ -1092,7 +1107,7 @@ function renderPortal() {
       <textarea name="bio" rows="2" maxlength="400" required placeholder="${esc(t('Short note about your kitchen|اپنے کچن کے بارے میں مختصر تعارف'))}"></textarea>
       <button type="submit" class="btn" id="landingChefSubmitBtn">${t('Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں')}</button>
     </form>
-    <a class="btn alt" href="/app">${t('Already Registered? Open Mobile App|پہلے سے رجسٹرڈ ہیں؟ ایپ کھولیں')}</a>
+    <a class="btn alt" href="./app">${t('Already Registered? Open Mobile App|پہلے سے رجسٹرڈ ہیں؟ ایپ کھولیں')}</a>
     <p class="form-note">${t('Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔')}</p>`;
   document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
   document.getElementById('landingChefForm')?.addEventListener('submit', submitChefProfile);
