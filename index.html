@@ -581,24 +581,77 @@ footer.site-footer{padding-bottom:84px}
 </div>
 
 <div class="gkk-modal-backdrop" id="adminEditDishModal" role="dialog" aria-modal="true" aria-labelledby="adminEditDishTitle">
-  <div class="gkk-modal">
+  <div class="gkk-modal" style="max-width:620px">
     <div class="gkk-modal-head">
       <h3 id="adminEditDishTitle" data-t="Edit Dish|ڈش میں ترمیم کریں"></h3>
       <button type="button" class="gkk-modal-close" data-close-modal="adminEditDishModal" aria-label="Close">✕</button>
     </div>
     <form class="chef-inline-form" id="adminEditDishForm">
-      <label style="color:var(--soft);font-size:.86rem" data-t="Dish Title|ڈش کا نام"></label>
+      <label style="color:var(--soft);font-size:.86rem" data-t="1. Dish Name|1. ڈش کا نام"></label>
       <input id="admEditTitle" name="title" minlength="2" maxlength="80" required>
-      <label style="color:var(--soft);font-size:.86rem" data-t="Price (PKR)|قیمت (روپے)"></label>
-      <input id="admEditPrice" name="price" type="number" min="50" max="50000" required>
-      <label style="color:var(--soft);font-size:.86rem" data-t="Category|قسم"></label>
-      <select id="admEditCat" name="category">
-        <option value="daily">Daily Menu</option>
-        <option value="frozen">Frozen</option>
-        <option value="special">Special Occasion</option>
-      </select>
-      <label style="color:var(--soft);font-size:.86rem" data-t="Description|تفصیل"></label>
-      <textarea id="admEditDesc" name="description" rows="3" maxlength="300"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="2. Category|2. قسم"></label>
+          <select id="admEditCat" name="category">
+            <option value="daily">Daily Menu</option>
+            <option value="frozen">Frozen Food</option>
+            <option value="special">Special Occasion</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+            <option value="snacks">Snacks</option>
+            <option value="desserts">Desserts &amp; Sweets</option>
+            <option value="drinks">Drinks</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="10. Price (PKR)|10. قیمت (روپے)"></label>
+          <input id="admEditPrice" name="price" type="number" min="50" max="50000" required>
+        </div>
+      </div>
+      <label style="color:var(--soft);font-size:.86rem" data-t="3. Description|3. تفصیل"></label>
+      <textarea id="admEditDesc" name="description" rows="2" maxlength="400"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="5. Serving Size|5. سرونگ سائز"></label>
+          <select id="admEditServing" name="servingSize">
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+            <option value="Family Pack">Family Pack</option>
+            <option value="Per Kg">Per Kg</option>
+            <option value="Per Pack">Per Pack</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="6. Preparation Time|6. تیاری کا وقت"></label>
+          <select id="admEditPrep" name="prepTime">
+            <option value="15 - 30 Minutes">15 - 30 Minutes</option>
+            <option value="30 - 60 Minutes">30 - 60 Minutes</option>
+            <option value="1 - 2 Hours">1 - 2 Hours</option>
+            <option value="Advance Order Required">Advance Order Required</option>
+          </select>
+        </div>
+      </div>
+      <label style="color:var(--soft);font-size:.86rem" data-t="7. Ingredients|7. اجزاء"></label>
+      <textarea id="admEditIngredients" name="ingredients" rows="2" maxlength="400"></textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="9. Daily Quantity|9. روزانہ تعداد"></label>
+          <input id="admEditQty" name="dailyQty" type="number" min="1" max="500" required>
+        </div>
+        <div>
+          <label style="color:var(--soft);font-size:.86rem" data-t="11. Delivery Availability|11. ڈیلیوری کی سہولت"></label>
+          <select id="admEditDelivery" name="deliveryOption">
+            <option value="Home Delivery">Home Delivery</option>
+            <option value="Customer Pickup">Customer Pickup</option>
+            <option value="Both">Both</option>
+          </select>
+        </div>
+      </div>
+      <label style="color:var(--soft);font-size:.86rem" data-t="12. Delivery Areas|12. ڈیلیوری علاقے"></label>
+      <input id="admEditAreas" name="deliveryAreas" minlength="2" maxlength="300" required>
       <button type="submit" class="btn" id="admEditSaveBtn" data-t="Save Changes|تبدیلیاں محفوظ کریں"></button>
     </form>
   </div>
@@ -668,8 +721,8 @@ function toast(m, href, linkLabel){
  toastTimer = setTimeout(()=>t.style.display="none", href ? 6000 : 3500);
 }
 function send(text, num = WHATSAPP){
- if(!num) return toast(pick("WhatsApp number is not set yet.|واٹس ایپ نمبر ابھی شامل نہیں کیا گیا۔"));
- const url = "https://wa.me/" + encodeURIComponent(num) + "?text=" + encodeURIComponent(text);
+ const recipient = num ? encodeURIComponent(num) : "";
+ const url = "https://wa.me/" + recipient + "?text=" + encodeURIComponent(text);
  toast(pick("Message ready for WhatsApp.|واٹس ایپ کے لیے پیغام تیار ہے۔"), url, pick("Open WhatsApp|واٹس ایپ کھولیں"));
 }
 function item(d, row){
@@ -859,6 +912,8 @@ import {
   FacebookAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
   signOut
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
 import {
@@ -1017,7 +1072,6 @@ function renderPortal() {
         <div class="chef-sync-meta">${statusMap[st] || statusMap.pending}</div>
       </div>
       <a class="btn" href="/app">${t('Open Chef Hub in Mobile App|موبائل ایپ میں شیف ہب کھولیں')}</a>
-      ${isAdminUser ? `<button type="button" class="btn alt admin-only-desktop" data-open-admin>${t('Open Admin Console (Laptop)|ایڈمن پینل کھولیں (لیپ ٹاپ)')}</button>` : (isAdminEmail(currentUser.email) && !currentUser.emailVerified ? `<div class="chef-portal-msg err">${t('To open the Admin Console, please sign in with Google so your admin email is verified.|ایڈمن پینل کھولنے کے لیے براہ کرم گوگل اکاؤنٹ سے لاگ ان کریں تاکہ ای میل تصدیق شدہ ہو۔')}</div>` : '')}
       <p class="sync-pill-note">${t('Log in on mobile with this same Google or Facebook account.|موبائل ایپ میں اسی گوگل یا فیس بک اکاؤنٹ سے لاگ ان کریں۔')}</p>`;
     document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
     return;
@@ -1039,7 +1093,6 @@ function renderPortal() {
       <button type="submit" class="btn" id="landingChefSubmitBtn">${t('Register as a Home Chef|ہوم شیف کے طور پر رجسٹر ہوں')}</button>
     </form>
     <a class="btn alt" href="/app">${t('Already Registered? Open Mobile App|پہلے سے رجسٹرڈ ہیں؟ ایپ کھولیں')}</a>
-    ${isAdminUser ? `<button type="button" class="btn alt admin-only-desktop" data-open-admin>${t('Open Admin Console (Laptop)|ایڈمن پینل کھولیں (لیپ ٹاپ)')}</button>` : (isAdminEmail(currentUser.email) && !currentUser.emailVerified ? `<div class="chef-portal-msg err">${t('To open the Admin Console, please sign in with Google so your admin email is verified.|ایڈمن پینل کھولنے کے لیے براہ کرم گوگل اکاؤنٹ سے لاگ ان کریں تاکہ ای میل تصدیق شدہ ہو۔')}</div>` : '')}
     <p class="form-note">${t('Share your kitchen details with us. Our team will contact you regarding registration and onboarding.|اپنے کچن کی تفصیلات ہمیں بھیجیں۔ ہماری ٹیم رجسٹریشن اور شمولیت کے سلسلے میں آپ سے رابطہ کرے گی۔')}</p>`;
   document.getElementById('landingSignOutBtn')?.addEventListener('click', handleSignOut);
   document.getElementById('landingChefForm')?.addEventListener('submit', submitChefProfile);
@@ -1180,39 +1233,104 @@ function openAdminConfirm(msg, onConfirm) {
   document.getElementById('adminConfirmModal').classList.add('open');
 }
 
-function openAdminAuthModal() {
+function adminAuthErrorText(err) {
+  const code = err?.code || '';
+  if (code === 'auth/operation-not-allowed') {
+    const pid = auth?.app?.options?.projectId || 'this project';
+    return t(`Email/Password sign-in is not enabled yet in Firebase Console (${pid}). Enable it under Authentication → Sign-in method → Email/Password, click Save, and refresh this page.|Firebase Console (${pid}) میں Email/Password لاگ ان ابھی فعال نہیں ہے۔ Authentication → Sign-in method میں اسے فعال کر کے محفوظ کریں اور صفحہ ریفریش کریں۔`);
+  }
+  if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+    return t('Invalid Login ID or password.|غلط لاگ ان آئی ڈی یا پاس ورڈ۔');
+  }
+  if (code === 'auth/invalid-email') {
+    return t('Please enter a valid email address.|براہ کرم درست ای میل پتہ درج کریں۔');
+  }
+  if (code === 'auth/too-many-requests') {
+    return t('Too many attempts. Please wait a moment and try again.|بہت زیادہ کوششیں ہوئیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔');
+  }
+  return t('Could not sign in. Please check your credentials and try again.|لاگ ان نہیں ہو سکا۔ اپنی تفصیلات چیک کر کے دوبارہ کوشش کریں۔');
+}
+
+function openAdminAuthModal(errMsg = '', okMsg = '') {
   const modal = document.getElementById('adminAuthModal');
   const body = document.getElementById('adminAuthBody');
   if (!modal || !body) return;
+  const notice = errMsg
+    ? `<div class="chef-portal-msg err">${esc(errMsg)}</div>`
+    : (okMsg ? `<div class="chef-portal-msg ok">${esc(okMsg)}</div>` : '');
   if (!currentUser) {
     body.innerHTML = `
-      <p>${t('Sign in with an authorized Admin Google account on a laptop or desktop to manage Home Chefs, Users, Dishes, Reviews, and Orders.|ہوم شیفس، صارفین، ڈشز، ریویوز اور آرڈرز منیج کرنے کے لیے مجاز ایڈمن گوگل اکاؤنٹ سے لاگ ان کریں۔')}</p>
-      <div class="auth-btn-stack" style="margin-top:6px">
-        <button type="button" class="btn-google" id="adminModalGoogleBtn"${fbReady ? '' : ' disabled'}>${GOOGLE_ICON}<span>${t('Login with Google Account|گوگل اکاؤنٹ سے لاگ ان کریں')}</span></button>
-      </div>`;
-    document.getElementById('adminModalGoogleBtn')?.addEventListener('click', async () => {
-      await handleSignIn(googleProvider);
-      if (isAdminUser) {
-        modal.classList.remove('open');
-        openAdminConsole();
+      <p>${t('Enter your Admin Login ID and Password to open the Admin Console.|ایڈمن پینل کھولنے کے لیے اپنی ایڈمن آئی ڈی اور پاس ورڈ درج کریں۔')}</p>
+      ${notice}
+      <form class="chef-inline-form" id="adminEmailLoginForm" style="margin-top:6px">
+        <label style="color:var(--soft);font-size:.86rem" for="adminLoginEmail">${t('Login ID (Email)|لاگ ان آئی ڈی (ای میل)')}</label>
+        <input id="adminLoginEmail" name="email" type="email" autocomplete="username" placeholder="admin@orionfx.net" required>
+        <label style="color:var(--soft);font-size:.86rem" for="adminLoginPassword">${t('Password|پاس ورڈ')}</label>
+        <input id="adminLoginPassword" name="password" type="password" autocomplete="current-password" minlength="6" placeholder="••••••••" required>
+        <button type="submit" class="btn" id="adminLoginSubmitBtn"${fbReady ? '' : ' disabled'}>${t('Sign In|لاگ ان کریں')}</button>
+      </form>`;
+    document.getElementById('adminEmailLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!auth) return;
+      const email = String(document.getElementById('adminLoginEmail')?.value || '').trim();
+      const password = String(document.getElementById('adminLoginPassword')?.value || '');
+      const btn = document.getElementById('adminLoginSubmitBtn');
+      if (btn) btn.disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        // onAuthStateChanged will evaluate isAdminUser and open console or prompt verification
+      } catch (err) {
+        console.warn('Admin email sign-in failed:', err?.code || err);
+        openAdminAuthModal(adminAuthErrorText(err));
+      } finally {
+        if (btn) btn.disabled = false;
       }
     });
   } else if (isAdminEmail(currentUser.email) && !currentUser.emailVerified) {
     body.innerHTML = `
-      <div class="chef-portal-msg err">${t('Your email is recognized as Admin, but this login method did not verify it. Please sign out and sign in with Google.|آپ کی ای میل ایڈمن کے طور پر درج ہے لیکن اس لاگ ان طریقے نے ای میل کی تصدیق نہیں کی۔ براہ کرم سائن آؤٹ کر کے گوگل سے لاگ ان کریں۔')}</div>
+      ${notice || `<div class="chef-portal-msg err">${t('This admin email is not verified yet. Please verify your email inbox to unlock full Admin access.|یہ ایڈمن ای میل ابھی تصدیق شدہ نہیں ہے۔ ایڈمن رسائی کے لیے براہ کرم اپنا ای میل تصدیق کریں۔')}</div>`}
+      <p style="font-size:.9rem;word-break:break-all">${esc(currentUser.email || '')}</p>
       <div class="support-actions">
-        <button type="button" class="btn" id="adminModalSwitchBtn">${t('Sign Out & Sign In with Google|سائن آؤٹ کریں اور گوگل سے لاگ ان کریں')}</button>
+        <button type="button" class="btn" id="adminSendVerifyBtn">${t('Send Verification Email|تصدیقی ای میل بھیجیں')}</button>
+        <button type="button" class="btn alt" id="adminCheckVerifyBtn">${t('I Verified — Open Console|تصدیق ہو گئی — پینل کھولیں')}</button>
+        <button type="button" class="btn alt" id="adminModalSwitchBtn">${t('Sign Out & Switch Account|سائن آؤٹ کر کے دوسرا اکاؤنٹ لگائیں')}</button>
       </div>`;
+    document.getElementById('adminSendVerifyBtn')?.addEventListener('click', async () => {
+      try {
+        await sendEmailVerification(currentUser);
+        openAdminAuthModal('', t('Verification email sent! Open the link in your inbox, then click "I Verified — Open Console".|تصدیقی ای میل بھیج دی گئی ہے۔ لنک کھول کر دوبارہ کوشش کریں۔'));
+      } catch (err) {
+        console.error('Send verification error:', err?.code || err);
+        openAdminAuthModal(t('Could not send verification email right now. Please try again shortly.|اس وقت تصدیقی ای میل نہیں بھیجی جا سکی۔ تھوڑی دیر بعد کوشش کریں۔'));
+      }
+    });
+    document.getElementById('adminCheckVerifyBtn')?.addEventListener('click', async () => {
+      try {
+        await currentUser.reload();
+        await currentUser.getIdToken(true);
+        if (currentUser.emailVerified && isAdminEmail(currentUser.email)) {
+          isAdminUser = true;
+          adminNavBtn?.classList.toggle('visible', true);
+          modal.classList.remove('open');
+          openAdminConsole();
+        } else {
+          openAdminAuthModal(t('Email is still not verified. Please click the verification link in your email inbox first.|ای میل ابھی تصدیق شدہ نہیں ہے۔ پہلے ان باکس میں موجود لنک پر کلک کریں۔'));
+        }
+      } catch (err) {
+        console.error('Reload verify check error:', err?.code || err);
+        openAdminAuthModal(t('Could not refresh verification status. Please sign in again.|تصدیق کی حیثیت چیک نہیں ہو سکی۔ دوبارہ لاگ ان کریں۔'));
+      }
+    });
     document.getElementById('adminModalSwitchBtn')?.addEventListener('click', async () => {
       await handleSignOut();
       openAdminAuthModal();
     });
   } else {
     body.innerHTML = `
-      <div class="chef-portal-msg err">${t('The signed-in account does not have Admin access.|موجودہ اکاؤنٹ کے پاس ایڈمن رسائی نہیں ہے۔')}</div>
+      ${notice || `<div class="chef-portal-msg err">${t('The signed-in account does not have Admin access.|موجودہ اکاؤنٹ کے پاس ایڈمن رسائی نہیں ہے۔')}</div>`}
       <p style="font-size:.9rem;word-break:break-all">${esc(currentUser.email || currentUser.displayName || '')}</p>
       <div class="support-actions">
-        <button type="button" class="btn" id="adminModalSwitchBtn">${t('Sign Out & Switch Account|سائن آؤٹ کر کے دوسرا اکاؤنٹ لگائیں')}</button>
+        <button type="button" class="btn" id="adminModalSwitchBtn">${t('Sign Out & Use Admin Login|سائن آؤٹ کر کے ایڈمن لاگ ان استعمال کریں')}</button>
       </div>`;
     document.getElementById('adminModalSwitchBtn')?.addEventListener('click', async () => {
       await handleSignOut();
@@ -1380,11 +1498,17 @@ function renderAdminConsole() {
       </div>`;
   } else if (adminSection === 'dishes') {
     const q = adminDishSearch.trim().toLowerCase();
+    const dishPhoto = (d) => (d?.photoData && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d.photoData)) ? d.photoData : (d?.imageKey || './images/biryani.jpg');
+    const dishAppr = (d) => d?.approvalStatus || 'approved';
     const filteredDishes = dishes.filter((d) => {
+      const appr = dishAppr(d);
+      if (adminDishFilter === 'pending_approval' && appr !== 'pending') return false;
+      if (adminDishFilter === 'approved' && appr !== 'approved') return false;
+      if (adminDishFilter === 'rejected' && appr !== 'rejected') return false;
       if (adminDishFilter === 'available' && !d.available) return false;
       if (adminDishFilter === 'hidden' && d.available) return false;
-      if (['daily', 'frozen', 'special'].includes(adminDishFilter) && d.category !== adminDishFilter) return false;
-      if (q && !(`${d.title} ${d.kitchenName} ${d.area} ${d.description}`.toLowerCase().includes(q))) return false;
+      if (['daily', 'frozen', 'special', 'breakfast', 'lunch', 'dinner', 'snacks', 'desserts', 'drinks'].includes(adminDishFilter) && d.category !== adminDishFilter) return false;
+      if (q && !(`${d.title} ${d.kitchenName} ${d.area} ${d.description} ${d.ingredients || ''} ${d.deliveryAreas || ''}`.toLowerCase().includes(q))) return false;
       return true;
     });
     panelHtml = `
@@ -1392,13 +1516,13 @@ function renderAdminConsole() {
         <div class="admin-card-head">
           <div>
             <h2>${t('Manage Dishes|ڈشز کا انتظام')}</h2>
-            <p>${t('Edit dish titles/prices, hide or show items on the mobile app, or delete listings.|ڈش کے نام اور قیمت میں ترمیم کریں، چھپائیں یا حذف کریں۔')}</p>
+            <p>${t('Approve new chef dish submissions, edit details, activate/deactivate listings, or delete items.|نئی ڈشز منظور کریں، تفصیلات بدلیں، فعال یا بند کریں۔')}</p>
           </div>
         </div>
         <div class="admin-toolbar">
-          <input id="admDishSearch" type="search" value="${esc(adminDishSearch)}" placeholder="${esc(t('Search dish, kitchen, area...|ڈش، کچن یا علاقہ تلاش کریں...'))}">
+          <input id="admDishSearch" type="search" value="${esc(adminDishSearch)}" placeholder="${esc(t('Search dish, kitchen, ingredients, area...|ڈش، کچن، اجزاء یا علاقہ تلاش کریں...'))}">
           <div class="admin-chips">
-            ${[['all', 'All|تمام'], ['available', 'Live|دستیاب'], ['hidden', 'Hidden|چھپی'], ['daily', 'Daily|روزانہ'], ['frozen', 'Frozen|فروزن'], ['special', 'Special|خصوصی']].map(([k, lbl]) =>
+            ${[['all', 'All|تمام'], ['pending_approval', 'Pending Approval|منظوری زیرِ التواء'], ['approved', 'Approved|منظور'], ['rejected', 'Rejected|مسترد'], ['available', 'Active|فعال'], ['hidden', 'Inactive|بند'], ['daily', 'Daily|روزانہ'], ['frozen', 'Frozen|فروزن'], ['special', 'Special|خصوصی']].map(([k, lbl]) =>
               `<button type="button" class="admin-chip${adminDishFilter === k ? ' active' : ''}" data-adm-dish-filter="${k}">${t(lbl)}</button>`
             ).join('')}
           </div>
@@ -1406,27 +1530,45 @@ function renderAdminConsole() {
         ${filteredDishes.length ? `<div class="admin-table-wrap"><table class="admin-table">
           <thead><tr>
             <th>${t('Photo|تصویر')}</th>
-            <th>${t('Dish|ڈش')}</th>
-            <th>${t('Kitchen|کچن')}</th>
-            <th>${t('Price|قیمت')}</th>
-            <th>${t('Category|قسم')}</th>
-            <th>${t('Status|اسٹیٹس')}</th>
+            <th>${t('Dish & Specs|ڈش اور تفصیلات')}</th>
+            <th>${t('Kitchen & Delivery|کچن اور ڈیلیوری')}</th>
+            <th>${t('Price / Serving|قیمت / سرونگ')}</th>
+            <th>${t('Approval|منظوری')}</th>
+            <th>${t('Listing|اسٹیٹس')}</th>
             <th>${t('Actions|عمل')}</th>
           </tr></thead>
           <tbody>
-            ${filteredDishes.map((d) => `<tr>
-              <td><img class="admin-thumb" src="${esc(d.imageKey)}" alt="${esc(d.title)}" loading="lazy"></td>
-              <td><strong>${esc(d.title)}</strong><div class="admin-cell-sub">${esc(d.description || '')}</div></td>
-              <td>${esc(d.kitchenName)}<div class="admin-cell-sub">${esc(d.area)}, Karachi</div></td>
-              <td><strong style="color:#ff868d">Rs ${esc(d.price)}</strong></td>
-              <td><span class="admin-pill provider">${esc(d.category)}</span></td>
-              <td><span class="admin-pill ${d.available ? 'approved' : 'hidden-pill'}">${d.available ? t('Live|دستیاب') : t('Hidden|چھپی')}</span></td>
+            ${filteredDishes.map((d) => {
+              const appr = dishAppr(d);
+              const days = Array.isArray(d.availableDays) && d.availableDays.length
+                ? (d.availableDays.length === 7 ? 'All Days' : d.availableDays.map((x) => x.slice(0, 3)).join(', '))
+                : '—';
+              return `<tr>
+              <td><img class="admin-thumb" src="${esc(dishPhoto(d))}" alt="${esc(d.title)}" loading="lazy"></td>
+              <td>
+                <strong>${esc(d.title)}</strong> <span class="admin-pill provider">${esc(d.category)}</span>
+                <div class="admin-cell-sub">${esc(d.description || '')}</div>
+                ${d.ingredients ? `<div class="admin-cell-sub"><strong>${t('Ingredients:|اجزاء:')}</strong> ${esc(d.ingredients)}</div>` : ''}
+                <div class="admin-cell-sub">⏱ ${esc(d.prepTime || '30 - 60 Minutes')} • 📅 ${esc(days)} • Qty: ${esc(d.dailyQty || '—')}</div>
+              </td>
+              <td>
+                <strong>${esc(d.kitchenName)}</strong>
+                <div class="admin-cell-sub">${esc(d.area)}, Karachi</div>
+                <div class="admin-cell-sub">🛵 ${esc(d.deliveryOption || 'Both')}</div>
+                ${d.deliveryAreas ? `<div class="admin-cell-sub">${esc(d.deliveryAreas)}</div>` : ''}
+              </td>
+              <td><strong style="color:#ff868d">Rs ${esc(d.price)}</strong><div class="admin-cell-sub">${esc(d.servingSize || 'Single')}</div></td>
+              <td><span class="admin-pill ${esc(appr)}">${esc(appr)}</span></td>
+              <td><span class="admin-pill ${d.available ? 'approved' : 'hidden-pill'}">${d.available ? t('Active|فعال') : t('Inactive|بند')}</span></td>
               <td><div class="admin-row-actions">
+                ${appr !== 'approved' ? `<button type="button" class="admin-mini-btn ok" data-adm-approve-dish="${esc(d.id)}">${t('Approve|منظور')}</button>` : ''}
+                ${appr === 'pending' ? `<button type="button" class="admin-mini-btn warn" data-adm-reject-dish="${esc(d.id)}">${t('Reject|مسترد')}</button>` : ''}
                 <button type="button" class="admin-mini-btn" data-adm-edit-dish="${esc(d.id)}">${t('Edit|ترمیم')}</button>
-                <button type="button" class="admin-mini-btn ${d.available ? 'warn' : 'ok'}" data-adm-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? t('Hide|چھپائیں') : t('Show|دکھائیں')}</button>
+                <button type="button" class="admin-mini-btn ${d.available ? 'warn' : 'ok'}" data-adm-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? t('Deactivate|بند') : t('Activate|فعال')}</button>
                 <button type="button" class="admin-mini-btn danger" data-adm-del-dish="${esc(d.id)}" data-label="${esc(d.title)}">${t('Delete|حذف')}</button>
               </div></td>
-            </tr>`).join('')}
+            </tr>`;
+            }).join('')}
           </tbody>
         </table></div>` : `<div class="admin-empty">${t('No dishes found for this filter.|اس فلٹر کے تحت کوئی ڈش نہیں ملی۔')}</div>`}
       </div>`;
@@ -1509,10 +1651,10 @@ function renderAdminConsole() {
           </tr></thead>
           <tbody>
             ${filteredOrders.map((o) => `<tr>
-              <td><strong>${esc(o.dishTitle)} × ${esc(o.quantity)}</strong><div class="admin-cell-sub">${esc(o.deliveryAddress || '')}</div></td>
+              <td><strong>${esc(o.dishTitle)} × ${esc(o.quantity)}</strong>${o.servingSize ? ` <span class="admin-cell-sub">(${esc(o.servingSize)})</span>` : ''}<div class="admin-cell-sub">${esc(o.deliveryAddress || '')}</div></td>
               <td>${esc(o.customerName)}<div class="admin-cell-sub">${esc(o.customerPhone)}</div></td>
               <td>${esc(o.kitchenName)}<div class="admin-cell-sub">${esc(o.area)}, Karachi</div></td>
-              <td><strong style="color:#ff868d">Rs ${esc(o.totalPrice)}</strong></td>
+              <td><strong style="color:#ff868d">Rs ${esc(o.totalPrice)}</strong><div class="admin-cell-sub">${o.fulfillmentType === 'pickup' ? 'Pickup (Rs 0)' : `Delivery: Rs ${esc(o.deliveryFee || 0)}`}</div></td>
               <td><span class="admin-pill ${esc(o.status)}">${esc(o.status)}</span></td>
               <td><div class="admin-row-actions">
                 <select class="admin-inline-select" data-adm-order-status="${esc(o.id)}">
@@ -1540,7 +1682,7 @@ function renderAdminConsole() {
       <div class="admin-side-nav">
         <button type="button" class="admin-nav-item${adminSection === 'chefs' ? ' active' : ''}" data-adm-sec="chefs"><span>${t('Home Chefs|ہوم شیفس')}</span>${pendingChefs ? `<span class="admin-badge">${pendingChefs}</span>` : ''}</button>
         <button type="button" class="admin-nav-item${adminSection === 'users' ? ' active' : ''}" data-adm-sec="users"><span>${t('Manage Users|صارفین کا انتظام')}</span><span class="admin-badge">${users.length}</span></button>
-        <button type="button" class="admin-nav-item${adminSection === 'dishes' ? ' active' : ''}" data-adm-sec="dishes"><span>${t('Manage Dishes|ڈشز کا انتظام')}</span><span class="admin-badge">${dishes.length}</span></button>
+        <button type="button" class="admin-nav-item${adminSection === 'dishes' ? ' active' : ''}" data-adm-sec="dishes"><span>${t('Manage Dishes|ڈشز کا انتظام')}</span><span class="admin-badge">${dishes.filter((x) => (x.approvalStatus || 'approved') === 'pending').length || dishes.length}</span></button>
         <button type="button" class="admin-nav-item${adminSection === 'reviews' ? ' active' : ''}" data-adm-sec="reviews"><span>${t('Manage Reviews|ریویوز کا انتظام')}</span>${pendingReviews ? `<span class="admin-badge">${pendingReviews}</span>` : ''}</button>
         <button type="button" class="admin-nav-item${adminSection === 'orders' ? ' active' : ''}" data-adm-sec="orders"><span>${t('Orders|آرڈرز')}</span>${pendingOrders ? `<span class="admin-badge">${pendingOrders}</span>` : ''}</button>
       </div>
@@ -1660,6 +1802,38 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  const approveDishBtn = e.target.closest('[data-adm-approve-dish]');
+  if (approveDishBtn) {
+    const id = approveDishBtn.dataset.admApproveDish;
+    try {
+      await updateDoc(doc(db, 'dishes', id), { approvalStatus: 'approved', available: true, updatedAt: serverTimestamp() });
+      const d = adminData.dishes.find((x) => x.id === id);
+      if (d) { d.approvalStatus = 'approved'; d.available = true; }
+      adminNotify(t('Dish approved and live on the customer app!|ڈش منظور ہو گئی اور موبائل ایپ پر دکھا دی گئی۔'));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Approve dish error:', err);
+      adminNotify(t('Could not approve dish.|ڈش منظور نہیں ہو سکی۔'));
+    }
+    return;
+  }
+
+  const rejectDishBtn = e.target.closest('[data-adm-reject-dish]');
+  if (rejectDishBtn) {
+    const id = rejectDishBtn.dataset.admRejectDish;
+    try {
+      await updateDoc(doc(db, 'dishes', id), { approvalStatus: 'rejected', available: false, updatedAt: serverTimestamp() });
+      const d = adminData.dishes.find((x) => x.id === id);
+      if (d) { d.approvalStatus = 'rejected'; d.available = false; }
+      adminNotify(t('Dish rejected and kept hidden.|ڈش مسترد کر کے چھپا دی گئی۔'));
+      renderAdminConsole();
+    } catch (err) {
+      console.error('Reject dish error:', err);
+      adminNotify(t('Could not reject dish.|ڈش مسترد نہیں ہو سکی۔'));
+    }
+    return;
+  }
+
   const editDishBtn = e.target.closest('[data-adm-edit-dish]');
   if (editDishBtn) {
     const d = adminData.dishes.find((x) => x.id === editDishBtn.dataset.admEditDish);
@@ -1669,6 +1843,12 @@ document.addEventListener('click', async (e) => {
       document.getElementById('admEditPrice').value = String(d.price || '');
       document.getElementById('admEditCat').value = d.category || 'daily';
       document.getElementById('admEditDesc').value = d.description || '';
+      document.getElementById('admEditServing').value = d.servingSize || 'Single';
+      document.getElementById('admEditPrep').value = d.prepTime || '30 - 60 Minutes';
+      document.getElementById('admEditIngredients').value = d.ingredients || '';
+      document.getElementById('admEditQty').value = String(d.dailyQty || 10);
+      document.getElementById('admEditDelivery').value = d.deliveryOption || 'Both';
+      document.getElementById('admEditAreas').value = d.deliveryAreas || (d.area ? d.area + ', Karachi' : 'Karachi');
       document.getElementById('adminEditDishModal').classList.add('open');
     }
     return;
@@ -1679,10 +1859,17 @@ document.addEventListener('click', async (e) => {
     const id = toggleDishBtn.dataset.admToggleDish;
     const available = toggleDishBtn.dataset.avail !== '1';
     try {
-      await updateDoc(doc(db, 'dishes', id), { available, updatedAt: serverTimestamp() });
+      const payload = { available, updatedAt: serverTimestamp() };
       const d = adminData.dishes.find((x) => x.id === id);
-      if (d) d.available = available;
-      adminNotify(available ? t('Dish is now live.|ڈش اب دستیاب ہے۔') : t('Dish hidden from mobile app.|ڈش موبائل ایپ سے چھپا دی گئی۔'));
+      if (available && d && (d.approvalStatus || 'approved') !== 'approved') {
+        payload.approvalStatus = 'approved';
+      }
+      await updateDoc(doc(db, 'dishes', id), payload);
+      if (d) {
+        d.available = available;
+        if (payload.approvalStatus) d.approvalStatus = 'approved';
+      }
+      adminNotify(available ? t('Dish activated!|ڈش فعال کر دی گئی۔') : t('Dish deactivated.|ڈش بند کر دی گئی۔'));
       renderAdminConsole();
     } catch (err) {
       console.error('Toggle dish error:', err);
@@ -1812,8 +1999,14 @@ document.getElementById('adminEditDishForm')?.addEventListener('submit', async (
   const price = Number(f.get('price'));
   const category = String(f.get('category') || 'daily');
   const description = String(f.get('description') || '').trim();
-  if (title.length < 2 || !(price >= 50 && price <= 50000)) {
-    adminNotify(t('Please enter a valid title and price.|درست نام اور قیمت درج کریں۔'));
+  const servingSize = String(f.get('servingSize') || 'Single');
+  const prepTime = String(f.get('prepTime') || '30 - 60 Minutes');
+  const ingredients = String(f.get('ingredients') || '').trim();
+  const dailyQty = parseInt(String(f.get('dailyQty') || '10'), 10);
+  const deliveryOption = String(f.get('deliveryOption') || 'Both');
+  const deliveryAreas = String(f.get('deliveryAreas') || '').trim();
+  if (title.length < 2 || !(price >= 50 && price <= 50000) || !(dailyQty >= 1 && dailyQty <= 500) || deliveryAreas.length < 2) {
+    adminNotify(t('Please enter valid dish details.|درست تفصیلات درج کریں۔'));
     return;
   }
   const btn = document.getElementById('admEditSaveBtn');
@@ -1823,7 +2016,13 @@ document.getElementById('adminEditDishForm')?.addEventListener('submit', async (
       title: title.slice(0, 80),
       price,
       category,
-      description: description.slice(0, 300),
+      description: description.slice(0, 400),
+      servingSize,
+      prepTime,
+      ingredients: ingredients.slice(0, 400),
+      dailyQty,
+      deliveryOption,
+      deliveryAreas: deliveryAreas.slice(0, 300),
       updatedAt: serverTimestamp()
     });
     document.getElementById('adminEditDishModal').classList.remove('open');
@@ -1897,7 +2096,7 @@ async function syncUserProfile(user) {
 
 async function initAuthPortal() {
   try {
-    const cfg = await fetch('./firebase-applet-config.json').then((r) => r.json());
+    const cfg = await fetch('./firebase-applet-config.json', { cache: 'no-store' }).then((r) => r.json());
     const app = initializeApp(cfg);
     db = getFirestore(app, cfg.firestoreDatabaseId);
     auth = getAuth(app);
@@ -1927,9 +2126,13 @@ async function initAuthPortal() {
           }
         }
         adminNavBtn?.classList.toggle('visible', isAdminUser);
-        if (isAdminUser && document.getElementById('adminAuthModal')?.classList.contains('open')) {
-          document.getElementById('adminAuthModal').classList.remove('open');
-          openAdminConsole();
+        if (document.getElementById('adminAuthModal')?.classList.contains('open')) {
+          if (isAdminUser) {
+            document.getElementById('adminAuthModal').classList.remove('open');
+            openAdminConsole();
+          } else {
+            openAdminAuthModal();
+          }
         }
         await fetchChefProfile(user.uid);
         if (isAdminUser && window.location.hash === '#admin' && !adminOpen) {

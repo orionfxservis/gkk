@@ -141,11 +141,46 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red-brig
 .tag.approved,.tag.accepted,.tag.delivered{background:rgba(46,204,113,0.2);color:#9fffc2;border-color:rgba(46,204,113,0.5)}
 .tag.preparing,.tag.ready{background:rgba(59,130,246,0.22);color:#b7d5ff;border-color:rgba(59,130,246,0.5)}
 .tag.rejected,.tag.suspended,.tag.cancelled{background:rgba(229,9,20,0.24);color:#ff9ba1;border-color:rgba(229,9,20,0.55)}
-.tag.daily,.tag.frozen,.tag.special{position:absolute;top:10px;inset-inline-start:10px;background:rgba(12,2,3,0.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-color:rgba(255,255,255,0.24)}
+.tag.inactive{background:rgba(148,163,184,0.2);color:#d7dee6;border-color:rgba(148,163,184,0.45)}
+.tag.daily,.tag.frozen,.tag.special,.tag.breakfast,.tag.lunch,.tag.dinner,.tag.snacks,.tag.desserts,.tag.drinks,.tag.other{position:absolute;top:10px;inset-inline-start:10px;background:rgba(12,2,3,0.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-color:rgba(255,255,255,0.24)}
+.serving-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#ffe6b5;font-weight:700;margin-top:2px}
+.dish-specs{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.76rem;color:var(--muted);margin-top:2px}
+.dish-actions{display:flex;gap:6px;align-items:center}
+
+/* 12-field dish upload & day checkboxes */
+.upload-box{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;border:1.5px dashed rgba(245,185,66,0.45);background:rgba(0,0,0,0.32);margin-top:4px}
+.upload-preview{width:76px;height:62px;border-radius:10px;object-fit:cover;border:1px solid rgba(255,255,255,0.2);flex-shrink:0;background:#1a0406}
+.upload-meta{flex:1;min-width:0;display:grid;gap:5px}
+.upload-meta small{color:var(--muted);font-size:.75rem;line-height:1.3}
+.upload-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.file-label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(229,9,20,0.85);border:1px solid rgba(255,110,118,0.65);color:#fff;font-size:.78rem;font-weight:700;cursor:pointer}
+.file-label:hover{background:var(--red-bright)}
+.preset-details{margin-top:8px}
+.preset-details summary{cursor:pointer;color:#ffe6b5;font-size:.78rem;font-weight:700;user-select:none}
+.day-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;margin-top:5px}
+.day-check{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,0.36);border:1px solid rgba(255,255,255,0.16);font-size:.8rem;color:#fff;cursor:pointer;user-select:none}
+.day-check input{width:auto;min-height:auto;margin:0;accent-color:#e50914}
+.form-step-num{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(229,9,20,0.85);color:#fff;font-size:.68rem;font-weight:800;margin-inline-end:5px}
+.rule-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,185,66,0.12);border:1px solid rgba(245,185,66,0.35);color:#ffe8ad;font-size:.78rem;line-height:1.45}
+
+/* Dish detail & checkout summary */
+.detail-hero{width:100%;aspect-ratio:16/10;border-radius:14px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,0.16);margin-bottom:10px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.detail-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 10px}
+.detail-box small{display:block;color:var(--muted);font-size:.72rem}
+.detail-box strong{font-size:.86rem;color:#fff}
+.detail-full{grid-column:1/-1}
+.fulfill-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.fulfill-opt{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.36);color:#fff;font-size:.82rem;font-weight:700;cursor:pointer}
+.fulfill-opt.active{background:rgba(229,9,20,0.28);border-color:var(--red-bright)}
+.fulfill-opt input{display:none}
+.checkout-summary{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,0.4);border:1px solid rgba(245,185,66,0.3);display:grid;gap:5px;font-size:.86rem}
+.checkout-line{display:flex;justify-content:space-between;align-items:center;color:var(--muted)}
+.checkout-line.total{border-top:1px solid rgba(255,255,255,0.14);padding-top:6px;margin-top:2px;color:#fff;font-weight:800;font-size:.98rem}
 
 /* Image picker */
-.img-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:6px}
-.img-opt{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#180406;padding:0}
+.img-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px;margin-top:6px}
+.img-opt{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#180406;padding:0}
 .img-opt img{width:100%;height:100%;object-fit:cover;display:block}
 .img-opt.selected{border-color:var(--red-bright);box-shadow:0 0 0 2px rgba(229,9,20,0.4)}
 
@@ -363,6 +398,12 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
             <button type="button" class="chip" data-cat="daily" data-t="Daily|روزانہ">Daily</button>
             <button type="button" class="chip" data-cat="frozen" data-t="Frozen|فروزن">Frozen</button>
             <button type="button" class="chip" data-cat="special" data-t="Special|خصوصی">Special</button>
+            <button type="button" class="chip" data-cat="breakfast" data-t="Breakfast|ناشتہ">Breakfast</button>
+            <button type="button" class="chip" data-cat="lunch" data-t="Lunch|دوپہر">Lunch</button>
+            <button type="button" class="chip" data-cat="dinner" data-t="Dinner|رات کا کھانا">Dinner</button>
+            <button type="button" class="chip" data-cat="snacks" data-t="Snacks|اسنیکس">Snacks</button>
+            <button type="button" class="chip" data-cat="desserts" data-t="Desserts|میٹھا">Desserts</button>
+            <button type="button" class="chip" data-cat="drinks" data-t="Drinks|مشروبات">Drinks</button>
             <button type="button" class="chip" id="areaOnlyToggle" data-t="My Area Only|صرف میرا علاقہ">My Area Only</button>
           </div>
           <div id="menuGrid" class="grid"></div>
@@ -486,7 +527,18 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
   </div>
 </div>
 
-<!-- ORDER MODAL -->
+<!-- DISH DETAIL MODAL -->
+<div class="modal-backdrop" id="dishDetailModal" role="dialog" aria-modal="true" aria-labelledby="dishDetailTitle">
+  <div class="modal" style="max-width:460px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
+      <h2 id="dishDetailTitle">Dish</h2>
+      <button type="button" class="btn alt sm" id="closeDishDetailBtn" aria-label="Close">✕</button>
+    </div>
+    <div id="dishDetailBody"></div>
+  </div>
+</div>
+
+<!-- ORDER MODAL (SEPARATE DELIVERY CHARGES AT CHECKOUT) -->
 <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderHeading">
   <div class="modal">
     <h2 id="orderHeading" data-t="Place Order|آرڈر کریں">Place Order</h2>
@@ -498,9 +550,27 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
           <input id="orderQty" type="number" min="1" max="50" value="1" required>
         </div>
         <div class="field">
-          <label data-t="Total (PKR)|کل رقم (روپے)">Total (PKR)</label>
-          <input id="orderTotal" type="text" readonly>
+          <label data-t="Serving Size|سرونگ سائز">Serving Size</label>
+          <input id="orderServing" type="text" readonly>
         </div>
+      </div>
+      <div class="field">
+        <label data-t="Delivery Method|ترسیل کا طریقہ">Delivery Method</label>
+        <div class="fulfill-row" id="orderFulfillRow">
+          <label class="fulfill-opt active" id="optDelivery">
+            <input type="radio" name="fulfillment" value="delivery" checked>
+            <span data-t="Home Delivery (+Rs 150)|ہوم ڈیلیوری (+150)">Home Delivery (+Rs 150)</span>
+          </label>
+          <label class="fulfill-opt" id="optPickup">
+            <input type="radio" name="fulfillment" value="pickup">
+            <span data-t="Customer Pickup (Rs 0)|کسٹمر پک اپ (0)">Customer Pickup (Rs 0)</span>
+          </label>
+        </div>
+      </div>
+      <div class="checkout-summary" id="checkoutSummary">
+        <div class="checkout-line"><span data-t="Dish Subtotal|کھانے کی قیمت">Dish Subtotal</span><strong id="chkSubtotal">Rs 0</strong></div>
+        <div class="checkout-line"><span data-t="Delivery Charges|ڈیلیوری چارجز">Delivery Charges</span><strong id="chkDelivery">Rs 150</strong></div>
+        <div class="checkout-line total"><span data-t="Total Payable|کل قابلِ ادائیگی">Total Payable</span><strong id="chkTotal">Rs 0</strong></div>
       </div>
       <div class="field">
         <label for="orderName" data-t="Your Name|آپ کا نام">Your Name</label>
@@ -510,7 +580,7 @@ body.onboarding .app{padding-bottom:20px;display:flex;align-items:center;justify
         <label for="orderPhone" data-t="Phone / WhatsApp|فون / واٹس ایپ">Phone / WhatsApp</label>
         <input id="orderPhone" type="tel" pattern="[0-9+\-\s()]{7,20}" maxlength="20" placeholder="0300-1234567" required>
       </div>
-      <div class="field">
+      <div class="field" id="orderAddressField">
         <label for="orderAddress" data-t="Delivery Address (Karachi)|ڈیلیوری پتہ (کراچی)">Delivery Address (Karachi)</label>
         <textarea id="orderAddress" rows="2" minlength="5" maxlength="250" required></textarea>
       </div>
@@ -640,9 +710,28 @@ const DISH_IMAGES = [
   '/images/potato_chips.jpg'
 ];
 
+const FOOD_CATEGORIES = [
+  ['daily', 'Daily Menu', 'روزانہ مینو'],
+  ['frozen', 'Frozen Food', 'فروزن فوڈ'],
+  ['special', 'Special Occasion', 'خصوصی مواقع'],
+  ['breakfast', 'Breakfast', 'ناشتہ'],
+  ['lunch', 'Lunch', 'دوپہر کا کھانا'],
+  ['dinner', 'Dinner', 'رات کا کھانا'],
+  ['snacks', 'Snacks', 'اسنیکس'],
+  ['desserts', 'Desserts & Sweets', 'میٹھا'],
+  ['drinks', 'Drinks', 'مشروبات'],
+  ['other', 'Other', 'دیگر']
+];
+const SERVING_SIZES = ['Single', 'Double', 'Family Pack', 'Per Kg', 'Per Pack', 'Other'];
+const PREP_TIMES = ['15 - 30 Minutes', '30 - 60 Minutes', '1 - 2 Hours', 'Advance Order Required'];
+const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const DELIVERY_OPTIONS = ['Home Delivery', 'Customer Pickup', 'Both'];
+const DELIVERY_FEE_PKR = 150;
+
 const PHONE_RE = /^[0-9+\-\s()]{7,20}$/;
 const IMG_RE = /^\/images\/[a-zA-Z0-9_%\-\s]+\.jpg$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const DATA_IMG_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 
 const OperationType = {
   CREATE: 'create',
@@ -664,10 +753,14 @@ let activeCat = 'all';
 let areaOnly = false;
 let publicDishes = [];
 let publicChefs = [];
+let myDishesCache = [];
 let selectedDish = null;
+let orderFulfillment = 'delivery';
 let myChef = null;
 let myChefPrivate = null;
 let selectedDishImage = DISH_IMAGES[0];
+let uploadedPhotoData = '';
+let editingChefDishId = null;
 let toastTimer = null;
 let myOrdersCache = [];
 let reviewTarget = null;
@@ -687,6 +780,64 @@ const $$ = (s) => document.querySelectorAll(s);
 const pick = (s) => s.split('|')[+ur];
 const todayIso = () => new Date().toISOString().slice(0, 10);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dishPhotoSrc = (d) => (d?.photoData && DATA_IMG_RE.test(d.photoData)) ? d.photoData : (d?.imageKey || DISH_IMAGES[0]);
+const dishApproval = (d) => d?.approvalStatus || 'approved';
+const catLabel = (k) => {
+  const row = FOOD_CATEGORIES.find((x) => x[0] === k);
+  return row ? (ur ? row[2] : row[1]) : (k || 'daily');
+};
+const formatDaysShort = (days) => {
+  if (!Array.isArray(days) || !days.length) return '';
+  if (days.length === 7) return pick('All Days|روزانہ');
+  return days.map((x) => String(x).slice(0, 3)).join(', ');
+};
+
+function compressDishPhoto(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !['image/jpeg', 'image/png'].includes(file.type)) {
+      reject(new Error('Please select a JPG or PNG image.'));
+      return;
+    }
+    if (file.size > 12 * 1024 * 1024) {
+      reject(new Error('Image is too large (max 12 MB).'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read file.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file.'));
+      img.onload = () => {
+        const maxW = 480;
+        const maxH = 360;
+        let w = img.width;
+        let h = img.height;
+        const scale = Math.min(1, maxW / w, maxH / h);
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#1a0406';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        let dataUrl = '';
+        for (const q of [0.7, 0.56, 0.42, 0.3]) {
+          dataUrl = canvas.toDataURL('image/jpeg', q);
+          if (dataUrl.length <= 130000) break;
+        }
+        if (dataUrl.length > 138000) {
+          reject(new Error('Could not compress photo enough. Try another photo.'));
+          return;
+        }
+        resolve(dataUrl);
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 function toast(msg, ms = 3600) {
   const t = $('#toast');
@@ -904,24 +1055,93 @@ async function loadPublicMenu() {
 }
 
 function dishCardHtml(d) {
+  const days = formatDaysShort(d.availableDays);
+  const serving = d.servingSize || 'Single';
   return `<article class="dish-card">
-    <div class="dish-img">
-      <img src="${esc(d.imageKey)}" alt="${esc(d.title)}" loading="lazy">
-      <span class="tag ${esc(d.category)}">${esc(d.category)}</span>
+    <div class="dish-img" data-detail-id="${esc(d.id)}" style="cursor:pointer">
+      <img src="${esc(dishPhotoSrc(d))}" alt="${esc(d.title)}" loading="lazy">
+      <span class="tag ${esc(d.category)}">${esc(catLabel(d.category))}</span>
     </div>
     <div class="dish-body">
       <div class="dish-head">
         <h3>${esc(d.title)}</h3>
         <span class="price">Rs ${esc(d.price)}</span>
       </div>
+      <div class="serving-line">
+        <span>${esc(pick('Serving: |سرونگ: '))}${esc(serving)}</span>
+        ${d.prepTime ? `<span style="color:var(--muted);font-weight:600">${esc(d.prepTime)}</span>` : ''}
+      </div>
       <div class="meta">${esc(d.kitchenName)} • ${esc(d.area)}, Karachi</div>
-      <p class="muted" style="font-size:.82rem">${esc(d.description || '')}</p>
+      <p class="muted" style="font-size:.8rem">${esc(d.description || '')}</p>
+      <div class="dish-specs">
+        ${days ? `<span>📅 ${esc(days)}</span>` : ''}
+        ${d.deliveryOption ? `<span>🛵 ${esc(d.deliveryOption)}</span>` : ''}
+      </div>
       <div class="dish-foot">
-        <span class="meta">${esc(d.postingDate || '')}</span>
+        <button type="button" class="btn alt sm" data-detail-id="${esc(d.id)}">${pick('Details|تفصیل')}</button>
         <button type="button" class="btn sm" data-order-id="${esc(d.id)}">${pick('Order|آرڈر')}</button>
       </div>
     </div>
   </article>`;
+}
+
+function openDishDetailModal(dish) {
+  const chef = publicChefs.find((c) => c.id === dish.chefId);
+  const days = Array.isArray(dish.availableDays) && dish.availableDays.length
+    ? dish.availableDays.join(', ')
+    : pick('Daily|روزانہ');
+  $('#dishDetailTitle').textContent = dish.title;
+  $('#dishDetailBody').innerHTML = `
+    <img class="detail-hero" src="${esc(dishPhotoSrc(dish))}" alt="${esc(dish.title)}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <strong style="color:#ff858c;font-size:1.2rem">Rs ${esc(dish.price)}</strong>
+      <span class="tag approved">${esc(dish.servingSize || 'Single')}</span>
+    </div>
+    <p class="muted" style="margin-top:8px;font-size:.86rem">${esc(dish.description || pick('Freshly prepared homemade dish.|تازہ گھر میں تیار کردہ ڈش۔'))}</p>
+    <div class="detail-grid">
+      <div class="detail-box">
+        <small>${pick('Category|قسم')}</small>
+        <strong>${esc(catLabel(dish.category))}</strong>
+      </div>
+      <div class="detail-box">
+        <small>${pick('Preparation Time|تیاری کا وقت')}</small>
+        <strong>${esc(dish.prepTime || '30 - 60 Minutes')}</strong>
+      </div>
+      <div class="detail-box detail-full">
+        <small>${pick('Ingredients|اجزاء')}</small>
+        <strong>${esc(dish.ingredients || pick('Fresh homemade ingredients|تازہ گھریلو اجزاء'))}</strong>
+      </div>
+      <div class="detail-box detail-full">
+        <small>${pick('Available Days|دستیاب دن')}</small>
+        <strong>${esc(days)}</strong>
+      </div>
+      <div class="detail-box">
+        <small>${pick('Delivery Option|ترسیل')}</small>
+        <strong>${esc(dish.deliveryOption || 'Both')}</strong>
+      </div>
+      <div class="detail-box">
+        <small>${pick('Daily Qty|روزانہ تعداد')}</small>
+        <strong>${esc(dish.dailyQty || 10)}</strong>
+      </div>
+      <div class="detail-box detail-full">
+        <small>${pick('Delivery Areas|ڈیلیوری علاقے')}</small>
+        <strong>${esc(dish.deliveryAreas || (dish.area + ', Karachi'))}</strong>
+      </div>
+      <div class="detail-box detail-full">
+        <small>${pick('Home Chef Profile|ہوم شیف پروفائل')}</small>
+        <strong>${esc(dish.kitchenName)} • ${esc(dish.area)}, Karachi</strong>
+        ${chef?.bio ? `<div class="muted" style="font-size:.78rem;margin-top:2px">${esc(chef.bio)}</div>` : ''}
+        ${chef?.specialties ? `<div class="meta" style="margin-top:2px">${esc(chef.specialties)}</div>` : ''}
+      </div>
+    </div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn full" id="detailOrderBtn">${pick('Order Now|ابھی آرڈر کریں')} — Rs ${esc(dish.price)}</button>
+    </div>`;
+  $('#detailOrderBtn').onclick = () => {
+    $('#dishDetailModal').classList.remove('open');
+    openOrderModal(dish);
+  };
+  $('#dishDetailModal').classList.add('open');
 }
 
 function renderMenuGrid() {
@@ -999,21 +1219,55 @@ function renderMenuGrid() {
   }
 }
 
-// Order Modal
+// Order Modal (with separate delivery charges & pickup option)
+function updateCheckoutSummary() {
+  if (!selectedDish) return;
+  const q = Math.max(1, Math.min(50, parseInt($('#orderQty').value, 10) || 1));
+  const unit = Number(selectedDish.price) || 0;
+  const subtotal = unit * q;
+  const deliveryFee = orderFulfillment === 'delivery' ? DELIVERY_FEE_PKR : 0;
+  const total = subtotal + deliveryFee;
+  $('#chkSubtotal').textContent = `Rs ${subtotal}`;
+  $('#chkDelivery').textContent = orderFulfillment === 'delivery'
+    ? `Rs ${deliveryFee}`
+    : pick('Rs 0 (Pickup)|0 روپے (پک اپ)');
+  $('#chkTotal').textContent = `Rs ${total}`;
+  const isDelivery = orderFulfillment === 'delivery';
+  $('#orderAddressField').classList.toggle('hidden', !isDelivery);
+  $('#orderAddress').required = isDelivery;
+  $('#optDelivery').classList.toggle('active', isDelivery);
+  $('#optPickup').classList.toggle('active', !isDelivery);
+}
+
 function openOrderModal(dish) {
   if (!currentUser) {
     toast(pick('Please sign in with Google or Facebook to place an order.|آرڈر کرنے کے لیے گوگل یا فیس بک سے سائن ان کریں۔'));
     switchTab('orders');
     return;
   }
+  if (!dish.available || dishApproval(dish) !== 'approved') {
+    toast(pick('This dish is currently unavailable.|یہ ڈش فی الحال دستیاب نہیں ہے۔'));
+    return;
+  }
   selectedDish = dish;
+  const opt = dish.deliveryOption || 'Both';
+  const allowDelivery = opt === 'Home Delivery' || opt === 'Both';
+  const allowPickup = opt === 'Customer Pickup' || opt === 'Both';
+  $('#optDelivery').classList.toggle('hidden', !allowDelivery);
+  $('#optPickup').classList.toggle('hidden', !allowPickup);
+  orderFulfillment = allowDelivery ? 'delivery' : 'pickup';
+  const radio = document.querySelector(`input[name="fulfillment"][value="${orderFulfillment}"]`);
+  if (radio) radio.checked = true;
+
   $('#orderDishSummary').textContent = `${dish.title} — ${dish.kitchenName} (${dish.area}, Karachi) • Rs ${dish.price}`;
   $('#orderQty').value = '1';
-  $('#orderTotal').value = `Rs ${dish.price}`;
+  $('#orderQty').max = String(Math.max(1, Math.min(50, Number(dish.dailyQty) || 50)));
+  $('#orderServing').value = dish.servingSize || 'Single';
   $('#orderName').value = currentUser.displayName || '';
   $('#orderPhone').value = localStorage.getItem('gkk_last_phone') || '';
   $('#orderAddress').value = localStorage.getItem('gkk_last_addr') || '';
   $('#orderNotes').value = '';
+  updateCheckoutSummary();
   $('#orderModal').classList.add('open');
 }
 
@@ -1023,19 +1277,21 @@ async function submitOrder(e) {
   const qty = parseInt($('#orderQty').value, 10);
   const name = $('#orderName').value.trim();
   const phone = $('#orderPhone').value.trim();
-  const address = $('#orderAddress').value.trim();
+  const rawAddr = $('#orderAddress').value.trim();
+  const address = orderFulfillment === 'pickup' ? 'Customer Pickup' : rawAddr;
   const notes = $('#orderNotes').value.trim();
 
-  if (!(qty >= 1 && qty <= 50) || name.length < 2 || !PHONE_RE.test(phone) || address.length < 5) {
+  if (!(qty >= 1 && qty <= 50) || name.length < 2 || !PHONE_RE.test(phone) || (orderFulfillment === 'delivery' && address.length < 5)) {
     toast(pick('Please fill all required fields accurately.|براہ کرم تمام فیلڈز درست پُر کریں۔'));
     return;
   }
 
   localStorage.setItem('gkk_last_phone', phone);
-  localStorage.setItem('gkk_last_addr', address);
+  if (orderFulfillment === 'delivery') localStorage.setItem('gkk_last_addr', address);
 
   const unitPrice = Number(selectedDish.price);
-  const totalPrice = unitPrice * qty;
+  const deliveryFee = orderFulfillment === 'delivery' ? DELIVERY_FEE_PKR : 0;
+  const totalPrice = unitPrice * qty + deliveryFee;
   const payload = {
     customerId: currentUser.uid,
     customerName: name.slice(0, 80),
@@ -1046,6 +1302,9 @@ async function submitOrder(e) {
     dishTitle: selectedDish.title.slice(0, 80),
     unitPrice,
     quantity: qty,
+    deliveryFee,
+    fulfillmentType: orderFulfillment,
+    servingSize: String(selectedDish.servingSize || 'Single').slice(0, 40),
     totalPrice,
     city: 'Karachi',
     area: selectedDish.area.slice(0, 60),
@@ -1101,23 +1360,29 @@ async function loadMyOrders() {
       listEl.innerHTML = `<div class="card empty">${pick('No orders yet. Browse the menu to place your first order!|ابھی کوئی آرڈر نہیں ہے۔ مینو سے اپنا پہلا آرڈر دیں۔')}</div>`;
       return;
     }
-    listEl.innerHTML = items.map((o) => `
+    listEl.innerHTML = items.map((o) => {
+      const fee = Number(o.deliveryFee || 0);
+      const isPickup = o.fulfillmentType === 'pickup';
+      const sub = Number(o.unitPrice || 0) * Number(o.quantity || 1);
+      return `
       <div class="card">
         <div class="list-top">
           <div>
             <h3>${esc(o.dishTitle)} × ${esc(o.quantity)}</h3>
-            <div class="meta">${esc(o.kitchenName)} • ${esc(o.area)}, Karachi</div>
+            <div class="meta">${esc(o.kitchenName)} • ${esc(o.area)}, Karachi${o.servingSize ? ' • ' + esc(o.servingSize) : ''}</div>
           </div>
           <span class="tag ${esc(o.status)}">${esc(o.status)}</span>
         </div>
-        <div class="muted" style="margin-top:8px">Rs ${esc(o.totalPrice)} • ${esc(o.deliveryAddress)}</div>
-        ${o.notes ? `<div class="meta">${esc(o.notes)}</div>` : ''}
+        <div class="muted" style="margin-top:8px">
+          ${pick('Subtotal: |کھانا: ')}Rs ${esc(sub)} • ${isPickup ? pick('Pickup (Rs 0)|پک اپ (0)') : `${pick('Delivery: |ڈیلیوری: ')}Rs ${esc(fee)}`} • <strong>${pick('Total: |کل: ')}Rs ${esc(o.totalPrice)}</strong>
+        </div>
+        <div class="meta">${esc(o.deliveryAddress)}${o.notes ? ' — ' + esc(o.notes) : ''}</div>
         <div class="actions" style="margin-top:10px">
           ${o.status === 'pending' ? `<button type="button" class="btn alt sm" data-cancel-order="${esc(o.id)}">${pick('Cancel Order|آرڈر منسوخ کریں')}</button>` : ''}
           ${o.status === 'delivered' ? `<button type="button" class="btn ok sm" data-review-order="${esc(o.id)}">${pick('Write Review|ریویو لکھیں')}</button>` : ''}
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, 'orders');
   }
@@ -1239,13 +1504,21 @@ async function renderChefView() {
       getDocs(query(collection(db, 'orders'), where('chefId', '==', currentUser.uid), limit(50)))
     ]);
     myDishes = dSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
+    myDishesCache = myDishes;
     myChefOrders = oSnap.docs.map((d) => ({ id: d.id, ...d.data() })).sort(byCreatedDesc);
   } catch (err) {
     handleFirestoreError(err, OperationType.LIST, 'dishes/orders');
   }
 
+  const editing = editingChefDishId ? myDishes.find((x) => x.id === editingChefDishId) : null;
+  if (editingChefDishId && !editing) editingChefDishId = null;
+  const activeImg = editing ? dishPhotoSrc(editing) : (uploadedPhotoData || selectedDishImage);
+  const selDays = editing && Array.isArray(editing.availableDays) && editing.availableDays.length
+    ? editing.availableDays
+    : WEEK_DAYS;
+
   const pickerHtml = DISH_IMAGES.map((src) =>
-    `<button type="button" class="img-opt${src === selectedDishImage ? ' selected' : ''}" data-pick-img="${esc(src)}"><img src="${esc(src)}" alt=""></button>`
+    `<button type="button" class="img-opt${!uploadedPhotoData && src === selectedDishImage ? ' selected' : ''}" data-pick-img="${esc(src)}"><img src="${esc(src)}" alt=""></button>`
   ).join('');
 
   content.innerHTML = `
@@ -1261,43 +1534,111 @@ async function renderChefView() {
       </div>
     </div>
 
-    <div class="card">
-      <h2>${pick('Post a Dish / Daily Menu|نئی ڈش پوسٹ کریں')}</h2>
+    <div class="card" id="chefDishFormCard">
+      <div class="list-top">
+        <div>
+          <h2>${editing ? pick('Edit Dish|ڈش میں ترمیم کریں') : pick('Add New Dish|نئی ڈش شامل کریں')}</h2>
+          <p class="muted">${pick('Complete the following 12 details to list your homemade dish.|اپنی گھریلو ڈش شامل کرنے کے لیے درج ذیل 12 تفصیلات پُر کریں۔')}</p>
+        </div>
+        ${editing ? `<button type="button" class="btn alt sm" id="cancelEditDishBtn">${pick('Cancel Edit|منسوخ')}</button>` : ''}
+      </div>
       <form id="newDishForm">
         <div class="row-2">
           <div class="field">
-            <label>${pick('Dish Title|ڈش کا نام')}</label>
-            <input name="title" minlength="2" maxlength="80" placeholder="Chicken Biryani" required>
+            <label><span class="form-step-num">1</span>${pick('Dish Name|ڈش کا نام')}</label>
+            <input name="title" minlength="2" maxlength="80" value="${esc(editing?.title || '')}" placeholder="e.g. Special Chicken Biryani" required>
           </div>
           <div class="field">
-            <label>${pick('Price (PKR)|قیمت (روپے)')}</label>
-            <input name="price" type="number" min="50" max="50000" required placeholder="450">
+            <label><span class="form-step-num">2</span>${pick('Food Category|فوڈ کیٹیگری')}</label>
+            <select name="category" required>
+              ${FOOD_CATEGORIES.map(([k, en, u]) => `<option value="${k}"${(editing?.category || 'daily') === k ? ' selected' : ''}>${esc(ur ? u : en)}</option>`).join('')}
+            </select>
           </div>
         </div>
+
+        <div class="field">
+          <label><span class="form-step-num">3</span>${pick('Dish Description|ڈش کی تفصیل')}</label>
+          <textarea name="description" rows="2" maxlength="400" placeholder="${esc(pick('Describe taste, spice level, and what is included...|ذائقہ، مرچ مسالحہ اور ساتھ دی جانے والی اشیاء لکھیں...'))}" required>${esc(editing?.description || '')}</textarea>
+        </div>
+
+        <div class="field">
+          <label><span class="form-step-num">4</span>${pick('Dish Photo (JPG or PNG)|ڈش کی تصویر (JPG یا PNG)')}</label>
+          <div class="upload-box">
+            <img id="dishPhotoPreview" class="upload-preview" src="${esc(activeImg)}" alt="Preview">
+            <div class="upload-meta">
+              <div class="upload-btns">
+                <label class="file-label" for="dishPhotoInput">${pick('Upload Photo|تصویر اپلوڈ کریں')}</label>
+                <input id="dishPhotoInput" type="file" accept="image/jpeg,image/png" style="display:none">
+                <button type="button" class="btn alt sm${uploadedPhotoData ? '' : ' hidden'}" id="clearPhotoBtn">${pick('Remove|ہٹائیں')}</button>
+              </div>
+              <small id="dishPhotoHint">${uploadedPhotoData ? pick('Custom photo ready for upload.|اپلوڈ کے لیے تصویر تیار ہے۔') : pick('JPG or PNG supported. Or pick a gallery photo below.|JPG یا PNG تصویر اپلوڈ کریں یا نیچے گیلری سے منتخب کریں۔')}</small>
+            </div>
+          </div>
+          <details class="preset-details">
+            <summary>${pick('Or choose a preset dish photo|یا پہلے سے موجود تصویر منتخب کریں')}</summary>
+            <div class="img-picker" id="imgPicker">${pickerHtml}</div>
+          </details>
+        </div>
+
         <div class="row-2">
           <div class="field">
-            <label>${pick('Category|قسم')}</label>
-            <select name="category">
-              <option value="daily">Daily Menu</option>
-              <option value="frozen">Frozen</option>
-              <option value="special">Special Occasion</option>
+            <label><span class="form-step-num">5</span>${pick('Serving Size|سرونگ سائز')}</label>
+            <select name="servingSize" required>
+              ${SERVING_SIZES.map((s) => `<option value="${esc(s)}"${(editing?.servingSize || 'Single') === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}
             </select>
           </div>
           <div class="field">
-            <label>${pick('Posting Date|تاریخ')}</label>
-            <input name="postingDate" type="date" value="${todayIso()}" required>
+            <label><span class="form-step-num">6</span>${pick('Preparation Time|تیاری کا وقت')}</label>
+            <select name="prepTime" required>
+              ${PREP_TIMES.map((p) => `<option value="${esc(p)}"${(editing?.prepTime || '30 - 60 Minutes') === p ? ' selected' : ''}>${esc(p)}</option>`).join('')}
+            </select>
           </div>
         </div>
+
         <div class="field">
-          <label>${pick('Description / Serving Note|تفصیل')}</label>
-          <textarea name="description" rows="2" maxlength="300" placeholder="Freshly cooked with raita, serves 1-2"></textarea>
+          <label><span class="form-step-num">7</span>${pick('Ingredients|اجزاء')}</label>
+          <textarea name="ingredients" rows="2" maxlength="400" placeholder="${esc(pick('e.g. Basmati rice, fresh chicken, yogurt, whole spices, mint...|مثلاً باسمتی چاول، چکن، دہی، مصالحہ جات، پودینہ...'))}" required>${esc(editing?.ingredients || '')}</textarea>
         </div>
+
         <div class="field">
-          <label>${pick('Choose Photo|تصویر منتخب کریں')}</label>
-          <div class="img-picker" id="imgPicker">${pickerHtml}</div>
+          <label><span class="form-step-num">8</span>${pick('Available Days (select days customers can order)|دستیاب دن منتخب کریں')}</label>
+          <div class="day-checks">
+            ${WEEK_DAYS.map((day) => `<label class="day-check"><input type="checkbox" name="availableDays" value="${day}"${selDays.includes(day) ? ' checked' : ''}><span>${day}</span></label>`).join('')}
+          </div>
         </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label><span class="form-step-num">9</span>${pick('Daily Available Quantity|روزانہ دستیاب تعداد')}</label>
+            <input name="dailyQty" type="number" min="1" max="500" value="${esc(editing?.dailyQty || 10)}" required placeholder="10">
+          </div>
+          <div class="field">
+            <label><span class="form-step-num">10</span>${pick('Price (PKR)|قیمت (روپے)')}</label>
+            <input name="price" type="number" min="50" max="50000" value="${esc(editing?.price || '')}" required placeholder="450">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label><span class="form-step-num">11</span>${pick('Delivery Availability|ڈیلیوری کی سہولت')}</label>
+            <select name="deliveryOption" required>
+              ${DELIVERY_OPTIONS.map((o) => `<option value="${esc(o)}"${(editing?.deliveryOption || 'Both') === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label><span class="form-step-num">12</span>${pick('Delivery Areas|ڈیلیوری علاقے')}</label>
+            <input name="deliveryAreas" minlength="2" maxlength="300" value="${esc(editing?.deliveryAreas || (myChef.area + ', Karachi'))}" placeholder="e.g. Gulshan, Johar, PECHS" required>
+          </div>
+        </div>
+
+        <div class="rule-note">
+          ${editing
+            ? pick('Updating your dish keeps your current approval status. Only approved dishes can be shown live to customers.|ڈش اپڈیٹ کرنے سے موجودہ اسٹیٹس برقرار رہتا ہے۔ صرف منظور شدہ ڈشز گاہکوں کو دکھائی جاتی ہیں۔')
+            : pick('Every new dish goes to the Admin for approval before appearing on the customer menu.|ہر نئی ڈش مینو پر دکھنے سے پہلے ایڈمن کی منظوری کے لیے بھیجی جاتی ہے۔')}
+        </div>
+
         <div style="margin-top:14px">
-          <button type="submit" class="btn full">${pick('Publish Dish|ڈش شائع کریں')}</button>
+          <button type="submit" class="btn full" id="dishSubmitBtn">${editing ? pick('Save Dish Changes|تبدیلیاں محفوظ کریں') : pick('Submit Dish for Approval|منظوری کے لیے ڈش جمع کریں')}</button>
         </div>
       </form>
     </div>
@@ -1312,25 +1653,63 @@ async function renderChefView() {
     <div class="card">
       <h2>${pick('My Menu Postings|میری ڈشز')} (${myDishes.length})</h2>
       <div style="margin-top:10px">
-        ${myDishes.length ? myDishes.map((d) => `
+        ${myDishes.length ? myDishes.map((d) => {
+          const appr = dishApproval(d);
+          const canToggle = appr === 'approved';
+          return `
           <div class="list-item">
-            <div class="list-top">
-              <div>
-                <strong>${esc(d.title)}</strong> — Rs ${esc(d.price)}
-                <div class="meta">${esc(d.category)} • ${esc(d.postingDate)} • ${d.available ? pick('Available|دستیاب') : pick('Hidden|چھپی ہوئی')}</div>
+            <div class="list-top" style="align-items:center">
+              <div style="display:flex;gap:10px;align-items:center;min-width:0;flex:1">
+                <img src="${esc(dishPhotoSrc(d))}" alt="${esc(d.title)}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0">
+                <div style="min-width:0">
+                  <strong>${esc(d.title)}</strong> — <span style="color:#ff858c;font-weight:800">Rs ${esc(d.price)}</span>
+                  <div class="meta">${esc(d.servingSize || 'Single')} • ${esc(catLabel(d.category))} • ${esc(d.prepTime || '')}</div>
+                  <div class="meta">${esc(formatDaysShort(d.availableDays))} • Qty: ${esc(d.dailyQty || '—')} • ${esc(d.deliveryOption || 'Both')}</div>
+                </div>
               </div>
-              <div class="actions">
-                <button type="button" class="btn alt sm" data-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? pick('Pause|روکیں') : pick('Show|دکھائیں')}</button>
-                <button type="button" class="btn sm" data-del-dish="${esc(d.id)}">${pick('Delete|حذف')}</button>
+              <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+                <span class="tag ${esc(appr)}">${appr === 'pending' ? pick('Pending|زیر التواء') : (appr === 'rejected' ? pick('Rejected|مسترد') : pick('Approved|منظور'))}</span>
+                <span class="tag ${d.available ? 'approved' : 'inactive'}">${d.available ? pick('Active|فعال') : pick('Inactive|بند')}</span>
               </div>
             </div>
-          </div>
-        `).join('') : `<p class="muted">${pick('Post your first dish above.|اوپر سے اپنی پہلی ڈش پوسٹ کریں۔')}</p>`}
+            <div class="actions">
+              <button type="button" class="btn alt sm" data-edit-chef-dish="${esc(d.id)}">${pick('Edit|ترمیم')}</button>
+              ${canToggle ? `<button type="button" class="btn ${d.available ? 'warn' : 'ok'} sm" data-toggle-dish="${esc(d.id)}" data-avail="${d.available ? '1' : '0'}">${d.available ? pick('Deactivate|بند کریں') : pick('Activate|فعال کریں')}</button>` : ''}
+              <button type="button" class="btn sm" data-del-dish="${esc(d.id)}">${pick('Delete|حذف')}</button>
+            </div>
+          </div>`;
+        }).join('') : `<p class="muted">${pick('Add your first dish above.|اوپر سے اپنی پہلی ڈش شامل کریں۔')}</p>`}
       </div>
     </div>
   `;
   $('#signOutBtn')?.addEventListener('click', doSignOut);
   $('#newDishForm').onsubmit = submitNewDish;
+  $('#cancelEditDishBtn')?.addEventListener('click', () => {
+    editingChefDishId = null;
+    uploadedPhotoData = '';
+    renderChefView();
+  });
+  $('#dishPhotoInput')?.addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      uploadedPhotoData = await compressDishPhoto(file);
+      $('#dishPhotoPreview').src = uploadedPhotoData;
+      $('#dishPhotoHint').textContent = pick('Custom photo ready for upload.|اپلوڈ کے لیے تصویر تیار ہے۔');
+      $('#clearPhotoBtn')?.classList.remove('hidden');
+      $$('.img-opt').forEach((b) => b.classList.remove('selected'));
+    } catch (err) {
+      toast(err.message || pick('Could not load image.|تصویر لوڈ نہیں ہو سکی۔'));
+      e.target.value = '';
+    }
+  });
+  $('#clearPhotoBtn')?.addEventListener('click', () => {
+    uploadedPhotoData = '';
+    $('#dishPhotoInput').value = '';
+    $('#dishPhotoPreview').src = selectedDishImage;
+    $('#dishPhotoHint').textContent = pick('JPG or PNG supported. Or pick a gallery photo below.|JPG یا PNG تصویر اپلوڈ کریں یا نیچے گیلری سے منتخب کریں۔');
+    $('#clearPhotoBtn')?.classList.add('hidden');
+  });
 }
 
 function chefOrderHtml(o) {
@@ -1406,38 +1785,85 @@ async function submitNewDish(e) {
   if (!currentUser || !myChef || myChef.status !== 'approved') return;
   const f = new FormData(e.target);
   const title = String(f.get('title') || '').trim();
-  const price = Number(f.get('price'));
   const category = String(f.get('category') || 'daily');
-  const postingDate = String(f.get('postingDate') || todayIso());
   const description = String(f.get('description') || '').trim();
+  const servingSize = String(f.get('servingSize') || 'Single');
+  const prepTime = String(f.get('prepTime') || '30 - 60 Minutes');
+  const ingredients = String(f.get('ingredients') || '').trim();
+  const availableDays = f.getAll('availableDays').map(String).filter((d) => WEEK_DAYS.includes(d));
+  const dailyQty = parseInt(String(f.get('dailyQty') || '10'), 10);
+  const price = Number(f.get('price'));
+  const deliveryOption = String(f.get('deliveryOption') || 'Both');
+  const deliveryAreas = String(f.get('deliveryAreas') || '').trim();
+  const postingDate = todayIso();
 
-  if (title.length < 2 || !(price >= 50 && price <= 50000) || !DATE_RE.test(postingDate) || !IMG_RE.test(selectedDishImage)) {
-    toast(pick('Please check dish title, price, and date.|ڈش کا نام، قیمت اور تاریخ چیک کریں۔'));
+  if (title.length < 2 || description.length < 2 || !(price >= 50 && price <= 50000) || !(dailyQty >= 1 && dailyQty <= 500) || !availableDays.length || deliveryAreas.length < 2) {
+    toast(pick('Please complete all 12 fields (pick at least 1 available day).|براہ کرم تمام 12 تفصیلات پُر کریں اور کم از کم 1 دن منتخب کریں۔'));
     return;
   }
 
+  const editing = editingChefDishId ? myDishesCache.find((x) => x.id === editingChefDishId) : null;
+  const photoData = uploadedPhotoData || (editing?.photoData || '');
+  const imageKey = IMG_RE.test(selectedDishImage) ? selectedDishImage : (editing?.imageKey || DISH_IMAGES[0]);
+  const submitBtn = $('#dishSubmitBtn');
+  if (submitBtn) submitBtn.disabled = true;
+
   try {
-    await addDoc(collection(db, 'dishes'), {
-      chefId: currentUser.uid,
-      kitchenName: myChef.kitchenName.slice(0, 80),
-      chefStatus: 'approved',
-      city: 'Karachi',
-      area: myChef.area.slice(0, 60),
-      title: title.slice(0, 80),
-      description: description.slice(0, 300),
-      price,
-      category,
-      imageKey: selectedDishImage,
-      available: true,
-      postingDate,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp()
-    });
-    toast(pick('Dish published to Karachi menu!|ڈش مینو میں شامل ہو گئی۔'));
+    if (editing) {
+      await updateDoc(doc(db, 'dishes', editing.id), {
+        title: title.slice(0, 80),
+        category,
+        description: description.slice(0, 400),
+        imageKey,
+        photoData,
+        servingSize,
+        prepTime,
+        ingredients: ingredients.slice(0, 400),
+        availableDays,
+        dailyQty,
+        price,
+        deliveryOption,
+        deliveryAreas: deliveryAreas.slice(0, 300),
+        postingDate,
+        updatedAt: serverTimestamp()
+      });
+      toast(pick('Dish updated!|ڈش اپڈیٹ ہو گئی۔'));
+    } else {
+      await addDoc(collection(db, 'dishes'), {
+        chefId: currentUser.uid,
+        kitchenName: myChef.kitchenName.slice(0, 80),
+        chefStatus: 'approved',
+        approvalStatus: 'pending',
+        city: 'Karachi',
+        area: myChef.area.slice(0, 60),
+        title: title.slice(0, 80),
+        description: description.slice(0, 400),
+        price,
+        category,
+        imageKey,
+        photoData,
+        servingSize,
+        prepTime,
+        ingredients: ingredients.slice(0, 400),
+        availableDays,
+        dailyQty,
+        deliveryOption,
+        deliveryAreas: deliveryAreas.slice(0, 300),
+        available: false,
+        postingDate,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      toast(pick('Dish submitted for Admin approval!|آپ کی ڈش ایڈمن کی منظوری کے لیے جمع کر دی گئی۔'));
+    }
+    editingChefDishId = null;
+    uploadedPhotoData = '';
     await renderChefView();
     await loadPublicMenu();
   } catch (err) {
-    handleFirestoreError(err, OperationType.CREATE, 'dishes');
+    handleFirestoreError(err, editing ? OperationType.UPDATE : OperationType.CREATE, 'dishes');
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 }
 
@@ -1543,6 +1969,13 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  const detailBtn = e.target.closest('[data-detail-id]');
+  if (detailBtn) {
+    const dish = publicDishes.find((d) => d.id === detailBtn.dataset.detailId);
+    if (dish) openDishDetailModal(dish);
+    return;
+  }
+
   const orderBtn = e.target.closest('[data-order-id]');
   if (orderBtn) {
     const dish = publicDishes.find((d) => d.id === orderBtn.dataset.orderId);
@@ -1550,9 +1983,26 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  const editChefDish = e.target.closest('[data-edit-chef-dish]');
+  if (editChefDish) {
+    const d = myDishesCache.find((x) => x.id === editChefDish.dataset.editChefDish);
+    if (d) {
+      editingChefDishId = d.id;
+      selectedDishImage = d.imageKey || DISH_IMAGES[0];
+      uploadedPhotoData = d.photoData || '';
+      await renderChefView();
+      $('#chefDishFormCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return;
+  }
+
   const pickImg = e.target.closest('[data-pick-img]');
   if (pickImg) {
     selectedDishImage = pickImg.dataset.pickImg;
+    uploadedPhotoData = '';
+    const preview = $('#dishPhotoPreview');
+    if (preview) preview.src = selectedDishImage;
+    $('#clearPhotoBtn')?.classList.add('hidden');
     $$('.img-opt').forEach((b) => b.classList.toggle('selected', b === pickImg));
     return;
   }
@@ -1665,12 +2115,15 @@ $('#areaOnlyToggle').onclick = () => {
   renderMenuGrid();
 };
 $('#refreshOrdersBtn').onclick = loadMyOrders;
+$('#closeDishDetailBtn').onclick = () => $('#dishDetailModal').classList.remove('open');
 $('#closeOrderBtn').onclick = () => $('#orderModal').classList.remove('open');
-$('#orderQty').oninput = () => {
-  if (!selectedDish) return;
-  const q = Math.max(1, Math.min(50, parseInt($('#orderQty').value, 10) || 1));
-  $('#orderTotal').value = `Rs ${selectedDish.price * q}`;
-};
+$('#orderQty').oninput = updateCheckoutSummary;
+document.querySelectorAll('input[name="fulfillment"]').forEach((r) => {
+  r.addEventListener('change', (e) => {
+    orderFulfillment = e.target.value === 'pickup' ? 'pickup' : 'delivery';
+    updateCheckoutSummary();
+  });
+});
 $('#orderForm').onsubmit = submitOrder;
 $('#contactForm').onsubmit = (e) => {
   e.preventDefault();

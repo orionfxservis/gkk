@@ -73,26 +73,39 @@ service cloud.firestore {
 
     function isValidDish(data) {
       return data.keys().hasAll(['chefId', 'kitchenName', 'chefStatus', 'city', 'area', 'title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'createdAt', 'updatedAt']) &&
-        data.keys().hasOnly(['chefId', 'kitchenName', 'chefStatus', 'city', 'area', 'title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['chefId', 'kitchenName', 'chefStatus', 'approvalStatus', 'city', 'area', 'title', 'description', 'price', 'category', 'imageKey', 'photoData', 'servingSize', 'prepTime', 'ingredients', 'availableDays', 'dailyQty', 'deliveryOption', 'deliveryAreas', 'available', 'postingDate', 'createdAt', 'updatedAt']) &&
         isValidId(data.chefId) &&
         data.kitchenName is string && data.kitchenName.size() >= 2 && data.kitchenName.size() <= 80 &&
         data.chefStatus in ['pending', 'approved', 'rejected', 'suspended'] &&
+        (!('approvalStatus' in data) || data.approvalStatus in ['pending', 'approved', 'rejected']) &&
         data.city == 'Karachi' &&
         data.area is string && data.area.size() >= 2 && data.area.size() <= 60 &&
         data.title is string && data.title.size() >= 2 && data.title.size() <= 80 &&
-        data.description is string && data.description.size() <= 300 &&
+        data.description is string && data.description.size() <= 400 &&
         data.price is number && data.price >= 50 && data.price <= 50000 &&
-        data.category in ['daily', 'frozen', 'special'] &&
+        data.category in ['daily', 'frozen', 'special', 'breakfast', 'lunch', 'dinner', 'snacks', 'desserts', 'drinks', 'other'] &&
         data.imageKey is string && data.imageKey.size() <= 120 && data.imageKey.matches('^/images/[a-zA-Z0-9_%\\-\\s]+\\.jpg$') &&
+        (!('photoData' in data) || (data.photoData is string && data.photoData.size() <= 140000 && (data.photoData == '' || data.photoData.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$')))) &&
+        (!('servingSize' in data) || data.servingSize in ['Single', 'Double', 'Family Pack', 'Per Kg', 'Per Pack', 'Other']) &&
+        (!('prepTime' in data) || data.prepTime in ['15 - 30 Minutes', '30 - 60 Minutes', '1 - 2 Hours', 'Advance Order Required']) &&
+        (!('ingredients' in data) || (data.ingredients is string && data.ingredients.size() <= 400)) &&
+        (!('availableDays' in data) || (data.availableDays is list && data.availableDays.size() >= 1 && data.availableDays.size() <= 7 && data.availableDays.hasOnly(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']))) &&
+        (!('dailyQty' in data) || (data.dailyQty is int && data.dailyQty >= 1 && data.dailyQty <= 500)) &&
+        (!('deliveryOption' in data) || data.deliveryOption in ['Home Delivery', 'Customer Pickup', 'Both']) &&
+        (!('deliveryAreas' in data) || (data.deliveryAreas is string && data.deliveryAreas.size() >= 2 && data.deliveryAreas.size() <= 300)) &&
         data.available is bool &&
         data.postingDate is string && data.postingDate.size() == 10 && data.postingDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
         data.createdAt is timestamp &&
         data.updatedAt is timestamp;
     }
 
+    function isValidNewDishFields(data) {
+      return data.keys().hasAll(['approvalStatus', 'photoData', 'servingSize', 'prepTime', 'ingredients', 'availableDays', 'dailyQty', 'deliveryOption', 'deliveryAreas']);
+    }
+
     function isValidOrder(data) {
       return data.keys().hasAll(['customerId', 'customerName', 'customerPhone', 'chefId', 'kitchenName', 'dishId', 'dishTitle', 'unitPrice', 'quantity', 'totalPrice', 'city', 'area', 'deliveryAddress', 'notes', 'status', 'createdAt', 'updatedAt']) &&
-        data.keys().hasOnly(['customerId', 'customerName', 'customerPhone', 'chefId', 'kitchenName', 'dishId', 'dishTitle', 'unitPrice', 'quantity', 'totalPrice', 'city', 'area', 'deliveryAddress', 'notes', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['customerId', 'customerName', 'customerPhone', 'chefId', 'kitchenName', 'dishId', 'dishTitle', 'unitPrice', 'quantity', 'deliveryFee', 'fulfillmentType', 'servingSize', 'totalPrice', 'city', 'area', 'deliveryAddress', 'notes', 'status', 'createdAt', 'updatedAt']) &&
         isValidId(data.customerId) &&
         data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80 &&
         data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 20 && data.customerPhone.matches('^[0-9+\\-\\s()]{7,20}$') &&
@@ -102,7 +115,11 @@ service cloud.firestore {
         data.dishTitle is string && data.dishTitle.size() >= 2 && data.dishTitle.size() <= 80 &&
         data.unitPrice is number && data.unitPrice >= 50 && data.unitPrice <= 50000 &&
         data.quantity is int && data.quantity >= 1 && data.quantity <= 50 &&
-        data.totalPrice is number && data.totalPrice == data.unitPrice * data.quantity &&
+        (!('deliveryFee' in data) || (data.deliveryFee is number && data.deliveryFee in [0, 150])) &&
+        (!('fulfillmentType' in data) || data.fulfillmentType in ['delivery', 'pickup']) &&
+        (!('servingSize' in data) || (data.servingSize is string && data.servingSize.size() <= 40)) &&
+        data.totalPrice is number &&
+        data.totalPrice == data.unitPrice * data.quantity + (('deliveryFee' in data) ? data.deliveryFee : 0) &&
         data.city == 'Karachi' &&
         data.area is string && data.area.size() >= 2 && data.area.size() <= 60 &&
         data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 250 &&
@@ -214,7 +231,7 @@ service cloud.firestore {
       allow delete: if isValidId(chefId) && isAdmin();
     }
 
-    // Menu postings (only approved chefs may create or edit dishes)
+    // Menu postings (new dishes go to Admin for approval before going live; pending/rejected dishes cannot have available == true)
     match /dishes/{dishId} {
       allow get: if isValidId(dishId) && (
         (existing().available == true && existing().chefStatus == 'approved') ||
@@ -228,8 +245,11 @@ service cloud.firestore {
       allow create: if isSignedIn() &&
         isValidId(dishId) &&
         isValidDish(incoming()) &&
+        isValidNewDishFields(incoming()) &&
         incoming().chefId == request.auth.uid &&
         incoming().chefStatus == 'approved' &&
+        incoming().approvalStatus == 'pending' &&
+        incoming().available == false &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         isChefApproved(request.auth.uid) &&
@@ -242,13 +262,15 @@ service cloud.firestore {
         incoming().chefId == existing().chefId &&
         incoming().createdAt == existing().createdAt &&
         incoming().updatedAt == request.time && (
-          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'chefStatus', 'available', 'updatedAt'])) ||
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'servingSize', 'prepTime', 'ingredients', 'availableDays', 'dailyQty', 'deliveryOption', 'deliveryAreas', 'chefStatus', 'approvalStatus', 'available', 'updatedAt'])) ||
           (existing().chefId == request.auth.uid &&
             isChefApproved(request.auth.uid) &&
             incoming().chefStatus == 'approved' &&
             incoming().area == existing().area &&
             incoming().kitchenName == existing().kitchenName &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'imageKey', 'available', 'postingDate', 'updatedAt']))
+            (!('approvalStatus' in existing()) || incoming().approvalStatus == existing().approvalStatus) &&
+            (incoming().available == false || !('approvalStatus' in existing()) || existing().approvalStatus == 'approved') &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'price', 'category', 'imageKey', 'photoData', 'servingSize', 'prepTime', 'ingredients', 'availableDays', 'dailyQty', 'deliveryOption', 'deliveryAreas', 'available', 'postingDate', 'updatedAt']))
         );
 
       allow delete: if isValidId(dishId) && isSignedIn() && (existing().chefId == request.auth.uid || isAdmin());
@@ -277,11 +299,17 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/dishes/$(incoming().dishId)) &&
         get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.available == true &&
         get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.chefStatus == 'approved' &&
+        (!('approvalStatus' in get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data) ||
+          get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.approvalStatus == 'approved') &&
         incoming().chefId == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.chefId &&
         incoming().unitPrice == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.price &&
         incoming().dishTitle == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.title &&
         incoming().kitchenName == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.kitchenName &&
-        incoming().area == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.area;
+        incoming().area == get(/databases/$(database)/documents/dishes/$(incoming().dishId)).data.area &&
+        (!('fulfillmentType' in incoming()) || (
+          (incoming().fulfillmentType == 'delivery' && incoming().deliveryFee == 150) ||
+          (incoming().fulfillmentType == 'pickup' && incoming().deliveryFee == 0)
+        ));
 
       allow update: if isSignedIn() &&
         isValidId(orderId) &&
